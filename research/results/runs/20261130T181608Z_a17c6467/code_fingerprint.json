@@ -1,0 +1,28 @@
+{
+  "combined": "a17c64676e0a80efc8015a95117dc64df6e45a80d9011cf6c4564801b5f3b877",
+  "files": {
+    "research/configs/experiment.json": "b34bbb1402a57531d65f554cd3b745ba187b7ba964da78b225cdb689e5b67cf4",
+    "research/linked_session/evaluate_linked.py": "7d2589bc9343a467214235d154c9429682227350fc3368c9d765aa31f7c28d09",
+    "research/rfx/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "research/rfx/datasets.py": "113e122063c87ae02d1f8cc24dccb90c203e447584c6d8a44636df3c3cdd59bd",
+    "research/rfx/face_lfw.py": "f124342cbc5ce36e662d3d72da11a4f773cb0be366d8401b030e3e2153023e80",
+    "research/rfx/figures.py": "ba09817d6b5316149a45b421c988218381077b1bb421529bd536bdb42a5d7645",
+    "research/rfx/keystroke_cmu.py": "d42784d1291248c77306ea00ce0927d96b77e68f060e17f1547a01d8a5ba0564",
+    "research/rfx/manuscript.py": "7e2d4fcc8adee1a8eb9497379fa2d4d1613829337ea873f9f6b86ab47104b0a7",
+    "research/rfx/metrics.py": "cb3593170eaedfe921f0e48d44cf0e0da5ffabb10c3b4c55a437f54107a6bc83",
+    "research/rfx/pad_nuaa.py": "8f01f15bc521ce51ebeb83d901ae21c6d734862a3d27b93cfb8d3737dfeb789a",
+    "research/rfx/provenance.py": "7d267abeb565c8652dde8e18542d8868d41b0b375b91db2f5d97ce1561c48cb9",
+    "research/scripts/build_evidence_zip.py": "284523593e206ad1c40c5bd2ed92ae23b4a394a5d25ea79a481ec2d9c9fb0aff",
+    "research/scripts/compare_runs.py": "5870622fee0e174294ca06e4da760c9b70941d4161aa6cb3d020f27fffb2b4f9",
+    "research/scripts/run_all.py": "a8125b0e4e7adcfce46b398c631510f3c308d161389a76352952df1e6a1a7d4f",
+    "research/scripts/validate_evidence.py": "9bb3e6d32673989eb74d9e15bb3c5e43ff9fc74c0bff0721976b3aeb7c0719ae",
+    "research/tests/conftest.py": "1313fed3b4e2b886e568f6232c62d15c211fac78eebfb37c8cf9e5db6b65e8c2",
+    "research/tests/test_app_equivalence.py": "f728ed5ed4ee447ed5fc0d1b9c25c3a0403d8ca9ce63c7fd7c138a53768de6bb",
+    "research/tests/test_dataset_integrity.py": "3c83b074affc5135c2d49903cce416c36539532d5cc5d337baa85b10a6748d33",
+    "research/tests/test_leakage.py": "54fa0d82bcf024faf82f949be0c00cf17635f307eae5510a51d159c738d3d0d8",
+    "research/tests/test_linked_session_guard.py": "5ff57aafd46dc5e9a34c7bc61ca922e21360a59e1d3ce3869560ec0519269500",
+    "research/tests/test_metrics.py": "e6921acb0ba9934a4d42c55083e33c41c4102665b1997c43f443b43f79680d7d",
+    "research/tests/test_reproducibility.py": "925b485347563989c2d63f9ee167eb9dc83be33843f082b3629cf88ed35f912d",
+    "research/tests/test_threshold_selection.py": "81f0fd105881ddbcd9d20bc3a942c21567e4f8c2a24d9b0c9f1782666f51a105"
+  }
+}

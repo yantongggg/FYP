@@ -1,0 +1,9 @@
+2026-12-01 01:50:30,029 INFO warm: encoding 7701 LFW images with 10 workers
+2026-12-01 01:50:41,460 INFO warm:   1000/7701 encoded (11s)
+2026-12-01 01:50:44,165 INFO warm:   2000/7701 encoded (14s)
+2026-12-01 01:50:46,948 INFO warm:   3000/7701 encoded (17s)
+2026-12-01 01:50:49,675 INFO warm:   4000/7701 encoded (20s)
+2026-12-01 01:50:52,747 INFO warm:   5000/7701 encoded (23s)
+2026-12-01 01:50:55,688 INFO warm:   6000/7701 encoded (26s)
+2026-12-01 01:50:58,491 INFO warm:   7000/7701 encoded (28s)
+2026-12-01 01:51:01,055 INFO warm: encoding finished in 31.0s

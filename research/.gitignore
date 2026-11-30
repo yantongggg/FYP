@@ -1,0 +1,11 @@
+# Restricted / large biometric data and derived templates never enter git
+data/
+.venv/
+results/**/embeddings/
+results/**/cache/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# derived package; rebuild with scripts/build_evidence_zip.py
+results/EXPERIMENT_EVIDENCE.zip

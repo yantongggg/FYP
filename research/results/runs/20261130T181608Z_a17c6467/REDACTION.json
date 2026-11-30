@@ -1,0 +1,39 @@
+{
+  "files": {
+    "../../../configs/experiment.json": {
+      "note": "code_fingerprint.json keeps the pre-redaction hash",
+      "sha256_after": "7e0ce2c909bea583e1c1f2495b9a588424187798c07ac475776b84903b1ee12a",
+      "sha256_before": "b34bbb1402a57531d65f554cd3b745ba187b7ba964da78b225cdb689e5b67cf4"
+    },
+    "backend_tests/backend_test_results.json": {
+      "sha256_after": "6024aad138c45ac55b84b1ea581fcee2d8ef868592611a3a9e3399e68112cb51",
+      "sha256_before": "29e8cbc1da99ff8e72f84655af0faabdb30c4192ae825d5a21c82765d3eb841b"
+    },
+    "config_used.json": {
+      "sha256_after": "d4b672011c1d1bed03d153d60d3828aea07ca79d0c1c10a0d051326188095d64",
+      "sha256_before": "59aa602174820814fd98bec8c821e6e45c4f9dfa477233add95fa3cadcc181ed"
+    },
+    "environment.json": {
+      "sha256_after": "687343442dae2953dde2213f250671ae3ca6680fa958156bfdb74bb8e7a6ebe6",
+      "sha256_before": "7f8857ef2979318ea3beeb74a28e5bf6834ed4101000271d97baa023fc90ae7a"
+    },
+    "logs/pytest_junit.xml": {
+      "sha256_after": "8153f492725649216bc570005b25fd93b13a02f6ba8d494581653b94b05c8eb1",
+      "sha256_before": "8992698461b80203b65f0f19f4ed5c50b4ff514df4199ba82ed3605dc04cbb03"
+    },
+    "logs/pytest_output.txt": {
+      "sha256_after": "cb293b02e5c5320086fd47b716c3ecb8876ec9cc67c910336c1c5c9cb899b27a",
+      "sha256_before": "f3e137f81c3729ce8de4d4948aeb8c8705287dcfd6be11fc071c159002c3b8e1"
+    },
+    "manifests/dataset_manifest.json": {
+      "sha256_after": "3dc7f905ce3e2aad66e8f613acbc2e8fa5c363ec8cd3a5a4bba9774dc60dc5a4",
+      "sha256_before": "ccaf9390f49a810f0df7012a1eb331ec100225b5336fe4d1c5d0b00ce1005737"
+    },
+    "manuscript_metrics.json": {
+      "note": "source hashes updated to the redacted files",
+      "sha256_after": "efc45b98051fb44432431775a42e780def767ee08217c41afea00e21a0f41ca3",
+      "sha256_before": "93eb7b74e4c97e5ce034b9d97e75f3c0ff56525472c65c6161eda09ac77eaf94"
+    }
+  },
+  "reason": "pre-publication redaction 2026-12-01: NUAA download links withheld per the NUAA licence; local user path and host name replaced. Scores, labels and metrics are unchanged."
+}

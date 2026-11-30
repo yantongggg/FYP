@@ -1,0 +1,35 @@
+{
+  "finished_utc": "2026-11-30T18:21:26Z",
+  "run_id": "20261130T181608Z_a17c6467",
+  "stages": {
+    "backend_regression_tests": {
+      "seconds": 10.4,
+      "status": "ok"
+    },
+    "dataset_integrity": {
+      "seconds": 0.6,
+      "status": "ok"
+    },
+    "face_lfw": {
+      "seconds": 30.3,
+      "status": "ok"
+    },
+    "figures": {
+      "seconds": 4.0,
+      "status": "ok"
+    },
+    "keystroke_cmu": {
+      "seconds": 242.6,
+      "status": "ok"
+    },
+    "manuscript_metrics": {
+      "seconds": 0.0,
+      "status": "ok"
+    },
+    "pad_nuaa": {
+      "seconds": 29.5,
+      "status": "ok"
+    }
+  },
+  "started_utc": "2026-11-30T18:16:08Z"
+}

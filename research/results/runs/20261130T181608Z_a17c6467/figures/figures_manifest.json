@@ -1,0 +1,241 @@
+[
+  {
+    "caption": "ROC of LFW View 2 pooled over 10 folds; FTA pairs scored -inf.",
+    "figure": "face_lfw_roc",
+    "files": {
+      "png": "face_lfw_roc.png",
+      "svg": "face_lfw_roc.svg"
+    },
+    "sources": {
+      "face/lfw_metrics.json": "3021ee249d4bc0f53e93f5ad818dacda2a13adeb1ac1cfdd4825423dc7eb79cb",
+      "face/lfw_pair_scores.csv": "fdb702d8e457f15efd7657c371b06887b40bd506c3e1b8625e7610ca1977dd42"
+    }
+  },
+  {
+    "caption": "DET curve (probit axes) of LFW View 2.",
+    "figure": "face_lfw_det",
+    "files": {
+      "png": "face_lfw_det.png",
+      "svg": "face_lfw_det.svg"
+    },
+    "sources": {
+      "face/lfw_metrics.json": "3021ee249d4bc0f53e93f5ad818dacda2a13adeb1ac1cfdd4825423dc7eb79cb",
+      "face/lfw_pair_scores.csv": "fdb702d8e457f15efd7657c371b06887b40bd506c3e1b8625e7610ca1977dd42"
+    }
+  },
+  {
+    "caption": "FAR and FRR versus similarity threshold.",
+    "figure": "face_lfw_far_frr",
+    "files": {
+      "png": "face_lfw_far_frr.png",
+      "svg": "face_lfw_far_frr.svg"
+    },
+    "sources": {
+      "face/lfw_metrics.json": "3021ee249d4bc0f53e93f5ad818dacda2a13adeb1ac1cfdd4825423dc7eb79cb",
+      "face/lfw_pair_scores.csv": "fdb702d8e457f15efd7657c371b06887b40bd506c3e1b8625e7610ca1977dd42"
+    }
+  },
+  {
+    "caption": "Genuine and impostor similarity distributions.",
+    "figure": "face_lfw_score_distribution",
+    "files": {
+      "png": "face_lfw_score_distribution.png",
+      "svg": "face_lfw_score_distribution.svg"
+    },
+    "sources": {
+      "face/lfw_metrics.json": "3021ee249d4bc0f53e93f5ad818dacda2a13adeb1ac1cfdd4825423dc7eb79cb",
+      "face/lfw_pair_scores.csv": "fdb702d8e457f15efd7657c371b06887b40bd506c3e1b8625e7610ca1977dd42"
+    }
+  },
+  {
+    "caption": "Confusion matrices for fixed and train-fold-calibrated thresholds.",
+    "figure": "face_lfw_confusion",
+    "files": {
+      "png": "face_lfw_confusion.png",
+      "svg": "face_lfw_confusion.svg"
+    },
+    "sources": {
+      "face/lfw_metrics.json": "3021ee249d4bc0f53e93f5ad818dacda2a13adeb1ac1cfdd4825423dc7eb79cb",
+      "face/lfw_pair_scores.csv": "fdb702d8e457f15efd7657c371b06887b40bd506c3e1b8625e7610ca1977dd42"
+    }
+  },
+  {
+    "caption": "Per-fold accuracy distribution.",
+    "figure": "face_lfw_fold_boxplot",
+    "files": {
+      "png": "face_lfw_fold_boxplot.png",
+      "svg": "face_lfw_fold_boxplot.svg"
+    },
+    "sources": {
+      "face/lfw_metrics.json": "3021ee249d4bc0f53e93f5ad818dacda2a13adeb1ac1cfdd4825423dc7eb79cb",
+      "face/lfw_pair_scores.csv": "fdb702d8e457f15efd7657c371b06887b40bd506c3e1b8625e7610ca1977dd42"
+    }
+  },
+  {
+    "caption": "ROC from scores pooled over 51 subjects (single global threshold), primary seed.",
+    "figure": "keystroke_cmu_roc",
+    "files": {
+      "png": "keystroke_cmu_roc.png",
+      "svg": "keystroke_cmu_roc.svg"
+    },
+    "sources": {
+      "keystroke/cmu_metrics.json": "53e49cc82d070e198d9eb9ce9b3a1dd201c62ee24692fd92065111647c6a6d24",
+      "keystroke/cmu_scores_all_features.csv.gz": "5237ffbe513936ab19600ee30e9c19bae9ac209b032bacaeb1e6e3dd40c8da85"
+    }
+  },
+  {
+    "caption": "DET from pooled scores, primary seed.",
+    "figure": "keystroke_cmu_det",
+    "files": {
+      "png": "keystroke_cmu_det.png",
+      "svg": "keystroke_cmu_det.svg"
+    },
+    "sources": {
+      "keystroke/cmu_metrics.json": "53e49cc82d070e198d9eb9ce9b3a1dd201c62ee24692fd92065111647c6a6d24",
+      "keystroke/cmu_scores_all_features.csv.gz": "5237ffbe513936ab19600ee30e9c19bae9ac209b032bacaeb1e6e3dd40c8da85"
+    }
+  },
+  {
+    "caption": "Distribution of per-subject EER by method.",
+    "figure": "keystroke_cmu_eer_boxplot",
+    "files": {
+      "png": "keystroke_cmu_eer_boxplot.png",
+      "svg": "keystroke_cmu_eer_boxplot.svg"
+    },
+    "sources": {
+      "keystroke/cmu_metrics.json": "53e49cc82d070e198d9eb9ce9b3a1dd201c62ee24692fd92065111647c6a6d24"
+    }
+  },
+  {
+    "caption": "Mean per-subject EER for each seed (points) and the across-seed mean (bar).",
+    "figure": "keystroke_cmu_seed_sensitivity",
+    "files": {
+      "png": "keystroke_cmu_seed_sensitivity.png",
+      "svg": "keystroke_cmu_seed_sensitivity.svg"
+    },
+    "sources": {
+      "keystroke/cmu_metrics.json": "53e49cc82d070e198d9eb9ce9b3a1dd201c62ee24692fd92065111647c6a6d24"
+    }
+  },
+  {
+    "caption": "Feature-group ablation, mean over 51 subjects, SD over seeds.",
+    "figure": "keystroke_cmu_ablation",
+    "files": {
+      "png": "keystroke_cmu_ablation.png",
+      "svg": "keystroke_cmu_ablation.svg"
+    },
+    "sources": {
+      "keystroke/cmu_metrics.json": "53e49cc82d070e198d9eb9ce9b3a1dd201c62ee24692fd92065111647c6a6d24"
+    }
+  },
+  {
+    "caption": "Pooled score distributions, primary seed.",
+    "figure": "keystroke_cmu_score_distribution",
+    "files": {
+      "png": "keystroke_cmu_score_distribution.png",
+      "svg": "keystroke_cmu_score_distribution.svg"
+    },
+    "sources": {
+      "keystroke/cmu_metrics.json": "53e49cc82d070e198d9eb9ce9b3a1dd201c62ee24692fd92065111647c6a6d24",
+      "keystroke/cmu_scores_all_features.csv.gz": "5237ffbe513936ab19600ee30e9c19bae9ac209b032bacaeb1e6e3dd40c8da85"
+    }
+  },
+  {
+    "caption": "FAR/FRR of the deployed keystroke similarity.",
+    "figure": "keystroke_cmu_app_far_frr",
+    "files": {
+      "png": "keystroke_cmu_app_far_frr.png",
+      "svg": "keystroke_cmu_app_far_frr.svg"
+    },
+    "sources": {
+      "keystroke/cmu_metrics.json": "53e49cc82d070e198d9eb9ce9b3a1dd201c62ee24692fd92065111647c6a6d24",
+      "keystroke/cmu_scores_all_features.csv.gz": "5237ffbe513936ab19600ee30e9c19bae9ac209b032bacaeb1e6e3dd40c8da85"
+    }
+  },
+  {
+    "caption": "Pooled confusion matrices at non-oracle thresholds.",
+    "figure": "keystroke_cmu_confusion",
+    "files": {
+      "png": "keystroke_cmu_confusion.png",
+      "svg": "keystroke_cmu_confusion.svg"
+    },
+    "sources": {
+      "keystroke/cmu_metrics.json": "53e49cc82d070e198d9eb9ce9b3a1dd201c62ee24692fd92065111647c6a6d24"
+    }
+  },
+  {
+    "caption": "APCER/BPCER on the official test set with the dev-selected threshold.",
+    "figure": "pad_nuaa_apcer_bpcer",
+    "files": {
+      "png": "pad_nuaa_apcer_bpcer.png",
+      "svg": "pad_nuaa_apcer_bpcer.svg"
+    },
+    "sources": {
+      "pad/nuaa_metrics.json": "7364dee9150b211d1535a028d39046b01f511fe5704d4c397bbbb691672dff5b",
+      "pad/nuaa_scores_official.csv": "1d62ebc360e56fcea1178a3bc32a7a164e3b65fe5034a22fb9265c2b55102088"
+    }
+  },
+  {
+    "caption": "DET of the static PAD baseline (official split and subject-disjoint CV pooled within seed).",
+    "figure": "pad_nuaa_det",
+    "files": {
+      "png": "pad_nuaa_det.png",
+      "svg": "pad_nuaa_det.svg"
+    },
+    "sources": {
+      "pad/nuaa_metrics.json": "7364dee9150b211d1535a028d39046b01f511fe5704d4c397bbbb691672dff5b",
+      "pad/nuaa_scores_official.csv": "1d62ebc360e56fcea1178a3bc32a7a164e3b65fe5034a22fb9265c2b55102088",
+      "pad/nuaa_scores_subject_disjoint_cv.csv": "786fff381b3c219edec4557d2b1e4b73326a9d9f3d0f51ceb87cd849928be366"
+    }
+  },
+  {
+    "caption": "Score distributions on the official test set.",
+    "figure": "pad_nuaa_score_distribution",
+    "files": {
+      "png": "pad_nuaa_score_distribution.png",
+      "svg": "pad_nuaa_score_distribution.svg"
+    },
+    "sources": {
+      "pad/nuaa_metrics.json": "7364dee9150b211d1535a028d39046b01f511fe5704d4c397bbbb691672dff5b",
+      "pad/nuaa_scores_official.csv": "1d62ebc360e56fcea1178a3bc32a7a164e3b65fe5034a22fb9265c2b55102088"
+    }
+  },
+  {
+    "caption": "Confusion matrix on the official test set.",
+    "figure": "pad_nuaa_confusion",
+    "files": {
+      "png": "pad_nuaa_confusion.png",
+      "svg": "pad_nuaa_confusion.svg"
+    },
+    "sources": {
+      "pad/nuaa_metrics.json": "7364dee9150b211d1535a028d39046b01f511fe5704d4c397bbbb691672dff5b",
+      "pad/nuaa_scores_official.csv": "1d62ebc360e56fcea1178a3bc32a7a164e3b65fe5034a22fb9265c2b55102088"
+    }
+  },
+  {
+    "caption": "Per-fold APCER/BPCER in subject-disjoint CV.",
+    "figure": "pad_nuaa_subject_disjoint_boxplot",
+    "files": {
+      "png": "pad_nuaa_subject_disjoint_boxplot.png",
+      "svg": "pad_nuaa_subject_disjoint_boxplot.svg"
+    },
+    "sources": {
+      "pad/nuaa_metrics.json": "7364dee9150b211d1535a028d39046b01f511fe5704d4c397bbbb691672dff5b",
+      "pad/nuaa_scores_subject_disjoint_cv.csv": "786fff381b3c219edec4557d2b1e4b73326a9d9f3d0f51ceb87cd849928be366"
+    }
+  },
+  {
+    "caption": "Measured per-probe latency of each component.",
+    "figure": "latency_components",
+    "files": {
+      "png": "latency_components.png",
+      "svg": "latency_components.svg"
+    },
+    "sources": {
+      "face/lfw_latency.csv": "4b75b497c147308fb923f1d3b2101f816da33c092a6e66ef2c2a0fd4ba234251",
+      "face/lfw_metrics.json": "3021ee249d4bc0f53e93f5ad818dacda2a13adeb1ac1cfdd4825423dc7eb79cb",
+      "keystroke/cmu_metrics.json": "53e49cc82d070e198d9eb9ce9b3a1dd201c62ee24692fd92065111647c6a6d24",
+      "pad/nuaa_metrics.json": "7364dee9150b211d1535a028d39046b01f511fe5704d4c397bbbb691672dff5b"
+    }
+  }
+]

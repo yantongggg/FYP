@@ -1,0 +1,26 @@
+[
+  {
+    "id": "dynamic_challenge_response_pad_measurement",
+    "reason": "No challenge-matched bona fide and presentation-attack recordings exist. Measuring APCER/BPCER of the randomized blink/mouth/head challenge requires freshly prompted live sessions and attack sessions (print, screen replay) captured against the server-issued challenge; NUAA stills cannot provide this, and the two Oct-12 pilot clips are N=1 per class and not challenge-matched.",
+    "status": "blocked",
+    "unblock": "Run linked_session/PROTOCOL.md with ethics approval and consenting participants.",
+    "what_was_done_instead": "The repository's challenge-response regression test suite was executed (software-behaviour evidence only, not PAD performance)."
+  },
+  {
+    "id": "linked_session_fusion_ablation",
+    "reason": "Fusion of face + liveness + behaviour requires the SAME person/session to contribute all modalities. LFW, CMU and NUAA are unrelated populations; pairing their records would create chimeric identities and is explicitly not done.",
+    "status": "blocked",
+    "unblock": "Collect consented linked sessions per linked_session/PROTOCOL.md, then run linked_session/evaluate_linked.py."
+  },
+  {
+    "id": "real_camera_end_to_end_latency",
+    "reason": "No real-camera sessions were recorded in this run; reported latencies are offline per-component CPU timings on stored images, excluding browser capture, network, base64 and database round-trips.",
+    "status": "blocked",
+    "unblock": "Instrumented linked sessions (PROTOCOL.md section 6)."
+  },
+  {
+    "id": "app_mouse_dynamics_component",
+    "reason": "The app fuses keystroke (0.6) and mouse (0.4) similarity; CMU contains no mouse data. Only the keystroke component is evaluated (with the app's mouse default of 0.5 the app's 0.5 overall threshold is equivalent to keystroke >= 0.5).",
+    "status": "not_evaluable_with_public_data"
+  }
+]
