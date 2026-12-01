@@ -1,0 +1,29 @@
+{
+  "v3_run": "20261201T005525Z_f4865358",
+  "v3_code_fingerprint": "f48653582b4c54d410b821f7ad94ea66150ec6876bd4b198fc87e0581d252539",
+  "benchmark_files_checked": [
+    "research/configs/experiment.json",
+    "research/rfx/__init__.py",
+    "research/rfx/datasets.py",
+    "research/rfx/dynamic_pad.py",
+    "research/rfx/face_lfw.py",
+    "research/rfx/figures.py",
+    "research/rfx/keystroke_cmu.py",
+    "research/rfx/manuscript.py",
+    "research/rfx/metrics.py",
+    "research/rfx/mouse_balabit.py",
+    "research/rfx/pad_nuaa.py",
+    "research/rfx/provenance.py",
+    "research/rfx/server_latency.py",
+    "research/scripts/build_evidence_zip.py",
+    "research/scripts/compare_runs.py",
+    "research/scripts/run_all.py",
+    "research/scripts/validate_evidence.py"
+  ],
+  "benchmark_files_changed": [],
+  "files_changed_since_v3": [
+    "research/collection/collection_server.py",
+    "research/linked_session/evaluate_linked.py",
+    "research/tests/test_linked_session_guard.py"
+  ]
+}

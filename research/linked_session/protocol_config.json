@@ -1,0 +1,32 @@
+{
+  "protocol_version": "2.0.0",
+  "comment": "Single source of truth for the linked-session study. Read by collection/collection_server.py, linked_session/evaluate_linked.py and the tests; PROTOCOL.md and COLLECTION_GUIDE.md quote these values.",
+  "session_types": ["genuine", "zero_effort_impostor", "attack_print", "attack_replay"],
+  "attack_species": ["attack_print", "attack_replay"],
+  "attempt_statuses": ["completed", "aborted_by_user", "system_error", "timeout"],
+  "partition": {
+    "unit": "participant (a person); a participant's own account and every session in which they act belong to the same partition",
+    "dev_fraction": 0.3333333333,
+    "rule": "partition = 'dev' if int(sha256(salt + ':' + participant).hexdigest()[:15], 16) / 16**15 < dev_fraction else 'test'",
+    "salt_policy": "32 random hex characters generated once by the collection server when the data folder is initialised, before the first participant is enrolled; never changed afterwards"
+  },
+  "minimums": {
+    "participants_total": 30,
+    "participants_per_partition": {"dev": 8, "test": 16},
+    "genuine_per_participant": 10,
+    "genuine_distinct_utc_days_per_participant": 2,
+    "zero_effort_distinct_targets_per_acting_participant": 3,
+    "zero_effort_attempts_per_claimed_identity": 3,
+    "attack_attempts_per_species_per_claimed_identity": 3
+  },
+  "app_fixed_thresholds": {
+    "face_similarity": 0.55,
+    "behaviour_overall_similarity_anomaly_below": 0.35
+  },
+  "statistics": {
+    "bootstrap_resamples": 2000,
+    "bootstrap_scheme": "two-way participant cluster bootstrap: participants are resampled with replacement; a session's weight is the product of the multiplicities of its claimed identity and (if different) its acting identity",
+    "paired_test": "cluster sign-flip permutation test on per-claimed-identity error-count differences (10000 draws, seeded)",
+    "permutations": 10000
+  }
+}

@@ -1,35 +1,53 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "Linked authentication session (derived data only, no media)",
+  "title": "Linked authentication session v2 (derived data only, no media)",
+  "description": "Written by research/collection/collection_server.py and read by research/linked_session/evaluate_linked.py. Enrolment is NOT a session record: participants enrol through the normal /register page.",
   "type": "object",
-  "required": ["session_id", "participant", "consent_id", "timestamp_utc", "session_type",
-               "claimed_identity", "true_identity", "backend_commit", "device",
-               "liveness", "face", "behaviour", "latency_ms", "attempt_status"],
+  "required": ["schema_version", "session_id", "timestamp_utc", "session_type", "claimed_identity", "acting_identity",
+               "presenter_id", "consent", "partition", "backend_commit", "device", "attempt_status",
+               "liveness", "face", "face_production", "behaviour", "latency_ms"],
   "properties": {
+    "schema_version": {"const": 2},
     "session_id": {"type": "string"},
-    "participant": {"type": "string", "description": "pseudonym of the person physically present"},
-    "consent_id": {"type": "string", "minLength": 1},
     "timestamp_utc": {"type": "string"},
-    "session_type": {"enum": ["enrolment", "genuine", "zero_effort_impostor", "attack_print", "attack_replay"]},
-    "claimed_identity": {"type": "string"},
-    "true_identity": {"type": "string"},
+    "session_type": {"enum": ["genuine", "zero_effort_impostor", "attack_print", "attack_replay"]},
+    "claimed_identity": {"type": "string", "description": "pseudonym of the account owner (always a consented participant)"},
+    "acting_identity": {"type": ["string", "null"], "description": "pseudonym of the live person whose face/typing is presented: = claimed for genuine, another participant for zero_effort_impostor, null for attacks (no live participant; the artefact derives from the claimed identity)"},
+    "presenter_id": {"type": ["string", "null"], "description": "researcher operating the attack instrument (attacks only)"},
+    "consent": {"type": "object", "required": ["claimed", "acting"],
+                "properties": {"claimed": {"type": "string"}, "acting": {"type": ["string", "null"]}}},
+    "partition": {"enum": ["dev", "test"]},
     "backend_commit": {"type": "string", "minLength": 7},
     "frontend_build": {"type": "string"},
-    "device": {"type": "object", "required": ["camera", "resolution", "fps", "browser", "os"]},
+    "device": {"type": "object"},
+    "attempt_status": {"enum": ["completed", "aborted_by_user", "system_error", "timeout"]},
     "liveness": {
-      "type": "object",
-      "required": ["challenge", "passed", "failure_reason", "diag_trace_file"],
+      "type": "object", "required": ["measured", "passed"],
       "properties": {
-        "challenge": {"type": "object"},
-        "passed": {"type": "boolean"},
-        "failure_reason": {"type": ["string", "null"]},
-        "diag_trace_file": {"type": "string"}
+        "measured": {"type": "boolean", "description": "the server recorded at least one liveness response for this session"},
+        "passed": {"type": ["boolean", "null"], "description": "server all_completed; null when not measured"},
+        "challenge": {}, "failure_reason": {}, "server_counts": {}
       }
     },
-    "face": {"type": "object", "required": ["similarity", "fta"],
-             "properties": {"similarity": {"type": ["number", "null"]}, "fta": {"type": "boolean"}}},
-    "behaviour": {"type": "object", "required": ["keystroke_similarity", "mouse_similarity", "timings_file"]},
-    "latency_ms": {"type": "object"},
-    "attempt_status": {"enum": ["completed", "aborted_by_user", "system_error", "timeout"]}
+    "face": {
+      "type": "object", "required": ["measured", "similarity"],
+      "description": "counterfactual face score: measured on every attempt by the research scoring endpoint, independently of the liveness gate",
+      "properties": {"measured": {"type": "boolean"}, "similarity": {"type": ["number", "null"]},
+                     "missing_reason": {"type": ["string", "null"]}}
+    },
+    "face_production": {
+      "type": "object", "required": ["reached"],
+      "description": "the production /api/biometric-login-verify call, only reachable after liveness passed",
+      "properties": {"reached": {"type": "boolean"}, "decision": {"type": ["boolean", "null"]},
+                     "similarity": {"type": ["number", "null"]}, "http_status": {"type": ["integer", "null"]}}
+    },
+    "behaviour": {
+      "type": "object", "required": ["measured", "overall_similarity"],
+      "description": "counterfactual behaviour score from the app's own similarity functions without side effects",
+      "properties": {"measured": {"type": "boolean"}, "overall_similarity": {"type": ["number", "null"]},
+                     "keystroke_similarity": {"type": ["number", "null"]}, "mouse_similarity": {"type": ["number", "null"]},
+                     "reference_sentence_exact": {"type": ["boolean", "null"]}, "missing_reason": {"type": ["string", "null"]}}
+    },
+    "latency_ms": {"type": "object"}
   }
 }

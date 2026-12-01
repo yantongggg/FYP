@@ -1,47 +1,51 @@
-# Linked-session collection: exact instructions for the researcher
+# Linked-session collection: exact instructions for the researcher (protocol 2.0.0)
 
-This procedure produces the only data that can support the fusion ablation and the bona fide side of
-the dynamic PAD evaluation: BPCER, challenge completion rate, timeout rate and real-camera latency.
-Nothing may be collected before steps 1–3 are complete.
+This procedure produces the only data that can support the following:
 
-## 0. Prerequisite (resolved)
+- the fusion ablation;
+- the bona fide side of dynamic PAD (BPCER, challenge completion rate, timeout rate);
+- real-camera latency.
 
-Login-mode liveness used to fail on every frame with `Invalid action counts`: login mode requested
-one head movement, but the challenge requires at least two. This was measured in the V2 evidence and
-fixed in commit `82f9836`, which also added a regression test. Run collection on a build that contains
-this commit, and re-run the backend regression suite before starting.
+Nothing may be collected before steps 1–3 are complete. The rules here come from
+`../linked_session/PROTOCOL.md`, and the numbers come from `../linked_session/protocol_config.json`.
+
+## 0. Prerequisites
+
+- The application build must contain commit `82f9836`, which fixes login-mode liveness. Before
+  starting, re-run the backend regression suite:
+  `python -m unittest discover -s backend/tests -v`.
+- The study must use its own Supabase project, not production.
 
 ## 1. Ethics approval
 
-Obtain approval from your institution's research ethics committee for the study described in
-`../linked_session/PROTOCOL.md`. Keep the approval ID; the collection server will not start without it.
+Obtain approval for the study in `PROTOCOL.md`. Keep the approval ID; the server will not start without it.
 
 ## 2. Participants and consent
 
-Recruit at least 30 adult participants. Each participant reads and signs `../linked_session/CONSENT_TEMPLATE.md`
-(adapted to your committee's format). Give each participant a pseudonym (`P001`…) and a consent ID
-(`C001`…). Store the signed forms offline.
+Recruit at least 30 adults. Each participant signs `../linked_session/CONSENT_TEMPLATE.md` (adapted to your
+committee's format), and each gets a pseudonym (`P001`…) and **exactly one** consent ID (`C001`…).
 
-## 3. Data folder and consent registry
+## 3. Data folder, consent registry and partition salt
 
-On the collection machine, create an encrypted folder (for example an encrypted APFS disk image) and
-write `consent_registry.json` in it:
+Create an encrypted folder (for example an encrypted APFS disk image) and write `consent_registry.json` in it:
 
 ```json
 {"consents": [
   {"consent_id": "C001", "participant": "P001", "signed_utc": "2027-01-10T09:00:00Z", "withdrawn": false}
-]}
+ ],
+ "researchers": ["R01"]}
 ```
 
-To withdraw a participant, set `"withdrawn": true` and delete their files in `sessions/`.
-The manifest is rewritten automatically on the next saved session.
+The first time the server starts on this folder, it writes `partition_salt.txt`. **Never edit, replace or delete
+that file.** It fixes every participant's dev/test assignment, and the evaluator re-derives the assignment from it.
+Add participants to the registry as they consent; their partition follows automatically. The page shows the
+partition when a session starts.
 
-## 4. Test accounts and enrolment
+## 4. Enrolment (not a session record)
 
-1. Configure the backend `.env` with the study's Supabase project (not production).
-2. Each participant registers once through the normal `/register` page. This captures their face,
-   liveness and behaviour enrolment exactly as in the prototype. Use a study-only e-mail and password per
-   participant. The researcher keeps the credentials, which are needed for impostor sessions.
+Each participant registers once through the normal `/register` page, with a study-only e-mail and password.
+Registration captures face, liveness and behaviour enrolment exactly as in the prototype. The researcher keeps
+the credentials, which are needed for impostor and attack sessions.
 
 ## 5. Start the system
 
@@ -50,39 +54,40 @@ cd ~/Research/FYP-Research
 RESEARCH_ETHICS_ID=<approval-id> RESEARCH_DATA_DIR=/Volumes/StudyData research/.venv-backend/bin/python -I -B research/collection/collection_server.py
 ```
 
-In a second terminal:
-
 ```bash
 cd ~/Research/FYP-Research && VITE_RESEARCH_COLLECTION=1 npm run dev
 ```
 
-Open `http://localhost:5173/research-session`. The header must show the backend commit and
+Open `http://localhost:5173/research-session`. The header must show protocol 2.0.0, the backend commit, and
 `ethics ID configured: true`.
 
-## 6. Sessions per participant (minimums, fixed in advance)
+## 6. Sessions (minimums; the evaluator refuses the dataset if any is missing)
 
-| Type | Who is present | Account used | How | Count |
+| Type | Live person | Account (claimed identity) | How | Minimum |
 |---|---|---|---|---|
-| genuine | the account owner | own | normal behaviour; spread over ≥ 2 days | 10 |
-| zero_effort_impostor | another participant | someone else's | own face, own typing | ≥ 3 different accounts |
-| attack_print | researcher holding a print | target's | colour print of the target's enrolment-quality face photo (A4, 600 dpi), held in front of the camera, follow the prompts as far as possible (tilt/bend) | ≥ 3 per target |
-| attack_replay | researcher holding a phone/tablet | target's | play a consented recording of the target performing blinks, mouth opening and head turns; try to time actions to prompts | ≥ 3 per target |
+| genuine | the account owner | own | normal behaviour | 10 per participant, on ≥ 2 different days |
+| zero_effort_impostor | another participant in the **same partition** (the server refuses cross-partition pairs) | someone else's | own face, own typing | each participant attacks ≥ 3 different accounts; each account receives ≥ 3 attempts |
+| attack_print | a registered researcher (presenter) | the target's | colour print of the target's face (A4, 600 dpi), held in front of the camera through every step | 3 per target |
+| attack_replay | a registered researcher (presenter) | the target's | a consented recording of the target on a phone or tablet, shown through every step | 3 per target |
 
 For every attempt, in the research page:
 
-1. Fill in the participant pseudonym (the person physically present), the consent ID, the session
-   type, the claimed identity, and the account credentials. Note the camera model, lighting and
-   attack instrument.
-2. Step 1: submit the password. This issues the server login challenge.
-3. Step 2: follow the prompts. If the challenge times out or errors, press the matching **Record**
-   button. Never retry silently; a retry is a new session.
-4. Step 3: verify the face.
-5. Step 4: type the reference sentence.
-6. Save the session.
+1. Choose the session type and enter the claimed identity. For zero-effort sessions, also enter the acting
+   participant; for attacks, choose the presenter. Enter the account credentials. Note the camera, lighting
+   and attack instrument.
+2. **Step 1:** submit the password. The page binds the session to the account.
+3. **Step 2:** the production liveness challenge. If it fails or times out, press **continue measuring**. Do not
+   end the attempt.
+4. **Step 3:** capture one counterfactual face frame while the **same** person or instrument is presented. This
+   step always happens.
+5. **Step 4:** production face verification. This only appears if liveness passed.
+6. **Step 5:** the person present (for attacks, the presenter) types the reference sentence. This step always happens.
+7. Save. Use **aborted** or **system error** only if the attempt really could not continue. A retry is always a
+   new session.
 
-Every attempt is saved, including failures. The server stores its own liveness outcome
-(challenge status, failure reason, action counts) and the wall time of every API request
-(`server_timing.csv`). The browser stores per-stage timings (`latency_ms`).
+Scores and gate outcomes are computed and stored by the server; the browser cannot overwrite them. Missing
+measurements, such as no face detected or no enrolment, are stored as *not measured*. The analysis counts them
+as rejections.
 
 ## 7. Analysis
 
@@ -91,13 +96,22 @@ cd ~/Research/FYP-Research/research
 .venv/bin/python -I linked_session/evaluate_linked.py --sessions /Volumes/StudyData --out results/linked_session
 ```
 
-The evaluator refuses to run (exit code 3) without an ethics ID, consent IDs, at least 30 participants
-and at least 10 genuine sessions each. It produces the seven-combination ablation with participant-disjoint
-calibration, participant-bootstrap 95% CIs and McNemar comparisons. Bona fide liveness completion
-and timeout rates, BPCER per attack species, and real-camera end-to-end latency can be computed from
-the same session records and `server_timing.csv`.
+The evaluator refuses to run (exit 3, every violation listed) unless consent, roles, partitions and the minimum
+counts above all hold. It then produces:
+
+- the seven-combination ablation, with dev-only calibration and fail-closed decisions;
+- two-way participant cluster bootstrap 95% CIs;
+- cluster permutation tests against face-only.
 
 ## 8. What never goes into the evidence package
 
-Face images, videos, raw keystroke text other than the reference sentence, credentials, the consent
-registry, and signed forms. Only aggregate metrics and the scripts are shared.
+The following never leave the encrypted folder:
+
+- face images and videos;
+- typed text other than the reference sentence;
+- credentials;
+- `consent_registry.json`;
+- `partition_salt.txt` (reported only as a SHA-256 hash);
+- signed forms.
+
+Only aggregate metrics and the scripts are shared.

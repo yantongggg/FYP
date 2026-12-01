@@ -1,108 +1,217 @@
-"""Evaluate consented linked sessions (see PROTOCOL.md).
+"""Evaluate consented linked sessions (protocol v2, see PROTOCOL.md).
 
-This program only READS sessions collected under the protocol (for example by
-the research collection interface).  It has no code path that generates,
-simulates or borrows data.  Without a valid manifest it exits with status 3
-and prints BLOCKED.
+Reads only sessions recorded by research/collection/collection_server.py.  It
+has no code path that generates, simulates or borrows data.  It refuses to run
+(exit status 3, "BLOCKED", every violation listed) unless ALL of these hold:
+  * manifest: ethics approval ID, partition salt, consent registry mapping
+    consent IDs to participants, researcher IDs, matching protocol version;
+  * every session: schema v2 fields and enums; consent IDs map to the recorded
+    claimed/acting participants and are not withdrawn; identity roles match
+    the session type; the stored partition equals the pre-registered
+    assignment; acting and claimed identities are in the SAME partition;
+  * minimum counts per participant, per claimed identity and per attack
+    species, in every partition (protocol_config.json).
 
 Analysis (fixed in advance):
-  * participant-disjoint split: dev (1/3) / test (2/3) of claimed identities,
-    seeded; every threshold, z-normalisation and fusion weight uses dev only;
-  * modalities: F = face similarity, L = server liveness decision (a gate, it
-    has no continuous score), B = behavioural similarity;
-  * all seven combinations F, L, B, F+L, F+B, L+B, F+L+B.  Score-level fusion
-    (z-normalised weighted sum, weight grid-searched on dev) is used for F+B;
-    L is applied as an AND gate wherever it appears;
-  * on test, per combination: FRR (genuine), FAR (zero-effort impostor),
-    IAPMR per attack species (attack_print, attack_replay), HTER;
-  * participant-level bootstrap (2000 resamples of claimed identities) 95% CIs;
-  * paired comparison of every combination against face-only: exact McNemar
-    test on paired per-attempt decisions, separately for genuine and
-    impostor/attack attempts, plus a paired participant-bootstrap CI of the
-    HTER difference;
-  * every attempt counts: aborted / errored / timed-out attempts are
-    rejections for genuine users and are reported separately.
+  * dev/test = pre-registered participant partition (both identities of every
+    session are in the same partition, so no person contributes to both);
+  * F = counterfactual face similarity, B = counterfactual behaviour
+    similarity (both measured on every attempt, independently of the liveness
+    gate), L = server liveness decision;
+  * fail-closed: a combination ACCEPTS only if every modality it uses was
+    measured and passes; a missing score is a rejection, never imputed;
+  * thresholds, z-normalisation and the F+B fusion weight come from dev only
+    (genuine vs zero-effort impostor attempts with measured scores);
+  * seven combinations F, L, B, F+L, F+B, L+B, F+L+B on test: FRR, FAR
+    (zero-effort), IAPMR per attack species, HTER, pooled and macro-averaged
+    over claimed identities;
+  * repeated sessions per person: two-way participant cluster bootstrap 95%
+    CIs and a cluster sign-flip permutation test versus face-only.
 """
 from __future__ import annotations
 
 import argparse
 import json
 import sys
+from collections import Counter, defaultdict
 from pathlib import Path
 
 import numpy as np
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
+sys.path.insert(0, str(HERE))
+from partition import CONFIG, assign  # noqa: E402
 
-MIN_PARTICIPANTS = 30
-MIN_GENUINE_PER_PARTICIPANT = 10
-REQUIRED = json.loads((HERE / "session_schema.json").read_text())["required"]
 BLOCKED_EXIT = 3
 COMBOS = ["F", "L", "B", "F+L", "F+B", "L+B", "F+L+B"]
-ATTACKS = ("attack_print", "attack_replay")
+TYPES = CONFIG["session_types"]
+ATTACKS = CONFIG["attack_species"]
+MIN = CONFIG["minimums"]
+SCHEMA = json.loads((HERE / "session_schema.json").read_text())
 
 
 class Blocked(Exception):
-    pass
+    def __init__(self, violations):
+        self.violations = list(violations)
+        super().__init__("; ".join(self.violations[:20]) + (" ..." if len(self.violations) > 20 else ""))
+
+
+# ======================================================================= validation
+def validate_manifest(man):
+    v = []
+    if man.get("synthetic") or man.get("simulated"):
+        v.append("synthetic/simulated sessions are not admissible")
+    if not man.get("ethics_approval_id"):
+        v.append("manifest lacks ethics_approval_id")
+    if not man.get("partition_salt"):
+        v.append("manifest lacks partition_salt")
+    if man.get("protocol_version") != CONFIG["protocol_version"]:
+        v.append(f"manifest protocol_version {man.get('protocol_version')} != {CONFIG['protocol_version']}")
+    consents = man.get("consents")
+    if not isinstance(consents, dict) or not consents:
+        v.append("manifest lacks a consents mapping {consent_id: {participant, withdrawn}}")
+    else:
+        owners = Counter(c.get("participant") for c in consents.values() if not c.get("withdrawn"))
+        dup = [p for p, n in owners.items() if n > 1]
+        if dup:
+            v.append(f"participants with more than one active consent: {sorted(dup)}")
+    if not man.get("researchers"):
+        v.append("manifest lacks researchers (attack presenters)")
+    return v
+
+
+def validate_session(s, man):
+    v = []
+    sid = s.get("session_id", "?")
+    for k in SCHEMA["required"]:
+        if k not in s:
+            v.append(f"{sid}: missing field {k}")
+    if v:
+        return v
+    if s["schema_version"] != 2:
+        v.append(f"{sid}: schema_version {s['schema_version']} != 2")
+    if s["session_type"] not in TYPES:
+        v.append(f"{sid}: invalid session_type {s['session_type']}")
+    if s["attempt_status"] not in CONFIG["attempt_statuses"]:
+        v.append(f"{sid}: invalid attempt_status {s['attempt_status']}")
+    for mod in ("liveness", "face", "behaviour"):
+        for k in SCHEMA["properties"][mod]["required"]:
+            if k not in s[mod]:
+                v.append(f"{sid}: {mod}.{k} missing")
+    consents = man.get("consents") or {}
+
+    def check_consent(cid, who, role):
+        c = consents.get(cid)
+        if c is None:
+            v.append(f"{sid}: {role} consent {cid} not in registry")
+        elif c.get("withdrawn"):
+            v.append(f"{sid}: {role} consent {cid} is withdrawn")
+        elif c.get("participant") != who:
+            v.append(f"{sid}: {role} consent {cid} belongs to {c.get('participant')}, not {who}")
+
+    t, claimed, acting = s["session_type"], s["claimed_identity"], s["acting_identity"]
+    check_consent(s["consent"].get("claimed"), claimed, "claimed")
+    if t == "genuine":
+        if acting != claimed:
+            v.append(f"{sid}: genuine session must have acting_identity == claimed_identity")
+    elif t == "zero_effort_impostor":
+        if not acting or acting == claimed:
+            v.append(f"{sid}: zero-effort impostor needs a different acting participant")
+    elif t in ATTACKS:
+        if acting is not None:
+            v.append(f"{sid}: attack session must have acting_identity null (no live participant)")
+        if s.get("presenter_id") not in (man.get("researchers") or []):
+            v.append(f"{sid}: attack presenter {s.get('presenter_id')} is not a registered researcher")
+    if acting:
+        check_consent(s["consent"].get("acting"), acting, "acting")
+    if man.get("partition_salt"):
+        pc = assign(claimed, man["partition_salt"])
+        if s["partition"] != pc:
+            v.append(f"{sid}: stored partition {s['partition']} != pre-registered {pc} for {claimed}")
+        if acting and assign(acting, man["partition_salt"]) != pc:
+            v.append(f"{sid}: CROSS-PARTITION session (acting {acting} vs claimed {claimed})")
+    return v
+
+
+def validate_counts(sessions, man):
+    v = []
+    salt = man.get("partition_salt", "")
+    people = sorted({c["participant"] for c in (man.get("consents") or {}).values() if not c.get("withdrawn")})
+    if len(people) < MIN["participants_total"]:
+        v.append(f"{len(people)} consented participants < {MIN['participants_total']}")
+    if salt:
+        per_part = Counter(assign(p, salt) for p in people)
+        for part, need in MIN["participants_per_partition"].items():
+            if per_part.get(part, 0) < need:
+                v.append(f"partition {part}: {per_part.get(part, 0)} participants < {need}")
+    gen = defaultdict(list)
+    ze_targets = defaultdict(set)
+    ze_claimed = Counter()
+    att = Counter()
+    for s in sessions:
+        if s["session_type"] == "genuine":
+            gen[s["claimed_identity"]].append(s["timestamp_utc"][:10])
+        elif s["session_type"] == "zero_effort_impostor":
+            ze_targets[s["acting_identity"]].add(s["claimed_identity"])
+            ze_claimed[s["claimed_identity"]] += 1
+        elif s["session_type"] in ATTACKS:
+            att[(s["claimed_identity"], s["session_type"])] += 1
+    for p in people:
+        if len(gen[p]) < MIN["genuine_per_participant"]:
+            v.append(f"{p}: {len(gen[p])} genuine sessions < {MIN['genuine_per_participant']}")
+        if len(set(gen[p])) < MIN["genuine_distinct_utc_days_per_participant"]:
+            v.append(f"{p}: genuine sessions on {len(set(gen[p]))} day(s) < "
+                     f"{MIN['genuine_distinct_utc_days_per_participant']}")
+        if len(ze_targets[p]) < MIN["zero_effort_distinct_targets_per_acting_participant"]:
+            v.append(f"{p}: zero-effort attempts against {len(ze_targets[p])} accounts < "
+                     f"{MIN['zero_effort_distinct_targets_per_acting_participant']}")
+        if ze_claimed[p] < MIN["zero_effort_attempts_per_claimed_identity"]:
+            v.append(f"{p}: account received {ze_claimed[p]} zero-effort attempts < "
+                     f"{MIN['zero_effort_attempts_per_claimed_identity']}")
+        for sp in ATTACKS:
+            if att[(p, sp)] < MIN["attack_attempts_per_species_per_claimed_identity"]:
+                v.append(f"{p}: {att[(p, sp)]} {sp} attempts < "
+                         f"{MIN['attack_attempts_per_species_per_claimed_identity']}")
+    return v
 
 
 def load_and_validate(sessions_dir: Path):
     man_p = sessions_dir / "manifest.json"
     if not sessions_dir.is_dir() or not man_p.exists():
-        raise Blocked(f"no linked-session manifest at {man_p}")
+        raise Blocked([f"no linked-session manifest at {man_p}"])
     man = json.loads(man_p.read_text())
-    if not man.get("ethics_approval_id"):
-        raise Blocked("manifest lacks ethics_approval_id")
-    consents = set(man.get("consent_ids", []))
-    if not consents:
-        raise Blocked("manifest lists no consent IDs")
-    if man.get("synthetic") or man.get("simulated"):
-        raise Blocked("synthetic/simulated sessions are not admissible")
+    violations = validate_manifest(man)
     sessions = []
     for p in sorted((sessions_dir / "sessions").glob("*.json")):
         s = json.loads(p.read_text())
-        missing = [k for k in REQUIRED if k not in s]
-        if missing:
-            raise Blocked(f"{p.name}: missing fields {missing}")
-        if s["consent_id"] not in consents:
-            raise Blocked(f"{p.name}: consent_id not in manifest")
+        violations += validate_session(s, man)
         sessions.append(s)
-    parts = {s["participant"] for s in sessions}
-    if len(parts) < MIN_PARTICIPANTS:
-        raise Blocked(f"{len(parts)} participants < pre-registered minimum {MIN_PARTICIPANTS}")
-    for q in parts:
-        n = sum(1 for s in sessions if s["participant"] == q and s["session_type"] == "genuine")
-        if n < MIN_GENUINE_PER_PARTICIPANT:
-            raise Blocked(f"participant {q}: {n} genuine sessions < {MIN_GENUINE_PER_PARTICIPANT}")
+    if not violations:
+        violations += validate_counts(sessions, man)
+    if violations:
+        raise Blocked(violations)
     return man, sessions
 
 
-# ----------------------------------------------------------------- scoring
-def _face(s):
-    v = s["face"].get("similarity")
-    ok = s["attempt_status"] == "completed" and not s["face"].get("fta") and v is not None
-    return float(v) if ok else -np.inf
-
-
-def _beh(s):
-    v = s["behaviour"].get("overall_similarity", s["behaviour"].get("keystroke_similarity"))
-    return float(v) if (s["attempt_status"] == "completed" and v is not None) else -np.inf
-
-
-def _live(s):
-    return bool(s["attempt_status"] == "completed" and s["liveness"].get("passed"))
+# ======================================================================= analysis
+def _score(block, key):
+    if not block.get("measured"):
+        return np.nan
+    x = block.get(key)
+    return float(x) if x is not None and np.isfinite(float(x)) else np.nan
 
 
 def table(sessions):
-    rows = [s for s in sessions if s["session_type"] != "enrolment"]
     return {
-        "claimed": np.array([s["claimed_identity"] for s in rows]),
-        "type": np.array([s["session_type"] for s in rows]),
-        "F": np.array([_face(s) for s in rows]),
-        "B": np.array([_beh(s) for s in rows]),
-        "L": np.array([_live(s) for s in rows]),
-        "status": np.array([s["attempt_status"] for s in rows]),
+        "claimed": np.array([s["claimed_identity"] for s in sessions]),
+        "acting": np.array([s["acting_identity"] or "" for s in sessions]),
+        "type": np.array([s["session_type"] for s in sessions]),
+        "partition": np.array([s["partition"] for s in sessions]),
+        "F": np.array([_score(s["face"], "similarity") for s in sessions]),
+        "B": np.array([_score(s["behaviour"], "overall_similarity") for s in sessions]),
+        "L": np.array([bool(s["liveness"].get("measured") and s["liveness"].get("passed")) for s in sessions]),
+        "L_measured": np.array([bool(s["liveness"].get("measured")) for s in sessions]),
     }
 
 
@@ -110,122 +219,175 @@ def _sub(t, mask):
     return {k: v[mask] for k, v in t.items()}
 
 
+def _eer_thr(s, y):
+    from rfx import metrics as M
+    return M.eer_threshold(s, y)
+
+
 def calibrate(dev, fixed_face=None, fixed_beh=None):
-    """All operating points from dev only.  Genuine vs zero-effort impostor."""
+    """Operating points from dev genuine vs zero-effort attempts with measured scores."""
     from rfx import metrics as M
     m = np.isin(dev["type"], ["genuine", "zero_effort_impostor"])
     y = (dev["type"][m] == "genuine").astype(int)
     F, B = dev["F"][m], dev["B"][m]
-    cal = {"face_threshold": fixed_face if fixed_face is not None else M.eer_threshold(F, y),
-           "behaviour_threshold": fixed_beh if fixed_beh is not None else M.eer_threshold(B, y)}
-    fin = lambda a: a[np.isfinite(a)]  # noqa: E731
-    gF, gB = fin(F[y == 1]), fin(B[y == 1])
+    okF, okB = np.isfinite(F), np.isfinite(B)
+    cal = {"n_dev_calibration_attempts": int(m.sum()),
+           "dev_missing": {"F": int((~okF).sum()), "B": int((~okB).sum())}}
+    cal["face_threshold"] = float(fixed_face) if fixed_face is not None else _eer_thr(F[okF], y[okF])
+    cal["behaviour_threshold"] = float(fixed_beh) if fixed_beh is not None else _eer_thr(B[okB], y[okB])
+    gF, gB = F[okF & (y == 1)], B[okB & (y == 1)]
     cal["z"] = {"F": [float(gF.mean()), float(gF.std() or 1.0)], "B": [float(gB.mean()), float(gB.std() or 1.0)]}
+    both = okF & okB
     best = None
     for w in np.linspace(0, 1, 21):
-        s = fuse(F, B, w, cal["z"])
-        e = M.eer(s, y)[0]
+        s = fuse(F[both], B[both], float(w), cal["z"])
+        e = M.eer(s, y[both])[0]
         if best is None or e < best[0] - 1e-12:
             best = (e, float(w))
     cal["fusion_weight_face"] = best[1]
-    cal["fusion_threshold"] = M.eer_threshold(fuse(F, B, best[1], cal["z"]), y)
+    cal["fusion_threshold"] = _eer_thr(fuse(F[both], B[both], best[1], cal["z"]), y[both])
     return cal
 
 
 def fuse(F, B, w, z):
-    zf = np.where(np.isfinite(F), (F - z["F"][0]) / z["F"][1], -10.0)
-    zb = np.where(np.isfinite(B), (B - z["B"][0]) / z["B"][1], -10.0)
-    return w * zf + (1 - w) * zb
+    """z-normalised weighted sum; NaN (missing) propagates and is rejected downstream."""
+    return w * (F - z["F"][0]) / z["F"][1] + (1 - w) * (B - z["B"][0]) / z["B"][1]
 
 
 def decisions(t, cal):
-    f = t["F"] >= cal["face_threshold"]
-    b = t["B"] >= cal["behaviour_threshold"]
-    fb = fuse(t["F"], t["B"], cal["fusion_weight_face"], cal["z"]) >= cal["fusion_threshold"]
+    """Fail-closed accept decisions: a missing modality score is a rejection."""
+    with np.errstate(invalid="ignore"):
+        f = np.isfinite(t["F"]) & (t["F"] >= cal["face_threshold"])
+        b = np.isfinite(t["B"]) & (t["B"] >= cal["behaviour_threshold"])
+        fused = fuse(t["F"], t["B"], cal["fusion_weight_face"], cal["z"])
+        fb = np.isfinite(fused) & (fused >= cal["fusion_threshold"])
     L = t["L"]
     return {"F": f, "L": L, "B": b, "F+L": f & L, "F+B": fb, "L+B": L & b, "F+L+B": fb & L}
 
 
-def rates(t, d):
-    g = t["type"] == "genuine"
-    z = t["type"] == "zero_effort_impostor"
-    out = {"frr": float(np.mean(~d[g])) if g.any() else None,
-           "far_zero_effort": float(np.mean(d[z])) if z.any() else None}
+def rates(t, d, w=None):
+    w = np.ones(len(d)) if w is None else w
+    out = {}
+
+    def wmean(mask, x):
+        sw = w[mask].sum()
+        return float((w[mask] * x[mask]).sum() / sw) if sw > 0 else None
+
+    out["frr"] = wmean(t["type"] == "genuine", (~d).astype(float))
+    out["far_zero_effort"] = wmean(t["type"] == "zero_effort_impostor", d.astype(float))
     for a in ATTACKS:
-        m = t["type"] == a
-        out[f"iapmr_{a}"] = float(np.mean(d[m])) if m.any() else None
+        out[f"iapmr_{a}"] = wmean(t["type"] == a, d.astype(float))
     if out["frr"] is not None and out["far_zero_effort"] is not None:
         out["hter"] = (out["frr"] + out["far_zero_effort"]) / 2
     return out
 
 
-def bootstrap(t, cal, n_boot, rng):
-    ids = np.unique(t["claimed"])
-    idx_by = {i: np.where(t["claimed"] == i)[0] for i in ids}
-    samples = {c: [] for c in COMBOS}
-    diffs = {c: [] for c in COMBOS}
+def macro_rates(t, d):
+    """Average over claimed identities of per-identity error rates."""
+    out = {}
+    for key, typ, err in (("frr", "genuine", lambda x: ~x), ("far_zero_effort", "zero_effort_impostor", lambda x: x),
+                          *[(f"iapmr_{a}", a, lambda x: x) for a in ATTACKS]):
+        vals = []
+        for ident in np.unique(t["claimed"]):
+            m = (t["claimed"] == ident) & (t["type"] == typ)
+            if m.any():
+                vals.append(float(np.mean(err(d[m]))))
+        out[key] = float(np.mean(vals)) if vals else None
+    return out
+
+
+def cluster_weights(t, rng):
+    """Two-way participant cluster bootstrap weights (claimed x acting)."""
+    people = np.unique(np.concatenate([t["claimed"], t["acting"][t["acting"] != ""]]))
+    draw = rng.choice(people, size=len(people), replace=True)
+    cnt = Counter(draw.tolist())
+    wc = np.array([cnt.get(c, 0) for c in t["claimed"]], float)
+    wa = np.array([cnt.get(a, 0) if (a and a != c) else 1 for a, c in zip(t["acting"], t["claimed"])], float)
+    return wc * wa
+
+
+def bootstrap(t, d, n_boot, rng):
+    samples = {c: defaultdict(list) for c in COMBOS}
     for _ in range(n_boot):
-        pick = rng.choice(ids, size=len(ids), replace=True)
-        idx = np.concatenate([idx_by[i] for i in pick])
-        tb = _sub(t, idx)
-        d = decisions(tb, cal)
-        base = rates(tb, d["F"])
+        w = cluster_weights(t, rng)
+        base = rates(t, d["F"], w)
         for c in COMBOS:
-            r = rates(tb, d[c])
-            samples[c].append(r)
+            r = rates(t, d[c], w)
+            for k, val in r.items():
+                if val is not None:
+                    samples[c][k].append(val)
             if r.get("hter") is not None and base.get("hter") is not None:
-                diffs[c].append(r["hter"] - base["hter"])
-    ci = {}
-    for c in COMBOS:
-        ci[c] = {}
-        for k in samples[c][0]:
-            v = np.array([s[k] for s in samples[c] if s[k] is not None])
-            if v.size:
-                ci[c][k] = [float(np.percentile(v, 2.5)), float(np.percentile(v, 97.5))]
-        if diffs[c]:
-            ci[c]["hter_minus_face_only"] = [float(np.percentile(diffs[c], 2.5)),
-                                             float(np.percentile(diffs[c], 97.5))]
-    return ci
+                samples[c]["hter_minus_face_only"].append(r["hter"] - base["hter"])
+    return {c: {k: [float(np.percentile(v, 2.5)), float(np.percentile(v, 97.5))] for k, v in samples[c].items() if v}
+            for c in COMBOS}
 
 
-def mcnemar_exact(a, b):
-    """Exact two-sided McNemar on paired booleans a, b."""
-    from scipy.stats import binomtest
-    n01 = int(np.sum(~a & b))
-    n10 = int(np.sum(a & ~b))
-    n = n01 + n10
-    p = 1.0 if n == 0 else float(binomtest(n01, n, 0.5).pvalue)
-    return {"discordant_a_only": n10, "discordant_b_only": n01, "p_value": p}
+def cluster_permutation_test(errors_a, errors_b, clusters, n_perm, rng):
+    """Paired test of two decision rules with sessions clustered by identity.
+
+    Statistic: sum over clusters of (errors_a - errors_b).  Under H0 the labels
+    a/b are exchangeable within a cluster, so each cluster's difference is
+    sign-flipped independently.  Two-sided Monte Carlo p-value with +1 correction.
+    """
+    diffs = np.array([float(np.sum(errors_a[clusters == k]) - np.sum(errors_b[clusters == k]))
+                      for k in np.unique(clusters)])
+    obs = abs(diffs.sum())
+    if not np.any(diffs):
+        return {"statistic": 0.0, "p_value": 1.0, "n_clusters": int(diffs.size), "n_discordant_clusters": 0}
+    signs = rng.choice([-1.0, 1.0], size=(n_perm, diffs.size))
+    null = np.abs(signs @ diffs)
+    p = (np.sum(null >= obs - 1e-12) + 1) / (n_perm + 1)
+    return {"statistic": float(diffs.sum()), "p_value": float(p), "n_clusters": int(diffs.size),
+            "n_discordant_clusters": int(np.count_nonzero(diffs))}
 
 
-def evaluate(man, sessions, out: Path, seed: int, n_boot: int = 2000):
+def missingness(t):
+    out = {}
+    for typ in TYPES:
+        m = t["type"] == typ
+        if m.any():
+            out[typ] = {"n": int(m.sum()), "F_missing": int(np.sum(~np.isfinite(t["F"][m]))),
+                        "B_missing": int(np.sum(~np.isfinite(t["B"][m]))),
+                        "L_not_measured": int(np.sum(~t["L_measured"][m]))}
+    return out
+
+
+def evaluate(man, sessions, out: Path, seed: int, n_boot: int | None = None, n_perm: int | None = None):
     from rfx.provenance import write_json
+    n_boot = n_boot or CONFIG["statistics"]["bootstrap_resamples"]
+    n_perm = n_perm or CONFIG["statistics"]["permutations"]
     t_all = table(sessions)
-    ids = np.unique(t_all["claimed"])
-    rng = np.random.default_rng(seed)
-    perm = rng.permutation(ids)
-    dev_ids = set(perm[: len(perm) // 3].tolist())
-    dev = _sub(t_all, np.isin(t_all["claimed"], list(dev_ids)))
-    test = _sub(t_all, ~np.isin(t_all["claimed"], list(dev_ids)))
-    res = {"n_sessions": len(sessions), "n_claimed_identities": len(ids),
-           "dev_identities": sorted(dev_ids), "seed": seed, "n_bootstrap": n_boot,
-           "attempt_status_counts_test": {s: int(np.sum(test["status"] == s)) for s in np.unique(test["status"])},
-           "counts_test": {k: int(np.sum(test["type"] == k)) for k in
-                           ("genuine", "zero_effort_impostor") + ATTACKS}}
+    dev = _sub(t_all, t_all["partition"] == "dev")
+    test = _sub(t_all, t_all["partition"] == "test")
+    dev_people = set(dev["claimed"]) | set(dev["acting"][dev["acting"] != ""])
+    test_people = set(test["claimed"]) | set(test["acting"][test["acting"] != ""])
+    overlap = sorted(dev_people & test_people)
+    if overlap:
+        raise Blocked([f"identities present in both partitions: {overlap}"])
+    res = {"protocol_version": CONFIG["protocol_version"], "n_sessions": len(sessions),
+           "participants": {"dev": len(dev_people), "test": len(test_people)},
+           "counts_test": {k: int(np.sum(test["type"] == k)) for k in TYPES},
+           "missingness": {"dev": missingness(dev), "test": missingness(test)},
+           "seed": seed, "n_bootstrap": n_boot, "n_permutations": n_perm,
+           "statistics_note": CONFIG["statistics"]}
+    fx = CONFIG["app_fixed_thresholds"]
     for name, cal in (("dev_calibrated", calibrate(dev)),
-                      ("app_fixed_thresholds", calibrate(dev, fixed_face=0.55, fixed_beh=0.35))):
+                      ("app_fixed_thresholds", calibrate(dev, fixed_face=fx["face_similarity"],
+                                                       fixed_beh=fx["behaviour_overall_similarity_anomaly_below"]))):
         d = decisions(test, cal)
-        block = {"calibration": cal, "combinations": {}}
-        ci = bootstrap(test, cal, n_boot, np.random.default_rng(seed + 1))
+        ci = bootstrap(test, d, n_boot, np.random.default_rng(seed + 1))
         g = test["type"] == "genuine"
-        imp = ~g
+        block = {"calibration": cal, "combinations": {}}
         for c in COMBOS:
-            block["combinations"][c] = {
-                "test": rates(test, d[c]), "bootstrap_ci95": ci[c],
-                "mcnemar_vs_face_only": None if c == "F" else {
-                    "genuine_rejections": mcnemar_exact(~d["F"][g], ~d[c][g]),
-                    "impostor_and_attack_acceptances": mcnemar_exact(d["F"][imp], d[c][imp])},
-            }
+            entry = {"test_pooled": rates(test, d[c]), "test_macro_over_claimed_identities": macro_rates(test, d[c]),
+                     "cluster_bootstrap_ci95": ci[c]}
+            if c != "F":
+                rng = np.random.default_rng(seed + 2)
+                entry["paired_vs_face_only"] = {
+                    "genuine_rejections": cluster_permutation_test((~d[c])[g], (~d["F"])[g], test["claimed"][g], n_perm, rng),
+                    "impostor_and_attack_acceptances": cluster_permutation_test(d[c][~g], d["F"][~g], test["claimed"][~g], n_perm, rng),
+                }
+            block["combinations"][c] = entry
         res[name] = block
     write_json(out / "linked_session_metrics.json", res)
     return res
@@ -236,15 +398,16 @@ def main():
     ap.add_argument("--sessions", required=True, type=Path)
     ap.add_argument("--out", type=Path, default=Path("results/linked_session"))
     ap.add_argument("--seed", type=int, default=20261201)
-    ap.add_argument("--bootstrap", type=int, default=2000)
     a = ap.parse_args()
     try:
         man, sessions = load_and_validate(a.sessions)
     except Blocked as exc:
-        print(f"BLOCKED: {exc}")
+        print("BLOCKED:")
+        for v in exc.violations:
+            print("  -", v)
         sys.exit(BLOCKED_EXIT)
     a.out.mkdir(parents=True, exist_ok=True)
-    print(json.dumps(evaluate(man, sessions, a.out, a.seed, a.bootstrap), indent=2))
+    print(json.dumps(evaluate(man, sessions, a.out, a.seed), indent=2))
 
 
 if __name__ == "__main__":
