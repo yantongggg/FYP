@@ -1,5 +1,6 @@
 // FIXED BehavioralMonitor.tsx - Proper Continuous Monitoring with Real-time Updates
 
+import { authHeaders, setStepUpChallenge } from '../lib/serverSession';
 import React, { useEffect, useRef, useCallback, useState } from 'react';
 import { useAuth } from '../contexts/AuthContext';
 import { Activity, AlertTriangle, CheckCircle, Clock, Mouse, Keyboard } from 'lucide-react';
@@ -26,7 +27,10 @@ interface MouseEvent {
 
 interface VerificationResult {
   success: boolean;
-  similarity_score: number;
+  similarity_score: number | null;
+  engine?: string;
+  risk_level?: string;
+  recommended_action?: 'none' | 'step_up' | 'lock_recommended';
   is_anomaly: boolean;
   action_taken: string;
   severity: string;
@@ -52,7 +56,7 @@ const BehavioralMonitor: React.FC<BehavioralMonitorProps> = ({
   pageContext = 'unknown',
   showDebugUI = true
 }) => {
-  const { userData } = useAuth();
+  const { userData, logout } = useAuth();
   const [isCollecting, setIsCollecting] = useState(false);
   const [lastVerification, setLastVerification] = useState<Date | null>(null);
   const [connectionStatus, setConnectionStatus] = useState<'online' | 'offline' | 'error'>('online');
@@ -224,6 +228,7 @@ const BehavioralMonitor: React.FC<BehavioralMonitorProps> = ({
       const response = await fetch('http://localhost:5000/api/behavioral-check', {
         method: 'POST',
         headers: {
+          ...authHeaders(),
           'Content-Type': 'application/json',
         },
         body: JSON.stringify({
@@ -246,7 +251,26 @@ const BehavioralMonitor: React.FC<BehavioralMonitorProps> = ({
       }
 
       const result: VerificationResult = await response.json();
-      
+
+      // v2 engine: no fused similarity; behaviour only requests step-up re-authentication.
+      if (result.engine === 'v2') {
+        setMonitoringStats(prev => ({
+          ...prev,
+          verificationsRun: prev.verificationsRun + 1,
+          anomaliesDetected: prev.anomaliesDetected + (result.is_anomaly ? 1 : 0)
+        }));
+        if (result.recommended_action === 'step_up') {
+          setStepUpChallenge((result as any).step_up_challenge_id);
+          window.location.href = `/reauth?return=${encodeURIComponent(window.location.pathname)}`;
+        } else if (result.recommended_action === 'lock_recommended') {
+          setStepUpChallenge(null);
+          alert('Repeated failed re-authentication. You will be signed out for security.');
+          await logout();
+          window.location.href = '/login?reason=security_reauth_failed';
+        }
+        return;
+      }
+
       console.log('  FIXED Monitor: Behavioral verification result:', {
         similarity: result.similarity_score,
         action: result.action_taken,
@@ -364,7 +388,7 @@ const BehavioralMonitor: React.FC<BehavioralMonitorProps> = ({
         const criticalAlert = `  CRITICAL SECURITY ALERT  \n\n` +
           `Unusual behavioral patterns detected during continuous monitoring.\n\n` +
           `Page: ${currentPageContext}\n` +
-          `Similarity Score: ${(result.similarity_score * 100).toFixed(1)}%\n` +
+          `Similarity Score: ${((result.similarity_score ?? 0) * 100).toFixed(1)}%\n` +
           `Session: ${sessionId}\n\n` +
           `Your account has been flagged for security review.\n` +
           `Please contact security if you believe this is an error.`;

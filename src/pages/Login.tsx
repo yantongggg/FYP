@@ -1,3 +1,4 @@
+import { setServerSession } from '../lib/serverSession';
 import React, { useState, useRef, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { 
@@ -129,6 +130,7 @@ const Login: React.FC = () => {
           email: result.email,
           role: result.role
         });
+        setServerSession(result.session_token);   // server-issued session (backend/utils/session_tokens.py)
         await login(formData.email, formData.password);
         navigate('/dashboard');
         
@@ -283,6 +285,7 @@ const Login: React.FC = () => {
       
       if (result.success) {
         // Face verification successful - complete login
+        setServerSession(result.session_token);   // server-issued session (backend/utils/session_tokens.py)
         await login(formData.email, formData.password);
         navigate('/dashboard');
       } else {
@@ -390,6 +393,7 @@ const Login: React.FC = () => {
       
       if (result.success) {
         // OTP verification successful - complete login
+        setServerSession(result.session_token);   // server-issued session (backend/utils/session_tokens.py)
         await login(formData.email, formData.password);
         navigate('/dashboard');
       } else {

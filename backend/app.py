@@ -39,6 +39,11 @@ from ml_models.face_verification import FaceVerificationModel
 
 face_verifier = FaceVerificationModel()
 supabase_manager = SupabaseManager()
+from ml_models.auth_config import engine as auth_engine
+from routes.behavioral_v2 import (behavioral_v2_bp, behavioral_check_v2, init_behavioral_v2,
+                                  issue_session, require_session_owner, sensitive_operation_guard)
+AUTH_ENGINE = auth_engine()
+init_behavioral_v2(supabase_manager)
 
 # Enhanced logging
 logging.basicConfig(
@@ -74,6 +79,7 @@ except Exception as e:
 
 # Flask App with CORS
 app = Flask(__name__)
+app.register_blueprint(behavioral_v2_bp)
 CORS(app, resources={
     r"/api/*": {
         "origins": [
@@ -552,7 +558,9 @@ def login_user():
                 'email': user['email'],
                 'username': user.get('username', ''),
                 'role': user.get('role', 'admin'),
-                'message': 'Admin demo login successful without biometric'
+                'message': 'Admin demo login successful without biometric',
+                # weak session: usable for monitoring, never for behavioural enrolment
+                'session_token': issue_session(user['id'], 'admin_demo_bypass', strong=False)
             })
 
         # Step 4: Check enrollment status and enforce biometric verification for ALL other users
@@ -747,7 +755,8 @@ def verify_login_otp():
                     'email': user['email'],
                     'username': user['username'],
                     'role': user.get('role', 'user'),
-                    'login_method': 'otp_fallback'
+                    'login_method': 'otp_fallback',
+                    'session_token': issue_session(user['id'], 'otp_fallback', strong=False)
                 })
             else:
                 return jsonify({
@@ -907,6 +916,14 @@ def update_profile():
     try:
         data = request.get_json()
         user_id = data.get('user_id')
+        # Always: a valid server session for this same user (identity and ownership).
+        blocked = require_session_owner(user_id)
+        if blocked:
+            return blocked
+        # Additionally, when behavioural step-up is enabled: no unresolved step-up challenge.
+        blocked = sensitive_operation_guard(user_id)
+        if blocked:
+            return blocked
         username = data.get('username')
         email = data.get('email')
         new_password = data.get('new_password')
@@ -2232,6 +2249,10 @@ def sequential_liveness_detect_optimized():
 @app.route('/api/behavioral-check', methods=['POST'])
 @cross_origin()
 def enhanced_behavioral_check_fixed():
+    if AUTH_ENGINE == 'v2':
+        # v2: explicit missing data, no default scores, risk-based step-up
+        # (backend/ml_models/continuous_auth.py). Legacy path below kept for comparison.
+        return behavioral_check_v2()
     try:
         data = request.get_json()
         user_id = data.get('user_id')
@@ -2660,6 +2681,7 @@ def biometric_login_verify():
             logger.info(f"Biometric login successful for user {user_id}")
             return jsonify({
                 'success': True,
+                'session_token': issue_session(user_id, 'password+liveness+face', strong=True),
                 'similarity_score': similarity_score,
                 'message': 'Biometric verification successful'
             })

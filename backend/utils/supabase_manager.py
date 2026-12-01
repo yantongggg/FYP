@@ -931,6 +931,22 @@ class SupabaseManager:
                 }
             }
             
+            # v2 templates (multi-sample keystroke enrolment; mouse enrols progressively
+            # from post-login monitoring windows). Insufficient samples fail explicitly.
+            from ml_models import auth_config, keystroke_auth
+            cfg = auth_config.load_config()
+            if auth_config.engine(cfg) == 'v2':
+                samples = behavioral_data.get('enrolmentSamples') or []
+                kt = keystroke_auth.enrol_from_events(samples, cfg)
+                if kt.get('status') != 'ready':
+                    return {"success": False,
+                            "error": "Keystroke enrolment needs at least "
+                                     f"{cfg['keystroke']['min_enrolment_samples']} valid typings of the reference "
+                                     f"sentence (got {kt.get('n', 0)}; rejected: {kt.get('rejected_samples', [])})"}
+                pattern_data["keystroke_v2"] = kt
+                pattern_data["keystroke_free_text_v2"] = keystroke_auth.free_text_enrol(samples, cfg)
+                pattern_data["mouse_v2"] = {"status": "enrolling", "buffer": []}
+
             behavioral_record = {
                 "user_id": user_id,
                 "pattern_data": pattern_data,
