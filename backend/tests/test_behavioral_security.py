@@ -111,6 +111,9 @@ class EndpointSecurityTests(unittest.TestCase):
         from flask import Flask
         from routes import behavioral_v2 as BV
         self.BV = BV
+        saved = (BV.AUTHENTICATOR, BV.TOKENS, dict(BV._SUPABASE))     # restore module globals afterwards
+        self.addCleanup(lambda: (setattr(BV, "AUTHENTICATOR", saved[0]), setattr(BV, "TOKENS", saved[1]),
+                                 BV._SUPABASE.update(saved[2])))
         self.db = FakeDB()
         self.clk = Clock()
         BV.init_behavioral_v2(SimpleNamespace(client=self.db))
@@ -120,8 +123,11 @@ class EndpointSecurityTests(unittest.TestCase):
         BV.TOKENS = SessionTokens(SECRET, clock=self.clk)
         app = Flask("t")
         app.add_url_rule("/api/behavioral-check", view_func=BV.behavioral_check_v2, methods=["POST"])
-        app.add_url_rule("/api/update-profile", view_func=lambda: (BV.sensitive_operation_guard(
-            __import__("flask").request.get_json().get("user_id")) or ({"success": True}, 200)), methods=["POST"])
+        def update_profile():                                    # mirrors app.update_profile's guards
+            uid = __import__("flask").request.get_json().get("user_id")
+            return (BV.require_session_owner(uid) or BV.sensitive_operation_guard(uid)
+                    or ({"success": True}, 200))
+        app.add_url_rule("/api/update-profile", view_func=update_profile, methods=["POST"])
         app.register_blueprint(BV.behavioral_v2_bp)
         self.c = app.test_client()
         for uid in ("alice", "bob"):
@@ -189,9 +195,24 @@ class EndpointSecurityTests(unittest.TestCase):
         self.assertEqual(auth.step_up("x", "s", "c", typing("x"), {})["status"], "disabled")
         self.assertEqual(u["failed_step_ups"], 99)               # unchanged
 
-    def test_sensitive_guard_inactive_in_monitor_only(self):
-        self.make()
-        self.assertEqual(self.c.post("/api/update-profile", json={"user_id": "alice"}).status_code, 200)
+    def test_profile_update_requires_owner_session_in_monitor_only(self):
+        BV = self.make()
+        self.assertFalse(BV.AUTHENTICATOR.enabled())
+        self.assertEqual(self.c.post("/api/update-profile", json={"user_id": "alice"}).status_code, 401)
+        bad = {"Authorization": "Bearer forged.token"}
+        self.assertEqual(self.c.post("/api/update-profile", json={"user_id": "alice"}, headers=bad).status_code, 401)
+        self.assertEqual(self.c.post("/api/update-profile", json={"user_id": "bob"}, headers=self.tok("alice")).status_code, 403)
+        self.assertEqual(self.c.post("/api/update-profile", json={}, headers=self.tok("alice")).status_code, 400)
+        self.assertEqual(self.c.post("/api/update-profile", json={"user_id": "alice"}, headers=self.tok("alice")).status_code, 200)
+
+    def test_profile_update_with_revoked_or_expired_session_is_refused(self):
+        BV = self.make()
+        h = self.tok("alice")
+        self.c.post("/api/session/logout", headers=h)
+        self.assertEqual(self.c.post("/api/update-profile", json={"user_id": "alice"}, headers=h).status_code, 401)
+        h = self.tok("alice")
+        self.clk.t += BV.TOKENS.ttl_s + 1
+        self.assertEqual(self.c.post("/api/update-profile", json={"user_id": "alice"}, headers=h).status_code, 401)
 
     # --- P1 template integrity
     def test_enrolment_requires_recent_strong_authentication(self):
@@ -343,6 +364,50 @@ class EndpointSecurityTests(unittest.TestCase):
         self.assertNotIn("session_token", j)                     # no strong token from a weak modality
         self.check(h, t0=5e6)
         self.assertEqual(self.buf("alice"), [])                  # still cannot enrol
+
+
+class AppUpdateProfileWiringTests(unittest.TestCase):
+    """The REAL app.update_profile must check session ownership first, always."""
+    APP = Path(__file__).resolve().parents[1] / "app.py"
+
+    def test_owner_check_precedes_everything_and_is_unconditional(self):
+        import ast
+        fn = next(n for n in ast.walk(ast.parse(self.APP.read_text()))
+                  if isinstance(n, ast.FunctionDef) and n.name == "update_profile")
+        calls = [n.func.id for n in ast.walk(fn) if isinstance(n, ast.Call) and isinstance(n.func, ast.Name)]
+        self.assertIn("require_session_owner", calls)
+        src = ast.get_source_segment(self.APP.read_text(), fn)
+        i_owner = src.index("require_session_owner(")
+        self.assertLess(i_owner, src.index("sensitive_operation_guard("))
+        self.assertLess(i_owner, src.index("supabase_manager"))
+        # not nested under any condition on step-up / engine settings
+        line = next(l for l in src.splitlines() if "require_session_owner(" in l)
+        self.assertEqual(len(line) - len(line.lstrip()), 8)
+
+
+def _have_full_backend():
+    try:
+        import app  # noqa: F401
+        return True
+    except Exception:
+        return False
+
+
+@unittest.skipUnless(_have_full_backend(), "full backend dependencies not installed")
+class RealAppUpdateProfileTests(unittest.TestCase):
+    def test_real_route_monitor_only(self):
+        import app as backend_app
+        from routes import behavioral_v2 as BV
+        self.assertFalse(BV.AUTHENTICATOR.enabled())
+        c = backend_app.app.test_client()
+        tok = BV.TOKENS.issue("alice-id", "password+liveness+face", strong=True)
+        self.assertEqual(c.post("/api/update-profile", json={"user_id": "alice-id", "username": "x"}).status_code, 401)
+        r = c.post("/api/update-profile", json={"user_id": "bob-id", "username": "x"},
+                   headers={"Authorization": f"Bearer {tok}"})
+        self.assertEqual(r.status_code, 403)
+        r = c.post("/api/update-profile", json={"user_id": "alice-id", "username": "x"},
+                   headers={"Authorization": f"Bearer {tok}"})
+        self.assertNotIn(r.status_code, (401, 403))              # passes auth; outcome then depends on the DB
 
 
 class FrontendContractTests(unittest.TestCase):

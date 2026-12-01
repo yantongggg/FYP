@@ -41,7 +41,7 @@ face_verifier = FaceVerificationModel()
 supabase_manager = SupabaseManager()
 from ml_models.auth_config import engine as auth_engine
 from routes.behavioral_v2 import (behavioral_v2_bp, behavioral_check_v2, init_behavioral_v2,
-                                  issue_session, sensitive_operation_guard)
+                                  issue_session, require_session_owner, sensitive_operation_guard)
 AUTH_ENGINE = auth_engine()
 init_behavioral_v2(supabase_manager)
 
@@ -916,7 +916,12 @@ def update_profile():
     try:
         data = request.get_json()
         user_id = data.get('user_id')
-        blocked = sensitive_operation_guard(user_id)   # server-side step-up enforcement (when enabled)
+        # Always: a valid server session for this same user (identity and ownership).
+        blocked = require_session_owner(user_id)
+        if blocked:
+            return blocked
+        # Additionally, when behavioural step-up is enabled: no unresolved step-up challenge.
+        blocked = sensitive_operation_guard(user_id)
         if blocked:
             return blocked
         username = data.get('username')

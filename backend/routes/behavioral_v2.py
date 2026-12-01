@@ -126,6 +126,22 @@ def session_logout():
     return jsonify({"success": True})
 
 
+def require_session_owner(body_user_id):
+    """Always-on ownership check for profile updates, independent of step-up.
+    None if the request carries a valid server session for body_user_id;
+    otherwise (response, status): 401 without/with an invalid session, 403 for
+    another user's id, 400 if no user id is given."""
+    payload = TOKENS.verify(bearer(request))
+    if payload is None:
+        return jsonify({"success": False, "error": "authentication required"}), 401
+    if body_user_id is None:
+        return jsonify({"success": False, "error": "User ID required"}), 400
+    if str(body_user_id) != payload["uid"]:
+        logger.warning("CROSS_USER_PROFILE_UPDATE_REJECTED token_uid=%s body_uid=%s", payload["uid"], body_user_id)
+        return jsonify({"success": False, "error": "user mismatch"}), 403
+    return None
+
+
 def sensitive_operation_guard(body_user_id):
     """None if allowed; otherwise (response, status).  No effect in monitor-only mode."""
     if not AUTHENTICATOR.enabled():

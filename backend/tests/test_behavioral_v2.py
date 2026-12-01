@@ -233,6 +233,9 @@ class EndpointTests(unittest.TestCase):
         from routes import behavioral_v2 as BV
         from utils.session_tokens import SessionTokens
         self.BV = BV
+        saved = (BV.AUTHENTICATOR, BV.TOKENS, dict(BV._SUPABASE))
+        self.addCleanup(lambda: (setattr(BV, "AUTHENTICATOR", saved[0]), setattr(BV, "TOKENS", saved[1]),
+                                 BV._SUPABASE.update(saved[2])))
         self.rows = []
         rows = self.rows
 

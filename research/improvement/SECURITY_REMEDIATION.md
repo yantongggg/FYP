@@ -42,6 +42,27 @@ and mouse scoring modules did not change, and the harness tests still pass.
 A defect found while writing these tests is now fixed: a token whose `strong_at` equalled the challenge time was
 accepted as the fallback. The comparison is now strictly greater.
 
+## Re-review follow-up
+
+- **`/api/update-profile` checks identity and ownership in every mode.** The real handler calls
+  `require_session_owner()` before any other logic, whatever `step_up_enabled` is set to. Without a session, or
+  with a forged, revoked or expired one, it returns 401. With another user's `user_id` it returns 403. The step-up
+  guard is an additional check, applied only when step-up is enabled.
+- **Regression tests, all in monitor-only mode:**
+  - `test_profile_update_requires_owner_session_in_monitor_only`: unauthenticated, forged, cross-user, missing id
+    and own-user cases;
+  - `test_profile_update_with_revoked_or_expired_session_is_refused`;
+  - `AppUpdateProfileWiringTests`: a static check that the real `app.update_profile` runs the owner check first,
+    unconditionally, and before any database access;
+  - `RealAppUpdateProfileTests`: drives the real Flask route; it runs where the full backend stack is installed and
+    is skipped in the minimal CI job.
+- Module globals replaced by tests are now restored after each test, which removes an order dependence.
+- **Behavioural step-up stays disabled by default** (`continuous.step_up_enabled = false`, asserted by
+  `test_shipped_config_is_monitor_only`).
+- **Compatibility consequence.** A user who has no server session cannot update their profile until they sign in
+  through `/login`. This covers a user who is only signed in on the client, for example straight after
+  registration, where the frontend creates its own client-side session.
+
 ## Frontend/backend compatibility
 
 - `src/lib/serverSession.ts` keeps the server token in `sessionStorage`.
@@ -54,13 +75,42 @@ accepted as the fallback. The comparison is now strictly greater.
 
 ## Validation performed
 
-- Backend: 107 tests pass across all files, including 22 new negative security tests and 18 v2 tests.
+- Backend: 110 tests pass with the full backend stack, including 25 negative security tests (22 from the first remediation plus 3 from the re-review follow-up; the real-route test runs here) and 18 v2 tests.
 - A fresh environment with only the CI dependencies (numpy < 2, scikit-learn 1.3.0, Flask 2.3.3) passes both v2
-  files. The stdlib-only `challenge-unit` files pass with plain Python.
+  files. Only `RealAppUpdateProfileTests` and the storage test are skipped there, because they need the full backend. The stdlib-only `challenge-unit` files (6) pass with plain Python.
 - Research: 97 tests pass, including the before/after harness and V3 integrity tests.
 - CI: the new security tests were added to the `behavioural-v2-unit` job.
 
-## Remaining limitations (not fixed here)
+## Remaining limitations (documented, out of scope for this PR)
+
+These only matter if behavioural step-up is enabled, except the last two. Step-up is disabled by default.
+
+- **Step-up recovery.**
+  - After `max_failed_step_ups` failures, the session is revoked and the per-user failure counter stays at its
+    maximum. While step-up is enabled, every later session of that user keeps returning `lock_recommended`, because
+    a successful keystroke step-up is the only thing that resets the counter, and no challenge is issued in this
+    state.
+  - A fresh biometric login lifts the sensitive-operation block but does not reset the counter.
+  - There is no administrator or out-of-band recovery flow, and the counter is lost on a process restart.
+  - An operational recovery procedure, or a counter reset on strong re-authentication, must be designed before
+    step-up is enabled.
+- **Cross-session challenges.**
+  - A challenge belongs to the session that triggered it, but the sensitive-operation block applies to the user.
+  - The user's other sessions are therefore blocked too, yet they cannot answer the challenge by typing, because
+    the challenge is bound to the other session. Only a fresh biometric login, or the original session, resolves it.
+  - A challenge also expires after 300 s. Until monitoring issues a new one, nothing blocks.
+- **Client-generated behavioural evidence.**
+  - Keystroke and mouse events are produced by browser JavaScript. A user, or an attacker, who controls the client
+    can fabricate or replay timing data that looks plausible.
+  - The server prevents the same events from being counted twice, and it binds enrolment to strong
+    authentication. It cannot prove that events came from a real person at a real device.
+  - Behavioural signals therefore remain advisory.
+- **Multiple processes.**
+  - Token revocation, per-user locks, monitoring state, challenges and failure counters live in one process's memory.
+  - With several workers or instances, a revoked token stays valid on the others, locks do not serialise template
+    updates (the last writer can win), and challenges are not shared.
+  - A shared store (for example Redis) and a database-level compare-and-swap on templates would be required.
+
 
 - Token revocation, per-user locks and challenge state are in-process. A multi-worker deployment needs a shared
   store (for example Redis) and a database-level compare-and-swap on templates.

@@ -53,6 +53,6 @@
     "sensitive_operations": [
       "/api/update-profile"
     ],
-    "sensitive_operation_policy": "when step_up_enabled is true, sensitive operations require a valid session token for the same user and no unresolved step-up challenge; a fresh biometric login (strong_at newer than the challenge) resolves it. When false (default) these endpoints behave as before."
+    "sensitive_operation_policy": "/api/update-profile ALWAYS requires a valid server session whose user equals the request's user_id (401 without/invalid/revoked/expired session, 403 for another user's id). Additionally, when step_up_enabled is true, it is refused while a step-up challenge is unresolved; a fresh biometric login (strong_at strictly after the challenge) resolves it."
   }
 }
