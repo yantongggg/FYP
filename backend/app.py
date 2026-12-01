@@ -39,6 +39,10 @@ from ml_models.face_verification import FaceVerificationModel
 
 face_verifier = FaceVerificationModel()
 supabase_manager = SupabaseManager()
+from ml_models.auth_config import engine as auth_engine
+from routes.behavioral_v2 import behavioral_v2_bp, behavioral_check_v2, init_behavioral_v2
+AUTH_ENGINE = auth_engine()
+init_behavioral_v2(supabase_manager)
 
 # Enhanced logging
 logging.basicConfig(
@@ -74,6 +78,7 @@ except Exception as e:
 
 # Flask App with CORS
 app = Flask(__name__)
+app.register_blueprint(behavioral_v2_bp)
 CORS(app, resources={
     r"/api/*": {
         "origins": [
@@ -2232,6 +2237,10 @@ def sequential_liveness_detect_optimized():
 @app.route('/api/behavioral-check', methods=['POST'])
 @cross_origin()
 def enhanced_behavioral_check_fixed():
+    if AUTH_ENGINE == 'v2':
+        # v2: explicit missing data, no default scores, risk-based step-up
+        # (backend/ml_models/continuous_auth.py). Legacy path below kept for comparison.
+        return behavioral_check_v2()
     try:
         data = request.get_json()
         user_id = data.get('user_id')

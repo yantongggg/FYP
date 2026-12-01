@@ -11,8 +11,11 @@ logger = logging.getLogger(__name__)
 class FaceVerificationModel:
     
     def __init__(self):
-        # Very relaxed thresholds for easy authentication
-        self.LOGIN_THRESHOLD = 0.55  # Very relaxed threshold
+        # Configurable threshold (backend/config/auth_config.json, env FACE_LOGIN_THRESHOLD).
+        # The default 0.55 is an uncalibrated legacy value: calibrate it on deployment-domain
+        # data with backend/tools/calibrate_face_threshold.py before relying on it.
+        from ml_models.auth_config import face_login_threshold
+        self.LOGIN_THRESHOLD = face_login_threshold()
         
     def extract_face_encoding_from_base64(self, base64_image):
         try:

@@ -35,7 +35,11 @@ interface MouseEvent {
 
 interface VerificationResult {
   success: boolean;
-  similarity_score: number;
+  similarity_score: number | null;
+  engine?: string;
+  risk_level?: string;
+  recommended_action?: 'none' | 'step_up' | 'lock_recommended';
+  evidence_modalities?: string[];
   is_anomaly: boolean;
   action_taken: string;
   severity: string;
@@ -43,7 +47,7 @@ interface VerificationResult {
 }
 
 const GlobalBehavioralWrapper: React.FC<GlobalBehavioralWrapperProps> = ({ children }) => {
-  const { userData } = useAuth();
+  const { userData, logout } = useAuth();
   
   // CRITICAL FIX: Proper state management for global monitoring
   const [isMonitoring, setIsMonitoring] = useState(false);
@@ -334,6 +338,24 @@ const GlobalBehavioralWrapper: React.FC<GlobalBehavioralWrapperProps> = ({ child
       const result: VerificationResult = await response.json();
       lastCheckRef.current = now;
 
+      // v2 engine (backend/ml_models/continuous_auth.py): no fused similarity exists,
+      // behaviour only requests step-up re-authentication; never fabricate a score.
+      if (result.engine === 'v2') {
+        monitoringStatsRef.current.totalChecks++;
+        if (result.is_anomaly) monitoringStatsRef.current.anomaliesDetected++;
+        if (result.recommended_action === 'step_up' && !window.location.pathname.startsWith('/reauth')) {
+          window.location.href = `/reauth?return=${encodeURIComponent(window.location.pathname)}`;
+        } else if (result.recommended_action === 'lock_recommended') {
+          alert('Repeated failed re-authentication. You will be signed out for security.');
+          await logout();
+          window.location.href = '/login?reason=security_reauth_failed';
+        }
+        const processedTimeV2 = now - (5 * 60 * 1000);
+        behavioralDataRef.current.keystrokes = behavioralDataRef.current.keystrokes.filter(k => k.timestamp > processedTimeV2);
+        behavioralDataRef.current.mouseMovements = behavioralDataRef.current.mouseMovements.filter(m => m.timestamp > processedTimeV2);
+        return;
+      }
+
       // CRITICAL FIX: Update monitoring statistics
       monitoringStatsRef.current.totalChecks++;
       monitoringStatsRef.current.lastSimilarity = result.similarity_score || 0;
@@ -465,7 +487,7 @@ const GlobalBehavioralWrapper: React.FC<GlobalBehavioralWrapperProps> = ({ child
         const criticalAlert = `  CRITICAL SECURITY ALERT  \n\n` +
           `Unusual behavioral patterns detected during your session.\n\n` +
           `  Page: ${currentPage}\n` +
-          `  Similarity Score: ${(result.similarity_score * 100).toFixed(1)}%\n` +
+          `  Similarity Score: ${((result.similarity_score ?? 0) * 100).toFixed(1)}%\n` +
           `  Session Duration: ${Math.floor(sessionDuration / 60)} minutes\n` +
           `  Total Checks: ${monitoringStatsRef.current.totalChecks}\n` +
           ` Average Similarity: ${(monitoringStatsRef.current.averageSimilarity * 100).toFixed(1)}%\n\n` +

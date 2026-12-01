@@ -1,6 +1,6 @@
 // Complete Debugged Register.tsx with Strong Validation and Email Sanitization
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { 
@@ -343,6 +343,13 @@ const Register = () => {
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const [behavioralCaptureActive, setBehavioralCaptureActive] = useState(false);
   const [behavioralCaptureComplete, setBehavioralCaptureComplete] = useState(false);
+  // v2 keystroke enrolment: the reference sentence is typed several times; each
+  // correction-free typing is stored as a separate sample (backend/ml_models/keystroke_auth.py).
+  const REQUIRED_ENROLMENT_SAMPLES = 5;
+  const [enrolmentSamples, setEnrolmentSamples] = useState<any[][]>([]);
+  const [sampleNotice, setSampleNotice] = useState('');
+  const sampleStartRef = useRef(0);
+  const behavioralDataRef = useRef<any>(null);
   
   const navigate = useNavigate();
 
@@ -423,6 +430,8 @@ const Register = () => {
       };
     }
   }, [behavioralCaptureActive]);
+
+  useEffect(() => { behavioralDataRef.current = behavioralData; }, [behavioralData]);
 
   // Countdown effect for OTP
   useEffect(() => {
@@ -665,8 +674,8 @@ const Register = () => {
       return false;
     }
     
-    if (typedText !== "The quick brown fox jumps over the lazy dog.") {
-      setErrors({ behavioral: 'You must type the exact sentence shown' });
+    if (enrolmentSamples.length < REQUIRED_ENROLMENT_SAMPLES) {
+      setErrors({ behavioral: `Type the sentence correctly ${REQUIRED_ENROLMENT_SAMPLES} times (${enrolmentSamples.length} done)` });
       return false;
     }
     
@@ -973,7 +982,8 @@ const Register = () => {
         livenessData: biometricData.livenessData,
         behavioralData: {
           ...behavioralData,
-          typedText: typedText
+          typedText: "The quick brown fox jumps over the lazy dog.",
+          enrolmentSamples: enrolmentSamples
         },
         ekycFiles: {
           frontBase64: ekycData.frontPreview.split(',')[1] || ekycData.frontPreview,
@@ -1523,6 +1533,9 @@ const Register = () => {
                             onClick={() => {
                               setBehavioralCaptureActive(true);
                               setTypedText(''); // Reset typed text
+                              setEnrolmentSamples([]);
+                              setSampleNotice('');
+                              sampleStartRef.current = behavioralData.keystrokes.length;
                             }}
                             className="terminal-button px-6 py-3 rounded font-bold hover-glow"
                           >
@@ -1542,7 +1555,7 @@ const Register = () => {
                           
                           {/* Target Sentence Display */}
                           <div className="bg-green-900/20 border border-green-500/30 rounded-lg p-4 mb-4">
-                            <p className="text-green-400 font-bold mb-2">Please type this sentence exactly:</p>
+                            <p className="text-green-400 font-bold mb-2">Please type this sentence exactly (sample {Math.min(enrolmentSamples.length + 1, REQUIRED_ENROLMENT_SAMPLES)} of {REQUIRED_ENROLMENT_SAMPLES}):</p>
                             <p className="text-cyan-400 text-lg font-mono">
                               The quick brown fox jumps over the lazy dog.
                             </p>
@@ -1555,13 +1568,28 @@ const Register = () => {
                               onChange={(e) => {
                                 setTypedText(e.target.value);
                                 
-                                // Check if sentence is complete
+                                // One complete, correction-free typing = one enrolment sample
                                 if (e.target.value === "The quick brown fox jumps over the lazy dog.") {
-                                  // Auto-complete after correct sentence
                                   setTimeout(() => {
-                                    setBehavioralCaptureActive(false);
-                                    setBehavioralCaptureComplete(true);
-                                  }, 500);
+                                    const all = behavioralDataRef.current?.keystrokes || [];
+                                    const slice = all.slice(sampleStartRef.current);
+                                    sampleStartRef.current = all.length;
+                                    setTypedText('');
+                                    const corrected = slice.some((k: any) => k.type === 'keydown' && (k.key === 'Backspace' || k.key === 'Delete'));
+                                    if (corrected) {
+                                      setSampleNotice('That typing contained a correction. Please type the sentence again without corrections.');
+                                      return;
+                                    }
+                                    setSampleNotice('');
+                                    setEnrolmentSamples(prev => {
+                                      const next = [...prev, slice];
+                                      if (next.length >= REQUIRED_ENROLMENT_SAMPLES) {
+                                        setBehavioralCaptureActive(false);
+                                        setBehavioralCaptureComplete(true);
+                                      }
+                                      return next;
+                                    });
+                                  }, 400);
                                 }
                               }}
                               onPaste={(e) => {
@@ -1594,6 +1622,7 @@ const Register = () => {
                             </div>
                           </div>
                           
+                          {sampleNotice && <p className="text-yellow-400 text-sm mt-2">{sampleNotice}</p>}
                           <p className="text-cyan-400 text-sm mt-4">
                             Also move your mouse naturally while typing.
                           </p>
@@ -1608,9 +1637,9 @@ const Register = () => {
                             Successfully captured {behavioralData.keystrokes.length} keystroke events 
                             and {behavioralData.mouseMovements.length} mouse movement events.
                           </p>
-                          {typedText === "The quick brown fox jumps over the lazy dog." ? (
+                          {enrolmentSamples.length >= REQUIRED_ENROLMENT_SAMPLES ? (
                             <p className="text-green-400 text-sm font-bold">
-                              ✓ Sentence typed correctly
+                              ✓ Sentence typed correctly {enrolmentSamples.length} times
                             </p>
                           ) : (
                             <p className="text-yellow-400 text-sm">

@@ -21,6 +21,7 @@ import DatabaseSchema from './pages/DatabaseSchema';
 import Documentation from './pages/Documentation';
 import LivenessLab from './pages/LivenessLab';
 import ResearchSession from './pages/ResearchSession';
+import ReAuth from './pages/ReAuth';
 
 // Enhanced Dashboard redirect component
 const Dashboard = () => {
@@ -95,6 +96,14 @@ function AppContent() {
                   <UserHome />
                 </ProtectedRoute>
               } 
+            />
+            <Route
+              path="/reauth"
+              element={
+                <ProtectedRoute>
+                  <ReAuth />
+                </ProtectedRoute>
+              }
             />
             <Route 
               path="/edit-profile" 

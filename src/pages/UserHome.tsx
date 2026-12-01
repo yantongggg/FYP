@@ -930,7 +930,7 @@
             setRealTimeStats(prev => ({
               ...prev,
               lastVerificationResult: {
-                similarity: result.similarity_score,
+                similarity: result.similarity_score ?? 0,
                 timestamp: new Date(),
                 anomaly: result.is_anomaly
               }

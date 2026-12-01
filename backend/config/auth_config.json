@@ -1,0 +1,47 @@
+{
+  "version": "2.0.0",
+  "comment": "Authentication thresholds and policy. Every value carries its provenance. Values marked 'uncalibrated' are NOT validated for this deployment; run the calibration workflow (backend/tools/calibrate_face_threshold.py) on deployment-domain data before relying on them.",
+  "engine": "v2",
+  "face": {
+    "login_similarity_threshold": 0.55,
+    "threshold_status": "uncalibrated legacy default (on LFW View 2 this value gives FRR 44.4% / FAR 0.03%; LFW is not the deployment domain, so the LFW-calibrated value is deliberately NOT adopted)",
+    "env_override": "FACE_LOGIN_THRESHOLD",
+    "calibration": null
+  },
+  "keystroke": {
+    "reference_text": "The quick brown fox jumps over the lazy dog.",
+    "min_enrolment_samples": 5,
+    "max_enrolment_samples": 200,
+    "threshold_rule": "user-specific: mean(leave-one-out enrolment scores) - 2.0 * sd(leave-one-out enrolment scores); fixed a priori, never tuned on test data",
+    "threshold_sd_multiplier": 2.0,
+    "reject_samples_with_corrections": true,
+    "deployment_role": "advisory until validated on linked-session data: with the prototype's 5-sample enrolment the matched CMU evaluation gives EER 25.5% (no better than the legacy formula); 50+ samples are needed for EER <= 15% (research/improvement/IMPROVEMENT_REPORT.md)",
+    "free_text_role": "advisory only (no free-text benchmark validation)",
+    "free_text_min_shared_digraphs": 8
+  },
+  "mouse": {
+    "velocity_unit": "px/s",
+    "window_events": 100,
+    "min_enrolment_windows": 20,
+    "max_enrolment_windows": 300,
+    "aggregate_windows": 5,
+    "model": "one-class SVM (RBF, nu=0.1, gamma=scale) on 24 standardised window features, stored as JSON support vectors",
+    "threshold_rule": "user-specific: 5th percentile of the decision values of the user's own enrolment windows; fixed a priori",
+    "threshold_quantile": 0.05,
+    "deployment_role": "advisory (risk signal only): matched Balabit EER 32-36% per window, 27-33% with 5-window aggregation; never locks an account on its own"
+  },
+  "continuous": {
+    "rules": [
+      "when step_up_enabled is false the engine is monitor-only: risk is computed and reported as 'would_step_up', but recommended_action stays 'none'",
+      "a modality with insufficient data or no enrolment contributes NO evidence (never a default score)",
+      "risk 'elevated' if the aggregated mouse score of the last aggregate_windows windows is below the user threshold, or the free-text keystroke score is below its threshold",
+      "risk 'elevated' -> recommended_action 'step_up' (type the reference sentence; verified by the keystroke decision module)",
+      "a failed step-up increments a counter; after max_failed_step_ups the action becomes 'lock_recommended'",
+      "behavioural signals alone never produce 'lock_recommended'"
+    ],
+    "max_failed_step_ups": 2,
+    "state_ttl_seconds": 1800,
+    "step_up_enabled": false,
+    "step_up_status": "disabled by default (monitor-only): neither behavioural modality is accurate enough to trigger re-authentication at the prototype's enrolment sizes (mouse 5-window false step-up rate 93.7% at 20 enrolment windows, 9.9% at 300). Enable only after validation on consented linked sessions."
+  }
+}
