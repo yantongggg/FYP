@@ -207,10 +207,12 @@ class UserState:
             return  # Preserve per-session challenge counts and order across frames.
         self.mode = mode
         if mode == 'login':
-            # Login requirements (less strict)
+            # Login requirements (less strict). ScreenReplayChallenge requires at
+            # least one left AND one right turn (head >= 2); head = 1 raised
+            # ValueError('Invalid action counts') on every login frame.
             self.required_blinks = 2
             self.required_mouth_opens = 1
-            self.required_head_movements = 1
+            self.required_head_movements = 2
         else:
             # Registration requirements (more strict)
             self.required_blinks = 3
