@@ -1,0 +1,60 @@
+{
+  "endpoints": {
+    "biometric_login_verify": {
+      "errors": [
+        "Face verification failed"
+      ],
+      "http_status_counts": {
+        "200": 58,
+        "401": 42
+      },
+      "latency_ms": {
+        "max": 22.97391591127962,
+        "mean": 21.76549750380218,
+        "median": 21.990395907778293,
+        "min": 20.449207979254425,
+        "n": 100,
+        "p95": 22.62644339352846,
+        "p99": 22.966615787008777,
+        "std": 0.6579605024809753
+      }
+    },
+    "liveness_frame_login": {
+      "errors": [
+        "Invalid action counts"
+      ],
+      "http_status_counts": {
+        "400": 50
+      },
+      "latency_ms": {
+        "max": 1.6749999485909939,
+        "mean": 1.4787924569100142,
+        "median": 1.4700834872201085,
+        "min": 1.2998329475522041,
+        "n": 50,
+        "p95": 1.6327710472978652,
+        "p99": 1.6604837449267507,
+        "std": 0.10109609005934903
+      }
+    },
+    "liveness_frame_registration": {
+      "errors": [],
+      "http_status_counts": {
+        "200": 300
+      },
+      "latency_ms": {
+        "max": 47.89175000041723,
+        "mean": 26.876009437643614,
+        "median": 25.979520985856652,
+        "min": 18.830041051842272,
+        "n": 300,
+        "p95": 40.77653058920987,
+        "p99": 46.240311652654775,
+        "std": 5.0984808115868585
+      }
+    }
+  },
+  "experiment": "E_server_end_to_end_latency_local",
+  "protocol_doc": "Experiment E: automated local end-to-end SERVER latency of the real Flask app.\n\nRuns in the BACKEND virtualenv.  A child process imports backend/app.py\nunchanged and serves it with werkzeug on 127.0.0.1; the parent process is an\nHTTP client that sends the same JSON the React frontend sends (base64 data-URL\nJPEG frames) and measures wall-clock round-trip time per request.\n\nReal components: HTTP + JSON, base64 decode, OpenCV decode, MTCNN, dlib\nlandmarks, challenge logic, dlib 128-D face encoding and matching.\nReplaced (no credentials / no external service): Supabase reads are answered by\nan in-memory table holding an enrolment embedding computed from a real LFW\nimage of the same identity; audit/storage writes are no-ops.  Database and\ninternet latency are therefore NOT included.\nHarness-only route /__harness/issue (added at runtime in the child, not in the\napp source) issues a login challenge and, for the face-verification benchmark,\nmarks liveness complete, because login-mode liveness cannot complete on this\nbranch (ValueError 'Invalid action counts', see dynamic PAD results).\nBrowser capture/encoding and camera latency are NOT measured here.\nEvery registration-mode frame is sent with reset_counters=True so that each request runs the\nfull detection pipeline instead of short-circuiting on a terminated session.",
+  "warmup_requests_excluded_per_endpoint": 5
+}

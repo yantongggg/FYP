@@ -1,0 +1,53 @@
+{
+  "run_a": "20261130T194656Z_37fb07af",
+  "run_b": "20261130T200314Z_be2155a7",
+  "scores": {
+    "face/lfw_pair_scores.csv": {
+      "sha256": "fdb702d8e457f15efd7657c371b06887b40bd506c3e1b8625e7610ca1977dd42",
+      "identical": true
+    },
+    "pad/nuaa_scores_official.csv": {
+      "sha256": "1d62ebc360e56fcea1178a3bc32a7a164e3b65fe5034a22fb9265c2b55102088",
+      "identical": true
+    },
+    "pad/nuaa_scores_subject_disjoint_cv.csv": {
+      "sha256": "786fff381b3c219edec4557d2b1e4b73326a9d9f3d0f51ceb87cd849928be366",
+      "identical": true
+    },
+    "keystroke/cmu_scores_all_features.csv.gz": {
+      "sha256": "c8a7fba5a9a0bffaff664be0513e1beb2f20f56921275c25b554e51c1c52962b",
+      "identical": true
+    },
+    "keystroke/cmu_scores_ablation.csv.gz": {
+      "sha256": "60c54351b4867178f44d716db62dffd6d231e32b28e3673f2e845dc2369f3307",
+      "identical": true
+    },
+    "keystroke/cmu_partitions.json": {
+      "sha256": "0f8c36e7605ae1787e4ee033ef7dc7a2978cd403661a57fe28845cc5444b2c1a",
+      "identical": true
+    },
+    "mouse/mouse_scores_protocolA.csv.gz": {
+      "sha256": "a8139c2d5710d651a690c00283895b1b1960616e0ab051117d7dfd4b5c79ab01",
+      "identical": true
+    },
+    "mouse/mouse_scores_official_public_labels.csv": {
+      "sha256": "38b5f7d670e5be933760a18f22283de239fe6fa0f11cf97342f72e56915999ac",
+      "identical": true
+    },
+    "mouse/mouse_partitions.json": {
+      "sha256": "fba2776328eb274326d17666615aa9e6836ebe059359d8521882122a42694af3",
+      "identical": true
+    }
+  },
+  "metrics_excluding_latency": {
+    "face/lfw_metrics.json": true,
+    "keystroke/cmu_metrics.json": true,
+    "pad/nuaa_metrics.json": true,
+    "mouse/mouse_metrics.json": true
+  },
+  "not_in_both_runs": [],
+  "timed_csv_excluding_timing_columns": {
+    "dynamic_pad/dynamic_pad_attempts.csv": true
+  },
+  "all_identical": true
+}

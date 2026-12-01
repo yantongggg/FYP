@@ -1,0 +1,1149 @@
+{
+  "blocked_experiments": [
+    {
+      "additional_blocker": "Login-mode liveness on this branch raises ValueError('Invalid action counts') for every frame (measured in experiment D); collection through the login flow requires an application fix first.",
+      "id": "dynamic_challenge_response_bona_fide_side",
+      "reason": "BPCER, bona fide challenge completion rate and bona fide timeout rate require prompted live participants responding to the server-issued randomised challenge. No public dataset provides prompt-aligned recordings (linked_session/DATASET_SURVEY.md). The attack side WAS measured (experiment D, dynamic_pad/).",
+      "status": "blocked",
+      "unblock": "Fix the login-mode defect, then follow collection/COLLECTION_GUIDE.md."
+    },
+    {
+      "id": "linked_session_fusion_ablation",
+      "reason": "Fusion of face + liveness + behaviour requires the SAME person/session to contribute all modalities. LFW, CMU, NUAA and Balabit are unrelated populations; pairing their records would create chimeric identities and is explicitly not done. No suitable public multimodal dataset exists (linked_session/DATASET_SURVEY.md).",
+      "status": "blocked",
+      "unblock": "Collect consented linked sessions per collection/COLLECTION_GUIDE.md.",
+      "what_was_done_instead": "Seven-combination evaluator with participant-disjoint calibration, participant bootstrap CIs and McNemar tests (linked_session/evaluate_linked.py, unit-tested), and a consent-gated collection interface integrated with the prototype (collection/, src/pages/ResearchSession.tsx)."
+    },
+    {
+      "id": "real_camera_end_to_end_latency",
+      "reason": "Browser camera capture, encoding and human response time need real-camera sessions. Automated local server latency over HTTP WAS measured (experiment E, server_latency/); Supabase/network time is excluded there (no credentials).",
+      "status": "blocked",
+      "unblock": "The collection server records server_timing.csv and per-stage browser timings for every session."
+    }
+  ],
+  "code_fingerprint": "be2155a7c17b256e3940b25cba52a946abe93f757b657ec74ceec680cde99570",
+  "dataset_manifest": {
+    "file": "manifests/dataset_manifest.json",
+    "sha256": "4d64b0ddc21cc2b11114802b8407994c5f98ce3c94c16d7ae4f93a30dfec3329"
+  },
+  "figures": {
+    "file": "figures/figures_manifest.json",
+    "sha256": "aae7d357ae17aea30bd4a3f0a8c2d4fd815b05a2daacab6a0c2344fdd94ca3c7"
+  },
+  "generated_utc": "2026-11-30T20:15:18Z",
+  "git": {
+    "branch": "research/journal-evaluation",
+    "commit": "09b0f377aa18673eea77aab62b3a98b7314d08f6",
+    "dirty_files": [
+      "M research/.gitignore",
+      " M research/COMPLETION_REPORT.md",
+      " M research/README.md",
+      " M research/configs/experiment.json",
+      " M research/linked_session/evaluate_linked.py",
+      " M research/results/LATEST_RUN",
+      " M research/rfx/datasets.py",
+      " M research/rfx/figures.py",
+      " M research/rfx/manuscript.py",
+      " M research/scripts/build_evidence_zip.py",
+      " M research/scripts/compare_runs.py",
+      " M research/scripts/run_all.py",
+      " M research/scripts/validate_evidence.py",
+      " M research/tests/test_dataset_integrity.py",
+      " M research/tests/test_linked_session_guard.py",
+      " M src/App.tsx",
+      "?? research/collection/",
+      "?? research/linked_session/DATASET_SURVEY.md",
+      "?? research/results/runs/20261130T194656Z_37fb07af/",
+      "?? research/results/runs/20261130T200314Z_be2155a7/",
+      "?? research/rfx/dynamic_pad.py",
+      "?? research/rfx/mouse_balabit.py",
+      "?? research/rfx/server_latency.py",
+      "?? research/tests/test_dynamic_pad_harness.py",
+      "?? research/tests/test_mouse.py",
+      "?? src/pages/ResearchSession.tsx"
+    ],
+    "remote": "https://github.com/yantongggg/FYP.git"
+  },
+  "protocol_version": "1.0.0",
+  "results": {
+    "dynamic_challenge_response_attacks": {
+      "bona_fide_attempts": 0,
+      "bona_fide_note": "BPCER, bona fide completion rate and bona fide timeout rate require prompted live participants; none were available, so they are not reported.",
+      "by_mode_species": {
+        "login/lfw_photo_still": {
+          "apcer": 0.0,
+          "apcer_wilson95": [
+            0.0,
+            0.06017185214208986
+          ],
+          "attempts_with_any_action_credited": 0,
+          "attempts_with_face_in_all_frames": 0,
+          "error_rate": 1.0,
+          "frame_processing_ms": {
+            "mean": 20.46371255483084,
+            "median": 19.56289599183947,
+            "n": 14400,
+            "p95": 31.04814819525927,
+            "p99": 37.909594173543155,
+            "std": 5.952993290532474
+          },
+          "frames_per_attempt_median": 240.0,
+          "max_actions_completed": {
+            "blinks": 0,
+            "head": 0,
+            "mouth": 0
+          },
+          "n_attempts": 60,
+          "outcomes": {
+            "client_timeout": 60
+          },
+          "reached_perform_stage": 0,
+          "timeout_rate": 1.0,
+          "virtual_duration_s_median": 144.0
+        },
+        "login/nuaa_print_sequence": {
+          "apcer": 0.0,
+          "apcer_wilson95": [
+            0.0,
+            0.03152833902249433
+          ],
+          "attempts_with_any_action_credited": 0,
+          "attempts_with_face_in_all_frames": 0,
+          "error_rate": 1.0,
+          "frame_processing_ms": {
+            "mean": 46.99666705213541,
+            "median": 45.71720847161487,
+            "n": 28320,
+            "p95": 68.00550421467051,
+            "p99": 79.50886225909929,
+            "std": 11.811291230217165
+          },
+          "frames_per_attempt_median": 240.0,
+          "max_actions_completed": {
+            "blinks": 0,
+            "head": 0,
+            "mouth": 0
+          },
+          "n_attempts": 118,
+          "outcomes": {
+            "client_timeout": 118
+          },
+          "reached_perform_stage": 0,
+          "timeout_rate": 1.0,
+          "virtual_duration_s_median": 144.0
+        },
+        "login/nuaa_print_still": {
+          "apcer": 0.0,
+          "apcer_wilson95": [
+            0.0,
+            0.03152833902249433
+          ],
+          "attempts_with_any_action_credited": 0,
+          "attempts_with_face_in_all_frames": 0,
+          "error_rate": 1.0,
+          "frame_processing_ms": {
+            "mean": 43.86862934805291,
+            "median": 42.978770507033914,
+            "n": 28320,
+            "p95": 63.49623333662747,
+            "p99": 74.98266396229158,
+            "std": 11.232111208464042
+          },
+          "frames_per_attempt_median": 240.0,
+          "max_actions_completed": {
+            "blinks": 0,
+            "head": 0,
+            "mouth": 0
+          },
+          "n_attempts": 118,
+          "outcomes": {
+            "client_timeout": 118
+          },
+          "reached_perform_stage": 0,
+          "timeout_rate": 1.0,
+          "virtual_duration_s_median": 144.0
+        },
+        "registration/lfw_photo_still": {
+          "apcer": 0.0,
+          "apcer_wilson95": [
+            0.0,
+            0.06017185214208986
+          ],
+          "attempts_with_any_action_credited": 0,
+          "attempts_with_face_in_all_frames": 50,
+          "error_rate": 1.0,
+          "frame_processing_ms": {
+            "mean": 21.594600499807964,
+            "median": 20.661666989326477,
+            "n": 860,
+            "p95": 32.73598933592439,
+            "p99": 38.277949715266,
+            "std": 5.9345935607570475
+          },
+          "frames_per_attempt_median": 15.0,
+          "max_actions_completed": {
+            "blinks": 0,
+            "head": 0,
+            "mouth": 0
+          },
+          "n_attempts": 60,
+          "outcomes": {
+            "challenge_expired": 50,
+            "challenge_rejected_multiple_faces": 10
+          },
+          "reached_perform_stage": 16,
+          "timeout_rate": 0.8333333333333334,
+          "virtual_duration_s_median": 9.0
+        },
+        "registration/nuaa_print_sequence": {
+          "apcer": 0.0,
+          "apcer_wilson95": [
+            0.0,
+            0.03152833902249433
+          ],
+          "attempts_with_any_action_credited": 4,
+          "attempts_with_face_in_all_frames": 57,
+          "error_rate": 1.0,
+          "frame_processing_ms": {
+            "mean": 47.755173612528424,
+            "median": 45.82720797043294,
+            "n": 2027,
+            "p95": 69.88091701641679,
+            "p99": 86.54802555218339,
+            "std": 12.660163534507971
+          },
+          "frames_per_attempt_median": 15.0,
+          "max_actions_completed": {
+            "blinks": 1,
+            "head": 0,
+            "mouth": 1
+          },
+          "n_attempts": 118,
+          "outcomes": {
+            "challenge_expired": 101,
+            "challenge_rejected_multiple_faces": 17
+          },
+          "reached_perform_stage": 50,
+          "timeout_rate": 0.8559322033898306,
+          "virtual_duration_s_median": 9.0
+        },
+        "registration/nuaa_print_still": {
+          "apcer": 0.0,
+          "apcer_wilson95": [
+            0.0,
+            0.03152833902249433
+          ],
+          "attempts_with_any_action_credited": 0,
+          "attempts_with_face_in_all_frames": 110,
+          "error_rate": 1.0,
+          "frame_processing_ms": {
+            "mean": 44.08772823620561,
+            "median": 42.95645852107555,
+            "n": 2388,
+            "p95": 63.541758427163586,
+            "p99": 73.76403198577464,
+            "std": 10.590204522170978
+          },
+          "frames_per_attempt_median": 15.0,
+          "max_actions_completed": {
+            "blinks": 0,
+            "head": 0,
+            "mouth": 0
+          },
+          "n_attempts": 118,
+          "outcomes": {
+            "challenge_expired": 110,
+            "challenge_rejected_multiple_faces": 6,
+            "client_timeout": 2
+          },
+          "reached_perform_stage": 48,
+          "timeout_rate": 0.9491525423728814,
+          "virtual_duration_s_median": 9.0
+        }
+      },
+      "client_delay_s": 0.5,
+      "client_max_frames": 240,
+      "n_attempts": 592,
+      "raw_scores": {
+        "file": "dynamic_pad/dynamic_pad_attempts.csv",
+        "sha256": "04e222c38d6426c84cc1ac897b9920cf37ffbc05258c302baaf53da71058155c"
+      },
+      "source": {
+        "file": "dynamic_pad/dynamic_pad_metrics.json",
+        "sha256": "615bcd4240003e0cf2be2bbfa473c732a0341ef4f14a83f028f4931bcc79d8fb"
+      }
+    },
+    "dynamic_challenge_response_regression": {
+      "files": {
+        "test_blink_pulse.py": {
+          "status": "passed",
+          "tests_ran": 11
+        },
+        "test_face_count_guard.py": {
+          "status": "passed",
+          "tests_ran": 10
+        },
+        "test_flask_liveness_flow.py": {
+          "status": "passed",
+          "tests_ran": 10
+        },
+        "test_liveness_challenge.py": {
+          "status": "passed",
+          "tests_ran": 7
+        },
+        "test_liveness_gate_policy.py": {
+          "status": "passed",
+          "tests_ran": 5
+        },
+        "test_screen_replay_challenge.py": {
+          "status": "passed",
+          "tests_ran": 17
+        },
+        "test_screen_replay_detector_wiring.py": {
+          "status": "passed",
+          "tests_ran": 1
+        }
+      },
+      "scope": "software regression of the existing liveness/challenge-response code; NOT a PAD performance measurement",
+      "source": {
+        "file": "backend_tests/backend_test_results.json",
+        "sha256": "2d46243fd9675dc66120e2b7309ccf6d81f47ce5e7a093c78e02edec020da4ca"
+      },
+      "total_tests_ran": 61
+    },
+    "face_lfw_view2": {
+      "fixed_app_threshold": {
+        "accuracy_mean": 0.778,
+        "accuracy_std": 0.020272830446708426,
+        "confusion": {
+          "fn": 1331,
+          "fp": 1,
+          "tn": 2999,
+          "tp": 1669
+        },
+        "distance": 0.44999999999999996,
+        "far": 0.0003333333333333333,
+        "frr": 0.44366666666666665,
+        "similarity": 0.55
+      },
+      "fixed_library_default_tolerance_0.6": {
+        "accuracy_mean": 0.975,
+        "accuracy_std": 0.003424674446093877
+      },
+      "fta_images": 35,
+      "fta_pairs": 45,
+      "fta_policy": "scored -inf (rejected), retained",
+      "latency": {
+        "detect_ms_median": 13.97897896822542,
+        "encode_ms_median": 6.146562460344285,
+        "enrol_or_probe_ms_median": 20.537666452582926,
+        "enrol_or_probe_ms_p95": 21.625987335573882,
+        "match_us_per_comparison": 2.180233399849385,
+        "n_images": 300,
+        "n_ok": 298,
+        "note": "single process, warm model, CPU only, image already in memory as JPEG bytes on disk; excludes network/base64"
+      },
+      "n_images": 7701,
+      "n_pairs": 6000,
+      "pooled_auc": 0.9857771111111111,
+      "pooled_eer": 0.02833333333333332,
+      "raw_scores": {
+        "file": "face/lfw_pair_scores.csv",
+        "sha256": "fdb702d8e457f15efd7657c371b06887b40bd506c3e1b8625e7610ca1977dd42"
+      },
+      "sensitivity_detected_both_subset": {
+        "excluded_genuine": 19,
+        "excluded_impostor": 26,
+        "n_excluded_fta": 45,
+        "n_pairs": 5955,
+        "pooled": {
+          "accuracy": 0.7795130142737196,
+          "auc": 0.9919628844145628,
+          "confusion": {
+            "fn": 1312,
+            "fp": 1,
+            "tn": 2973,
+            "tp": 1669
+          },
+          "eer": 0.02314659510231466,
+          "eer_threshold": 0.3424503278075468,
+          "far": 0.0003362474781439139,
+          "frr": 0.4401207648440121,
+          "hter": 0.220228506161078,
+          "n_genuine": 2981,
+          "n_impostor": 2974,
+          "tar_at_far_0.001": 0.8970144246897014,
+          "tar_at_far_0.01": 0.9701442468970144,
+          "threshold": 0.55,
+          "threshold_at_far_0.001": 0.45605231797164925,
+          "threshold_at_far_0.01": 0.3738877139992264
+        }
+      },
+      "sensitivity_largest_face_cv_accuracy_mean": 0.9843333333333334,
+      "source": {
+        "file": "face/lfw_metrics.json",
+        "sha256": "7ebded22d453e5220e4fc47364d2e70a5cdfbe7866eccbc512111b5b91e78452"
+      },
+      "tar_at_far_1e-2": 0.964,
+      "tar_at_far_1e-3": 0.9143333333333333,
+      "train_fold_calibrated_eer_threshold": {
+        "accuracy_mean": 0.9719999999999999,
+        "accuracy_std": 0.00597319113587362,
+        "far_mean": 0.027333333333333338,
+        "frr_mean": 0.028666666666666663
+      },
+      "train_fold_calibrated_max_accuracy": {
+        "accuracy_mean": 0.977,
+        "accuracy_std": 0.004430533786083763,
+        "confusion_total": {
+          "fn": 112,
+          "fp": 26,
+          "tn": 2974,
+          "tp": 2888
+        },
+        "far_mean": 0.008666666666666666,
+        "frr_mean": 0.03733333333333333,
+        "threshold_mean": 0.3769028822300047,
+        "threshold_std": 0.0017234413459283188
+      }
+    },
+    "keystroke_cmu": {
+      "ablation": {
+        "DD": {
+          "n_features": 10,
+          "random_forest_mean_eer": 0.1679607049650289,
+          "random_forest_sd_over_seeds": 0.004715905542105142,
+          "scaled_manhattan_mean_eer": 0.14856470588235296,
+          "scaled_manhattan_sd_over_seeds": 0.0032442248165275855
+        },
+        "DD+UD": {
+          "n_features": 20,
+          "random_forest_mean_eer": 0.14047191447057605,
+          "random_forest_sd_over_seeds": 0.004282326681726038,
+          "scaled_manhattan_mean_eer": 0.14801960784313728,
+          "scaled_manhattan_sd_over_seeds": 0.0032875492143563316
+        },
+        "H": {
+          "n_features": 11,
+          "random_forest_mean_eer": 0.11705641545742966,
+          "random_forest_sd_over_seeds": 0.0035842788180657564,
+          "scaled_manhattan_mean_eer": 0.15025490196078434,
+          "scaled_manhattan_sd_over_seeds": 0.0035175302307649476
+        },
+        "H+DD": {
+          "n_features": 21,
+          "random_forest_mean_eer": 0.09661738333433836,
+          "random_forest_sd_over_seeds": 0.0034607156772509654,
+          "scaled_manhattan_mean_eer": 0.08831568627450981,
+          "scaled_manhattan_sd_over_seeds": 0.002175546919746177
+        },
+        "H+DD+UD": {
+          "n_features": 31,
+          "random_forest_mean_eer": 0.09648748217645828,
+          "random_forest_sd_over_seeds": 0.0026200030504390697,
+          "scaled_manhattan_mean_eer": 0.09421764705882353,
+          "scaled_manhattan_sd_over_seeds": 0.0019419234495093053
+        },
+        "H+UD": {
+          "n_features": 21,
+          "random_forest_mean_eer": 0.09454359982709953,
+          "random_forest_sd_over_seeds": 0.002892759725997703,
+          "scaled_manhattan_mean_eer": 0.09300588235294119,
+          "scaled_manhattan_sd_over_seeds": 0.0023494718431633192
+        },
+        "UD": {
+          "n_features": 10,
+          "random_forest_mean_eer": 0.15486004957794203,
+          "random_forest_sd_over_seeds": 0.004558933374204703,
+          "scaled_manhattan_mean_eer": 0.15610392156862746,
+          "scaled_manhattan_sd_over_seeds": 0.004338314254048001
+        }
+      },
+      "comparison_note": "random_forest_seen_impostors is a leakage-prone sensitivity condition and must not be presented as the RF result",
+      "latency": {
+        "app_derived": {
+          "median_ms": 0.012791017070412636,
+          "n": 2000,
+          "p95_ms": 0.013082986697554588
+        },
+        "random_forest": {
+          "median_ms": 8.496103982906789,
+          "n": 200,
+          "p95_ms": 8.6331173137296
+        },
+        "scaled_manhattan": {
+          "median_ms": 0.0021669548004865646,
+          "n": 2000,
+          "p95_ms": 0.002249958924949169
+        },
+        "train_seconds": {
+          "random_forest_500_trees_n_jobs1": 0.30865329201333225,
+          "scaled_manhattan": 3.800005652010441e-05
+        }
+      },
+      "methods": {
+        "app_derived": {
+          "across_seed_mean_eer": {
+            "max": 0.2415490196078431,
+            "mean": 0.23194901960784314,
+            "median": 0.23225490196078433,
+            "min": 0.2245686274509804,
+            "n": 10,
+            "std": 0.005662146994044679
+          },
+          "app_fixed_threshold": {
+            "confusion_total": {
+              "fn": 0,
+              "fp": 6372,
+              "tn": 3,
+              "tp": 10200
+            },
+            "far": {
+              "max": 1.0,
+              "mean": 0.9995294117647059,
+              "median": 1.0,
+              "min": 0.992,
+              "n": 51,
+              "std": 0.0019010832825152163
+            },
+            "frr": {
+              "max": 0.0,
+              "mean": 0.0,
+              "median": 0.0,
+              "min": 0.0,
+              "n": 51,
+              "std": 0.0
+            },
+            "threshold": 0.5
+          },
+          "auc_mean": 0.8380517647058822,
+          "deployable": {
+            "confusion_total": {
+              "fn": 2593,
+              "fp": 1955,
+              "tn": 4420,
+              "tp": 7607
+            },
+            "far": {
+              "max": 0.664,
+              "mean": 0.30666666666666664,
+              "median": 0.296,
+              "min": 0.008,
+              "n": 51,
+              "std": 0.17480808524398025
+            },
+            "frr": {
+              "max": 0.635,
+              "mean": 0.25421568627450986,
+              "median": 0.25,
+              "min": 0.0,
+              "n": 51,
+              "std": 0.173468650046686
+            }
+          },
+          "eer_mean": 0.23162745098039217,
+          "eer_median": 0.245,
+          "eer_std": 0.10562025578160918,
+          "pooled_global_threshold_eer": 0.25145098039215685,
+          "supervision": "genuine-only"
+        },
+        "app_derived_single": {
+          "across_seed_mean_eer": {
+            "max": 0.6822745098039216,
+            "mean": 0.6773980392156862,
+            "median": 0.6768529411764707,
+            "min": 0.6745294117647059,
+            "n": 10,
+            "std": 0.002426431306211327
+          },
+          "app_fixed_threshold": null,
+          "auc_mean": 0.2990094117647059,
+          "deployable": null,
+          "eer_mean": 0.679313725490196,
+          "eer_median": 0.728,
+          "eer_std": 0.19536432532026707,
+          "pooled_global_threshold_eer": 0.6635294117647059,
+          "supervision": "genuine-only"
+        },
+        "random_forest": {
+          "across_seed_mean_eer": {
+            "max": 0.10142205942205942,
+            "mean": 0.09648748217645828,
+            "median": 0.09658604838929383,
+            "min": 0.09182118317412435,
+            "n": 10,
+            "std": 0.0026200030504390697
+          },
+          "app_fixed_threshold": null,
+          "auc_mean": 0.9474576470588235,
+          "deployable": {
+            "confusion_total": {
+              "fn": 2471,
+              "fp": 749,
+              "tn": 5626,
+              "tp": 7729
+            },
+            "far": {
+              "max": 0.608,
+              "mean": 0.11749019607843139,
+              "median": 0.08,
+              "min": 0.0,
+              "n": 51,
+              "std": 0.14285312352889168
+            },
+            "frr": {
+              "max": 0.79,
+              "mean": 0.24225490196078428,
+              "median": 0.175,
+              "min": 0.0,
+              "n": 51,
+              "std": 0.21346501756843014
+            }
+          },
+          "eer_mean": 0.0986187652779945,
+          "eer_median": 0.07,
+          "eer_std": 0.10155372578042482,
+          "pooled_global_threshold_eer": 0.10806100217864925,
+          "supervision": "supervised two-class (target vs 25 disjoint background subjects)"
+        },
+        "random_forest_seen_impostors": {
+          "across_seed_mean_eer": {
+            "max": 0.0850477626948215,
+            "mean": 0.08134426966291329,
+            "median": 0.08108652349828821,
+            "min": 0.0783011563599799,
+            "n": 10,
+            "std": 0.002464210446722034
+          },
+          "app_fixed_threshold": null,
+          "auc_mean": 0.9571941176470589,
+          "deployable": null,
+          "eer_mean": 0.08438253354110131,
+          "eer_median": 0.05,
+          "eer_std": 0.09533258194431862,
+          "pooled_global_threshold_eer": 0.09726435152374201,
+          "supervision": "supervised; impostor SUBJECTS seen in training (sensitivity only)"
+        },
+        "scaled_manhattan": {
+          "across_seed_mean_eer": {
+            "max": 0.097,
+            "mean": 0.09421764705882353,
+            "median": 0.09443137254901962,
+            "min": 0.09037254901960784,
+            "n": 10,
+            "std": 0.0019419234495093053
+          },
+          "app_fixed_threshold": null,
+          "auc_mean": 0.9565035294117648,
+          "deployable": {
+            "confusion_total": {
+              "fn": 1192,
+              "fp": 960,
+              "tn": 5415,
+              "tp": 9008
+            },
+            "far": {
+              "max": 0.472,
+              "mean": 0.15058823529411763,
+              "median": 0.12,
+              "min": 0.0,
+              "n": 51,
+              "std": 0.1397296212648683
+            },
+            "frr": {
+              "max": 0.695,
+              "mean": 0.11686274509803922,
+              "median": 0.075,
+              "min": 0.01,
+              "n": 51,
+              "std": 0.13607336544788523
+            }
+          },
+          "eer_mean": 0.09290196078431373,
+          "eer_median": 0.08,
+          "eer_std": 0.06436932651565054,
+          "pooled_global_threshold_eer": 0.10964705882352943,
+          "supervision": "genuine-only"
+        }
+      },
+      "paired_test": {
+        "median_difference_rf_minus_sm": -0.009999999999999995,
+        "p_value": 0.5271879342352568,
+        "statistic": 572.0,
+        "test": "Wilcoxon signed-rank, two-sided, per-subject EER (n=51)"
+      },
+      "partitions": {
+        "file": "keystroke/cmu_partitions.json",
+        "sha256": "0f8c36e7605ae1787e4ee033ef7dc7a2978cd403661a57fe28845cc5444b2c1a"
+      },
+      "primary_seed": 0,
+      "raw_scores": {
+        "file": "keystroke/cmu_scores_all_features.csv.gz",
+        "sha256": "402e86c696a262e933e5feadb9624a46e3f7edc95bb5c2501a2b26c5a61bfc6b"
+      },
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "source": {
+        "file": "keystroke/cmu_metrics.json",
+        "sha256": "7c7317bc4704ed6399310e0f42d68b82e6052ceb0897682002aeeafb7ac4aac5"
+      }
+    },
+    "mouse_balabit": {
+      "app_deployed_unit_analysis": {
+        "fraction_scores_below_0.01": 0.975,
+        "keystroke_similarity_needed_to_avoid_anomaly_median": 0.5828852209145052,
+        "mouse_similarity_genuine_mean": 0.012305737285452726,
+        "mouse_similarity_impostor_mean": 0.009329469528090467,
+        "mouse_similarity_max": 0.5,
+        "rule": "/api/behavioral-check: overall = 0.6*keystroke + 0.4*mouse; anomaly if overall < 0.35"
+      },
+      "comparison_note": "app_unit_consistent is a hypothetical fix and random_forest_seen_impostors leaks impostor identities; neither is a deployed or fair result",
+      "latency": {
+        "app_as_deployed": {
+          "median_ms": 0.015166006051003933,
+          "n": 210,
+          "p95_ms": 0.015898142009973526
+        },
+        "features_plus_scaled_manhattan": {
+          "median_ms": 0.10885449592024088,
+          "n": 210,
+          "p95_ms": 0.1113796781282872
+        }
+      },
+      "methods": {
+        "app_as_deployed": {
+          "across_seed_mean_eer": {
+            "max": 0.5050000000000001,
+            "mean": 0.4927,
+            "median": 0.4945,
+            "min": 0.47700000000000004,
+            "n": 10,
+            "std": 0.0083139775211521
+          },
+          "auc_mean": 0.516605,
+          "deployable": {
+            "confusion_total": {
+              "fn": 50,
+              "fp": 931,
+              "tn": 69,
+              "tp": 950
+            },
+            "far": {
+              "max": 0.99,
+              "mean": 0.9309999999999998,
+              "median": 0.945,
+              "min": 0.84,
+              "n": 10,
+              "std": 0.048407988321488155
+            },
+            "frr": {
+              "max": 0.19,
+              "mean": 0.05,
+              "median": 0.03,
+              "min": 0.0,
+              "n": 10,
+              "std": 0.06411794687223782
+            }
+          },
+          "distinct_score_values": 1961,
+          "eer_mean": 0.48100000000000004,
+          "eer_median": 0.505,
+          "eer_std": 0.10999494937900055,
+          "pooled_global_threshold_eer": 0.485,
+          "supervision": "genuine-only (deployed code path, px/s template vs px/ms probe)"
+        },
+        "app_single_window": {
+          "across_seed_mean_eer": {
+            "max": 0.5050000000000001,
+            "mean": 0.4927,
+            "median": 0.4945,
+            "min": 0.47700000000000004,
+            "n": 10,
+            "std": 0.0083139775211521
+          },
+          "auc_mean": 0.516605,
+          "deployable": null,
+          "distinct_score_values": 1961,
+          "eer_mean": 0.48100000000000004,
+          "eer_median": 0.505,
+          "eer_std": 0.10999494937900055,
+          "pooled_global_threshold_eer": 0.471,
+          "supervision": "genuine-only (one registration window)"
+        },
+        "app_unit_consistent": {
+          "across_seed_mean_eer": {
+            "max": 0.516,
+            "mean": 0.49770000000000003,
+            "median": 0.4975,
+            "min": 0.48600000000000004,
+            "n": 10,
+            "std": 0.00853814968245463
+          },
+          "auc_mean": 0.5135400000000001,
+          "deployable": null,
+          "distinct_score_values": 1890,
+          "eer_mean": 0.49399999999999994,
+          "eer_median": 0.515,
+          "eer_std": 0.05541760650832108,
+          "pooled_global_threshold_eer": 0.491,
+          "supervision": "genuine-only (hypothetical unit fix; not the deployed code)"
+        },
+        "one_class_svm": {
+          "across_seed_mean_eer": {
+            "max": 0.33399999999999996,
+            "mean": 0.32,
+            "median": 0.31899999999999995,
+            "min": 0.30100000000000005,
+            "n": 10,
+            "std": 0.009683892697555945
+          },
+          "auc_mean": 0.72277,
+          "deployable": {
+            "confusion_total": {
+              "fn": 81,
+              "fp": 720,
+              "tn": 280,
+              "tp": 919
+            },
+            "far": {
+              "max": 0.97,
+              "mean": 0.72,
+              "median": 0.765,
+              "min": 0.35,
+              "n": 10,
+              "std": 0.2
+            },
+            "frr": {
+              "max": 0.14,
+              "mean": 0.081,
+              "median": 0.08499999999999999,
+              "min": 0.02,
+              "n": 10,
+              "std": 0.03984692933938295
+            }
+          },
+          "distinct_score_values": 1988,
+          "eer_mean": 0.33099999999999996,
+          "eer_median": 0.365,
+          "eer_std": 0.0759312554588396,
+          "pooled_global_threshold_eer": 0.353,
+          "supervision": "genuine-only (ML, one-class)"
+        },
+        "random_forest": {
+          "across_seed_mean_eer": {
+            "max": 0.2523333333333334,
+            "mean": 0.2347,
+            "median": 0.233,
+            "min": 0.22049999999999997,
+            "n": 10,
+            "std": 0.010400261155315567
+          },
+          "auc_mean": 0.83741,
+          "deployable": {
+            "confusion_total": {
+              "fn": 157,
+              "fp": 352,
+              "tn": 648,
+              "tp": 843
+            },
+            "far": {
+              "max": 0.65,
+              "mean": 0.352,
+              "median": 0.305,
+              "min": 0.12,
+              "n": 10,
+              "std": 0.1724851040267278
+            },
+            "frr": {
+              "max": 0.47,
+              "mean": 0.15699999999999997,
+              "median": 0.125,
+              "min": 0.01,
+              "n": 10,
+              "std": 0.1400833085464979
+            }
+          },
+          "distinct_score_values": 484,
+          "eer_mean": 0.233,
+          "eer_median": 0.205,
+          "eer_std": 0.11719404611346279,
+          "pooled_global_threshold_eer": 0.239,
+          "supervision": "supervised two-class (target vs 3 disjoint background users)"
+        },
+        "random_forest_seen_impostors": {
+          "across_seed_mean_eer": {
+            "max": 0.198,
+            "mean": 0.18296666666666667,
+            "median": 0.1835,
+            "min": 0.16099999999999998,
+            "n": 10,
+            "std": 0.012579083167438462
+          },
+          "auc_mean": 0.8788199999999999,
+          "deployable": null,
+          "distinct_score_values": 492,
+          "eer_mean": 0.1975,
+          "eer_median": 0.19499999999999995,
+          "eer_std": 0.10288207920829665,
+          "pooled_global_threshold_eer": 0.1882,
+          "supervision": "supervised; impostor USERS seen in training (sensitivity only)"
+        },
+        "scaled_manhattan": {
+          "across_seed_mean_eer": {
+            "max": 0.396,
+            "mean": 0.3874,
+            "median": 0.388,
+            "min": 0.367,
+            "n": 10,
+            "std": 0.008448537019968472
+          },
+          "auc_mean": 0.64676,
+          "deployable": {
+            "confusion_total": {
+              "fn": 85,
+              "fp": 860,
+              "tn": 140,
+              "tp": 915
+            },
+            "far": {
+              "max": 0.98,
+              "mean": 0.86,
+              "median": 0.895,
+              "min": 0.66,
+              "n": 10,
+              "std": 0.10728984626287386
+            },
+            "frr": {
+              "max": 0.18,
+              "mean": 0.085,
+              "median": 0.06,
+              "min": 0.03,
+              "n": 10,
+              "std": 0.05190803834132479
+            }
+          },
+          "distinct_score_values": 1999,
+          "eer_mean": 0.394,
+          "eer_median": 0.43000000000000005,
+          "eer_std": 0.08617811013631399,
+          "pooled_global_threshold_eer": 0.41400000000000003,
+          "supervision": "genuine-only"
+        }
+      },
+      "official_public_label_protocol": {
+        "methods": {
+          "app_as_deployed": {
+            "auc_global": 0.4400168213631312,
+            "eer_global": 0.5333333333333333,
+            "leakage_free": true
+          },
+          "one_class_svm": {
+            "auc_global": 0.8286263554714487,
+            "eer_global": 0.22962962962962963,
+            "leakage_free": true
+          },
+          "random_forest_seen_impostors": {
+            "auc_global": 0.929173049773212,
+            "eer_global": 0.14074074074074072,
+            "leakage_free": false
+          },
+          "scaled_manhattan": {
+            "auc_global": 0.7622480550298879,
+            "eer_global": 0.2962962962962963,
+            "leakage_free": true
+          }
+        },
+        "n_genuine": 411,
+        "n_impostor": 405,
+        "n_labelled_sessions": 816,
+        "n_no_events": 0,
+        "n_scored": 816,
+        "no_event_policy": "sessions with no capturable events are listed and excluded from scoring (count reported)"
+      },
+      "paired_test": {
+        "p_value": 0.00390625,
+        "statistic": 1.0,
+        "test": "Wilcoxon signed-rank, per-user EER, primary seed (n=10 users; low power)"
+      },
+      "partitions": {
+        "file": "mouse/mouse_partitions.json",
+        "sha256": "fba2776328eb274326d17666615aa9e6836ebe059359d8521882122a42694af3"
+      },
+      "primary_seed": 0,
+      "raw_scores": {
+        "file": "mouse/mouse_scores_protocolA.csv.gz",
+        "sha256": "033e631aa24cb9ed822e35f912c0b7fae52c4d4aa602cefd63a20d5c1cbced89"
+      },
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "source": {
+        "file": "mouse/mouse_metrics.json",
+        "sha256": "92653dd49b7e224319d5d1bb9b1c1b8e5f9010988ec8b752f8454a78e7c14d2e"
+      }
+    },
+    "server_latency_local": {
+      "endpoints": {
+        "biometric_login_verify": {
+          "errors": [
+            "Face verification failed"
+          ],
+          "http_status_counts": {
+            "200": 58,
+            "401": 42
+          },
+          "latency_ms": {
+            "max": 22.97391591127962,
+            "mean": 21.76549750380218,
+            "median": 21.990395907778293,
+            "min": 20.449207979254425,
+            "n": 100,
+            "p95": 22.62644339352846,
+            "p99": 22.966615787008777,
+            "std": 0.6579605024809753
+          }
+        },
+        "liveness_frame_login": {
+          "errors": [
+            "Invalid action counts"
+          ],
+          "http_status_counts": {
+            "400": 50
+          },
+          "latency_ms": {
+            "max": 1.6749999485909939,
+            "mean": 1.4787924569100142,
+            "median": 1.4700834872201085,
+            "min": 1.2998329475522041,
+            "n": 50,
+            "p95": 1.6327710472978652,
+            "p99": 1.6604837449267507,
+            "std": 0.10109609005934903
+          }
+        },
+        "liveness_frame_registration": {
+          "errors": [],
+          "http_status_counts": {
+            "200": 300
+          },
+          "latency_ms": {
+            "max": 47.89175000041723,
+            "mean": 26.876009437643614,
+            "median": 25.979520985856652,
+            "min": 18.830041051842272,
+            "n": 300,
+            "p95": 40.77653058920987,
+            "p99": 46.240311652654775,
+            "std": 5.0984808115868585
+          }
+        }
+      },
+      "raw_scores": {
+        "file": "server_latency/server_latency_requests.csv",
+        "sha256": "ed7e9a394307c04ea594d86a7c821958d427e30708ccf216c63fdfebdc5e813e"
+      },
+      "scope": "automated local HTTP round trip to the real Flask app; DB mocked; no browser/camera",
+      "source": {
+        "file": "server_latency/server_latency_metrics.json",
+        "sha256": "8feae1cbacfe8e6bf9fd13287cc015f9a3c21be87203f758917cec49f0ea06c2"
+      }
+    },
+    "static_photo_pad_nuaa": {
+      "latency": {
+        "median_ms": 1.306624966673553,
+        "n": 300,
+        "note": "64x64 normalised image from disk -> LBP -> SVM decision; single process",
+        "p95_ms": 1.3736722350586206
+      },
+      "method": "multi-scale uniform LBP + RBF-SVM (research baseline; not deployed in the app)",
+      "official_split": {
+        "acer": 0.12700102155656803,
+        "apcer": 0.20343690331539663,
+        "auc": 0.9464676168220101,
+        "bpcer": 0.05056513979773944,
+        "confusion": {
+          "fn": 170,
+          "fp": 1172,
+          "tn": 4589,
+          "tp": 3192
+        },
+        "n_attack": 5761,
+        "n_bona_fide": 3362,
+        "test_eer_oracle": 0.1050164901926749
+      },
+      "raw_scores": {
+        "file": "pad/nuaa_scores_official.csv",
+        "sha256": "1d62ebc360e56fcea1178a3bc32a7a164e3b65fe5034a22fb9265c2b55102088"
+      },
+      "source": {
+        "file": "pad/nuaa_metrics.json",
+        "sha256": "f03f7e52967269dbdb364888391b388233f1df0f51a1635c8dc963bed24aae85"
+      },
+      "subject_disjoint_cv": {
+        "acer_mean": 0.13429167836771952,
+        "acer_sd_over_seeds": 0.028073261206403043,
+        "apcer_by_seed": [
+          0.23944599813557066,
+          0.16753229457983754,
+          0.0982820615261686
+        ],
+        "bpcer_by_seed": [
+          0.06013712047012733,
+          0.03623898139079334,
+          0.20411361410381978
+        ]
+      },
+      "threshold_selection": {
+        "dev_eer": 0.08369098712446352,
+        "dev_subjects": [
+          4,
+          6
+        ],
+        "fit_subjects": [
+          1,
+          2,
+          3,
+          5,
+          7,
+          8,
+          9
+        ],
+        "n_dev": 846,
+        "n_fit": 2645,
+        "threshold": -0.4751330296464669
+      }
+    }
+  },
+  "run_id": "20261130T200314Z_be2155a7",
+  "stage_status": {
+    "backend_regression_tests": "ok",
+    "backend_untouched": "ok",
+    "dataset_integrity": "ok",
+    "dynamic_pad": "ok",
+    "face_lfw": "ok",
+    "figures": "ok",
+    "keystroke_cmu": "ok",
+    "mouse_balabit": "ok",
+    "pad_nuaa": "ok",
+    "server_latency": "ok"
+  }
+}

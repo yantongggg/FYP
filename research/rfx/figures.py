@@ -448,11 +448,211 @@ def latency_figure(fw):
             "Measured per-probe latency of each component.")
 
 
+MOUSE_LABEL = {"app_as_deployed": "App mouse similarity (as deployed)",
+               "app_unit_consistent": "App formula, unit-consistent (hypothetical)",
+               "scaled_manhattan": "Scaled Manhattan (genuine-only)",
+               "one_class_svm": "One-class SVM (genuine-only)",
+               "random_forest": "Random Forest (supervised)",
+               "random_forest_seen_impostors": "RF, impostors seen (sensitivity)",
+               "app_single_window": "App, 1-window template"}
+MOUSE_COLOR = {"app_as_deployed": C[2], "app_unit_consistent": C[4], "scaled_manhattan": C[0],
+               "one_class_svm": C[6], "random_forest": C[1], "random_forest_seen_impostors": C[3],
+               "app_single_window": C[7]}
+
+
+def _read_mouse(path, seed):
+    out = {}
+    with gzip.open(path, "rt") as fh:
+        for r in csv.DictReader(fh):
+            if int(r["seed"]) != seed:
+                continue
+            d = out.setdefault(r["method"], {"s": [], "y": []})
+            d["s"].append(float(r["score"]))
+            d["y"].append(int(r["label"]))
+    return {k: {kk: np.array(vv) for kk, vv in v.items()} for k, v in out.items()}
+
+
+def mouse_figures(fw):
+    src = fw.run / "mouse" / "mouse_scores_protocolA.csv.gz"
+    mjs = fw.run / "mouse" / "mouse_metrics.json"
+    met = read_json(mjs)
+    sc = _read_mouse(src, met["primary_seed"])
+    main = ["app_as_deployed", "scaled_manhattan", "one_class_svm", "random_forest"]
+    fig, ax = plt.subplots(figsize=(3.8, 3.4))
+    for m in main + ["app_unit_consistent"]:
+        _roc(ax, sc[m]["s"], sc[m]["y"], MOUSE_COLOR[m], MOUSE_LABEL[m])
+    ax.plot([0, 1], [0, 1], color=GRID, lw=1, ls="--")
+    ax.set_xlabel("False accept rate")
+    ax.set_ylabel("True accept rate")
+    ax.set_title("Balabit mouse ROC (100-event windows, pooled)")
+    ax.legend(loc="lower right", fontsize=6.2)
+    fw.save(fig, "mouse_balabit_roc", [src, mjs], "ROC of mouse verification, protocol A, primary seed, scores pooled over 10 users.")
+
+    fig, ax = plt.subplots(figsize=(3.6, 3.3))
+    for m in main:
+        _det(ax, sc[m]["s"], sc[m]["y"], MOUSE_COLOR[m], MOUSE_LABEL[m], lo=1e-2)
+    _probit_axes(ax, 1e-2, 0.9)
+    ax.set_xlabel("False accept rate")
+    ax.set_ylabel("False reject rate")
+    ax.set_title("Balabit mouse DET (pooled)")
+    ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.2), fontsize=6.2, ncol=2)
+    fw.save(fig, "mouse_balabit_det", [src, mjs], "DET of mouse verification, protocol A, primary seed.")
+
+    order = main + ["app_unit_consistent", "random_forest_seen_impostors"]
+    fig, ax = plt.subplots(figsize=(5.6, 3.2))
+    data = [list(met["primary"][m]["eer_per_user"].values()) for m in order]
+    bp = ax.boxplot(data, widths=0.55, patch_artist=True, medianprops={"color": INK})
+    for patch, m in zip(bp["boxes"], order):
+        patch.set_facecolor(MOUSE_COLOR[m])
+        patch.set_alpha(0.6)
+    for i, d in enumerate(data):
+        ax.plot(np.full(len(d), i + 1) + np.linspace(-0.12, 0.12, len(d)), d, "o", ms=3, color=INK2)
+    ax.set_xticks(range(1, len(order) + 1), ["App\n(deployed)", "Scaled\nManhattan", "One-class\nSVM", "Random\nForest",
+                                             "App unit-\nconsistent*", "RF seen\nimpostors*"], fontsize=7.5)
+    ax.axhline(0.5, color=INK2, ls=":", lw=1)
+    ax.set_ylabel("Per-user EER")
+    ax.set_title("Balabit per-user EER (n=10 users, primary seed; *sensitivity conditions)", fontsize=9)
+    fw.save(fig, "mouse_balabit_eer_boxplot", [mjs], "Per-user EER by method; dotted line = chance.")
+
+    fig, axes = plt.subplots(1, 4, figsize=(11.0, 2.8))
+    for ax, m in zip(axes, main):
+        d = sc[m]
+        n_out = _hist(ax, d["s"][d["y"] == 1], d["s"][d["y"] == 0], central=0.99)
+        ax.set_title(f"{MOUSE_LABEL[m]}\n({n_out} outside view)", fontsize=7.5)
+        ax.set_xlabel("Score (higher = genuine)")
+    axes[0].set_ylabel("Density")
+    axes[0].legend(fontsize=7)
+    fig.tight_layout()
+    fw.save(fig, "mouse_balabit_score_distribution", [src, mjs], "Score distributions, central 99% of scores shown.")
+
+    fig, axes = plt.subplots(1, 2, figsize=(8.6, 3.0))
+    for ax, m in zip(axes, ("app_as_deployed", "scaled_manhattan")):
+        d = sc[m]
+        t, far, frr = M.error_curves(d["s"], d["y"])
+        k = np.isfinite(t)
+        ax.plot(t[k], far[k], color=IMP, label="FAR")
+        ax.plot(t[k], frr[k], color=GEN, label="FRR")
+        ax.set_title(MOUSE_LABEL[m], fontsize=8.5)
+        ax.set_xlabel("Threshold")
+        if m == "app_as_deployed":
+            ax.set_xscale("symlog", linthresh=1e-3)
+    axes[0].set_ylabel("Error rate")
+    axes[0].legend(loc="center right", fontsize=7)
+    fig.tight_layout()
+    fw.save(fig, "mouse_balabit_far_frr", [src, mjs], "FAR/FRR versus threshold for the deployed app score and scaled Manhattan.")
+
+    fig, axes = plt.subplots(1, 4, figsize=(12.4, 3.0))
+    for ax, m in zip(axes, main):
+        _confusion(ax, met["primary"][m]["deployable"]["confusion_total"], f"{MOUSE_LABEL[m]}\n(validation threshold)")
+    fig.tight_layout()
+    fw.save(fig, "mouse_balabit_confusion", [mjs], "Pooled confusion matrices at enrolment-validation thresholds.")
+
+    fig, ax = plt.subplots(figsize=(5.0, 3.0))
+    ms = main + ["app_unit_consistent", "random_forest_seen_impostors"]
+    for i, m in enumerate(ms):
+        v = met["seed_sensitivity"][m]["mean_eer_by_seed"]
+        ax.plot(np.full(len(v), i) + np.linspace(-0.15, 0.15, len(v)), v, "o", ms=4, color=MOUSE_COLOR[m])
+        ax.hlines(np.mean(v), i - 0.25, i + 0.25, color=INK, lw=1.5)
+    ax.set_xticks(range(len(ms)), ["App\n(deployed)", "Sc.\nManh.", "OC-SVM", "RF", "App unit-\nconsist.*", "RF\nseen*"], fontsize=7.5)
+    ax.set_ylabel("Mean EER over 10 users")
+    ax.set_title(f"Mouse repeated-seed sensitivity ({len(v)} seeds)")
+    fw.save(fig, "mouse_balabit_seed_sensitivity", [mjs], "Mean per-user EER per seed.")
+
+
+def dynamic_pad_figures(fw):
+    src = fw.run / "dynamic_pad" / "dynamic_pad_attempts.csv"
+    lat = fw.run / "dynamic_pad" / "dynamic_pad_frame_latency.csv"
+    mjs = fw.run / "dynamic_pad" / "dynamic_pad_metrics.json"
+    rows = list(csv.DictReader(open(src)))
+    keys = sorted({(r["mode"], r["species"]) for r in rows}, key=lambda k: (k[0] != "registration", k[1]))
+    cats = ["passed", "challenge_expired", "challenge_rejected_multiple_faces", "client_timeout", "other"]
+    cat_lab = {"passed": "Passed (attack accepted)", "challenge_expired": "Challenge expired",
+               "challenge_rejected_multiple_faces": "Rejected: multiple faces",
+               "client_timeout": "Client gave up (240 frames)", "other": "Other termination"}
+    colors = {"passed": C[7], "challenge_expired": C[0], "challenge_rejected_multiple_faces": C[6],
+              "client_timeout": C[3], "other": INK2}
+    fig, ax = plt.subplots(figsize=(6.4, 3.2))
+    left = np.zeros(len(keys))
+    for c in cats:
+        v = []
+        for k in keys:
+            rs = [r for r in rows if (r["mode"], r["species"]) == k]
+            n = sum(1 for r in rs if (r["outcome"] if r["outcome"] in cats[:-1] else "other") == c)
+            v.append(n / len(rs))
+        v = np.array(v)
+        if v.sum() > 0:
+            ax.barh(range(len(keys)), v, left=left, color=colors[c], label=cat_lab[c], height=0.6,
+                    edgecolor="white", linewidth=1)
+        left += v
+    ax.set_yticks(range(len(keys)), [f"{m}: {s} (n={sum(1 for r in rows if (r['mode'], r['species']) == (m, s))})"
+                                    for m, s in keys], fontsize=7.5)
+    ax.invert_yaxis()
+    ax.set_xlabel("Fraction of attack attempts")
+    ax.set_title("Real challenge-response under automated attacks: outcomes")
+    ax.legend(fontsize=6.5, loc="upper center", bbox_to_anchor=(0.5, -0.2), ncol=2)
+    fw.save(fig, "dynamic_pad_attack_outcomes", [src, mjs],
+            "Termination outcome of every attack attempt against the deployed challenge-response (no attempt passed).")
+
+    fig, ax = plt.subplots(figsize=(5.4, 3.0))
+    reg = [k for k in keys if k[0] == "registration"]
+    x = np.arange(len(reg))
+    for j, (lab, fn) in enumerate((("reached action stage", lambda r: "perform" in r["stages_seen"]),
+                                   ("≥1 action credited", lambda r: int(r["blinks"] or 0) + int(r["mouth"] or 0) + int(r["head"] or 0) > 0),
+                                   ("challenge completed", lambda r: r["passed"] == "1"))):
+        v = [np.mean([fn(r) for r in rows if (r["mode"], r["species"]) == k]) for k in reg]
+        ax.bar(x + (j - 1) * 0.27, v, 0.25, color=[C[0], C[1], C[7]][j], label=lab)
+    ax.set_xticks(x, [k[1] for k in reg], fontsize=8)
+    n_done = sum(r["passed"] == "1" for r in rows if r["mode"] == "registration")
+    n_all = sum(1 for r in rows if r["mode"] == "registration")
+    ax.set_ylim(0, 0.62)
+    ax.text(0.99, 0.97, f"challenge completed: {n_done}/{n_all} attempts", transform=ax.transAxes, ha="right",
+            va="top", fontsize=8, color=INK)
+    ax.set_ylabel("Fraction of attempts")
+    ax.set_title("How far attacks progressed (registration mode)")
+    ax.legend(fontsize=7, loc="upper left")
+    fw.save(fig, "dynamic_pad_attack_progress", [src, mjs], "Progress of attack attempts through the challenge stages.")
+
+    lr = list(csv.DictReader(open(lat)))
+    fig, ax = plt.subplots(figsize=(5.4, 3.0))
+    data = [[float(r["proc_ms"]) for r in lr if (r["mode"], r["species"]) == k] for k in keys]
+    ax.boxplot(data, vert=False, widths=0.5, showfliers=False, medianprops={"color": C[1]})
+    ax.set_yticks(range(1, len(keys) + 1), [f"{m}: {s}" + (" (error path)" if m == "login" else "")
+                                            for m, s in keys], fontsize=7.5)
+    ax.invert_yaxis()
+    ax.set_xlabel("Server processing time per frame (ms)")
+    ax.set_title("process_frame_api latency per frame (outliers hidden)")
+    fw.save(fig, "dynamic_pad_frame_latency", [lat, mjs], "Per-frame server processing latency of the real liveness pipeline.")
+
+
+def server_latency_figure(fw):
+    src = fw.run / "server_latency" / "server_latency_requests.csv"
+    mjs = fw.run / "server_latency" / "server_latency_metrics.json"
+    rows = [r for r in csv.DictReader(open(src)) if r["ms"]]
+    eps = sorted({r["endpoint"] for r in rows})
+    fig, ax = plt.subplots(figsize=(5.6, 2.8))
+    data = [[float(r["ms"]) for r in rows if r["endpoint"] == e] for e in eps]
+    ax.boxplot(data, vert=False, widths=0.5, medianprops={"color": C[1]}, flierprops={"markersize": 3})
+    met = read_json(mjs)["endpoints"]
+    for i, e in enumerate(eps):
+        L = met[e]["latency_ms"]
+        ax.text(max(map(max, data)) * 1.12, i + 1, f"med {L['median']:.1f} / p95 {L['p95']:.1f} / p99 {L['p99']:.1f} ms",
+                va="center", fontsize=7, color=INK)
+    ax.set_xlim(0, max(map(max, data)) * 2.1)
+    ax.set_yticks(range(1, len(eps) + 1), [e + (" (error path)" if e == "liveness_frame_login" else "") for e in eps],
+                  fontsize=7.5)
+    ax.set_xlabel("HTTP round-trip time on 127.0.0.1 (ms)")
+    ax.set_title("Automated local server latency (DB mocked, no browser)")
+    fw.save(fig, "server_latency_endpoints", [src, mjs], "Round-trip latency of the real Flask endpoints.")
+
+
 def make_all(run_dir):
     fw = FigureWriter(run_dir)
     face_figures(fw)
     keystroke_figures(fw)
     pad_figures(fw)
     latency_figure(fw)
+    mouse_figures(fw)
+    dynamic_pad_figures(fw)
+    server_latency_figure(fw)
     fw.finish()
     return fw.manifest

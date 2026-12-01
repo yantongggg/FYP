@@ -1,0 +1,13 @@
+{
+  "authoritative_run": "20261130T200314Z_be2155a7",
+  "preserved_previous_evidence": {
+    "20261130T181608Z_a17c6467": "V1 authoritative run (committed in 09b0f37); face, keystroke and NUAA outputs identical to this run (comparison_vs_v1_preserved_benchmarks.json)"
+  },
+  "deleted_superseded_runs": {
+    "20261130T190320Z_4a6460eb": "V2 validation run; dynamic-PAD virtual clock used measured processing time (non-deterministic)",
+    "20261130T191741Z_cabd225e": "V2 run before per-attempt seeding of the challenge RNG; non-dynamic-PAD outputs identical",
+    "20261130T191700Z_fc53fc28": "stopped partial run, no outputs used",
+    "20261130T194656Z_37fb07af": "V2 run whose zip-content test pattern was too broad (test-only change); all outputs identical to this run (comparison_vs_previous_v2_run.json)"
+  },
+  "reason": "exactly one authoritative V2 result set; differences were harness/test reproducibility fixes, not changes to computations"
+}

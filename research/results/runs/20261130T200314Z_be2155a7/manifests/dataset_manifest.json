@@ -1,0 +1,258 @@
+{
+  "archive_integrity": {
+    "balabit": {
+      "tree": {
+        "expected": "2b4d0bb42a6988577a2a3cd9b15dc3b8c8be17a12b9984e63b924dc7d692f085",
+        "match": true,
+        "sha256": "2b4d0bb42a6988577a2a3cd9b15dc3b8c8be17a12b9984e63b924dc7d692f085"
+      }
+    },
+    "cmu_keystroke": {
+      "DSL-StrongPasswordData.csv": {
+        "bytes": 4669935,
+        "expected": "b11d23538b1865fa6ecf4e8b78567caa312e9c1027604bb022fcc6ad7eaa7a33",
+        "match": true,
+        "sha256": "b11d23538b1865fa6ecf4e8b78567caa312e9c1027604bb022fcc6ad7eaa7a33"
+      }
+    },
+    "lfw": {
+      "lfw.tgz": {
+        "bytes": 180566744,
+        "expected": "055f7d9c632d7370e6fb4afc7468d40f970c34a80d4c6f50ffec63f5a8d536c0",
+        "match": true,
+        "sha256": "055f7d9c632d7370e6fb4afc7468d40f970c34a80d4c6f50ffec63f5a8d536c0"
+      },
+      "pairs.txt": {
+        "bytes": 155335,
+        "expected": "ea42330c62c92989f9d7c03237ed5d591365e89b3e649747777b70e692dc1592",
+        "match": true,
+        "sha256": "ea42330c62c92989f9d7c03237ed5d591365e89b3e649747777b70e692dc1592"
+      }
+    },
+    "nuaa": {
+      "NUAA_detectedface.zip": {
+        "bytes": 74708430,
+        "expected": "a95d1130edebe31e002c19c0dfac1c2fc5cf52a82c11019928d414fdbffa5e83",
+        "match": true,
+        "sha256": "a95d1130edebe31e002c19c0dfac1c2fc5cf52a82c11019928d414fdbffa5e83"
+      },
+      "NUAA_normalized.zip": {
+        "bytes": 57764692,
+        "expected": "a422f8512da22e12bc480ea14db032a48825239094a3466db6d555ad3968e7e0",
+        "match": true,
+        "sha256": "a422f8512da22e12bc480ea14db032a48825239094a3466db6d555ad3968e7e0"
+      },
+      "NUAA_raw.zip": {
+        "bytes": 398632701,
+        "expected": "08aa6089618fdd355b9e574a07d30de5aa9580d9317a2367fbd96096a5911c74",
+        "match": true,
+        "sha256": "08aa6089618fdd355b9e574a07d30de5aa9580d9317a2367fbd96096a5911c74"
+      }
+    }
+  },
+  "content": {
+    "balabit": {
+      "git_commit": "d00d6f779254a2a917deeab4a5b7a9e8643bd91e",
+      "public_labels": 816,
+      "test_sessions": 1611,
+      "training_sessions": 65,
+      "tree_sha256": "2b4d0bb42a6988577a2a3cd9b15dc3b8c8be17a12b9984e63b924dc7d692f085",
+      "users": 10
+    },
+    "cmu_keystroke": {
+      "feature_groups": {
+        "DD": 10,
+        "H": 11,
+        "UD": 10
+      },
+      "n_features": 31,
+      "nan_values": 0,
+      "negative_H_values": 0,
+      "negative_UD_values": 22118,
+      "rows": 20400,
+      "samples_per_subject_max": 400,
+      "samples_per_subject_min": 400,
+      "sessions": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "subjects": 51
+    },
+    "lfw": {
+      "genuine_pairs": 3000,
+      "image_list_sha256": "ce1c82eae5d791439171516b1572ef870aaf3aa8ef6113b73f66f14e4051e291",
+      "impostor_pairs": 3000,
+      "missing_images": [],
+      "n_folds": 10,
+      "n_identities_total": 5749,
+      "n_images_total": 13233,
+      "n_images_used_by_view2": 7701,
+      "n_pairs": 6000,
+      "pairs_per_fold": {
+        "0": 600,
+        "1": 600,
+        "2": 600,
+        "3": 600,
+        "4": 600,
+        "5": 600,
+        "6": 600,
+        "7": 600,
+        "8": 600,
+        "9": 600
+      }
+    },
+    "nuaa": {
+      "client_test": 3362,
+      "client_train": 1743,
+      "duplicate_entries": 0,
+      "imposter_test": 5761,
+      "imposter_train": 1748,
+      "index_sha256": "b73752a9473de3c54cadb4dcf8a4ddbdcac543a0df877c9bba0948123fa944d3",
+      "missing_files": [],
+      "subject_overlap_train_test": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "test_sessions": [
+        3
+      ],
+      "test_subjects": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "total": 12614,
+      "train_sessions": [
+        1,
+        2
+      ],
+      "train_subjects": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ]
+    }
+  },
+  "download_log": "2026-11-30T17:46:07Z cmu/DSL-StrongPasswordData.csv <- https://www.cs.cmu.edu/~keystroke/DSL-StrongPasswordData.csv\n2026-11-30T17:46:08Z lfw/pairs.txt <- https://ndownloader.figshare.com/files/5976006\n2026-11-30T17:46:13Z lfw/lfw.tgz <- https://ndownloader.figshare.com/files/5976018\n2026-11-30T17:46:16Z nuaa/NUAA_detectedface.zip <- withheld: the NUAA licence forbids redistributing the download link; obtain the database from the official NUAA download page cited in Tan et al., ECCV 2010 nuaa/NUAA_raw.zip <- withheld: the NUAA licence forbids redistributing the download link; obtain the database from the official NUAA download page cited in Tan et al., ECCV 2010 nuaa/NUAA_normalized.zip <- withheld: the NUAA licence forbids redistributing the download link; obtain the database from the official NUAA download page cited in Tan et al., ECCV 2010",
+  "expected_mismatches": [],
+  "provenance": {
+    "balabit": {
+      "access_terms": "Published by Balabit for researchers as a public benchmark; cite Fulop et al. (2016). No explicit licence file in the repository.",
+      "acquired_from": {
+        "repo": "https://github.com/balabit/Mouse-Dynamics-Challenge.git"
+      },
+      "expected": {
+        "public_labels": 816,
+        "training_sessions": 65,
+        "users": 10
+      },
+      "git_commit": "d00d6f779254a2a917deeab4a5b7a9e8643bd91e",
+      "name": "Balabit Mouse Dynamics Challenge data set",
+      "official_page": "https://github.com/balabit/Mouse-Dynamics-Challenge",
+      "redistribution_in_evidence_zip": false,
+      "sha256": {
+        "tree": "2b4d0bb42a6988577a2a3cd9b15dc3b8c8be17a12b9984e63b924dc7d692f085"
+      },
+      "sha256_source": "SHA-256 over sorted (relative path, file SHA-256) of the data files at the pinned commit"
+    },
+    "cmu_keystroke": {
+      "access_terms": "Publicly downloadable for research; cite Killourhy & Maxion, DSN 2009.",
+      "acquired_from": {
+        "DSL-StrongPasswordData.csv": "https://www.cs.cmu.edu/~keystroke/DSL-StrongPasswordData.csv"
+      },
+      "expected": {
+        "reps_per_session": 50,
+        "rows": 20400,
+        "sessions": 8,
+        "subjects": 51,
+        "timing_features": 31
+      },
+      "name": "CMU Keystroke Dynamics Benchmark (DSL-StrongPasswordData)",
+      "official_page": "https://www.cs.cmu.edu/~keystroke/",
+      "redistribution_in_evidence_zip": false,
+      "sha256": {
+        "DSL-StrongPasswordData.csv": "b11d23538b1865fa6ecf4e8b78567caa312e9c1027604bb022fcc6ad7eaa7a33"
+      },
+      "sha256_source": "first-observed at acquisition (no publisher checksum available)"
+    },
+    "lfw": {
+      "access_terms": "Public research dataset; cite Huang et al. 2007 (UMass TR 07-49). Images are of public figures collected from news media.",
+      "acquired_from": {
+        "lfw.tgz": "https://ndownloader.figshare.com/files/5976018",
+        "pairs.txt": "https://ndownloader.figshare.com/files/5976006"
+      },
+      "expected": {
+        "folds": 10,
+        "identities": 5749,
+        "images": 13233,
+        "pairs": 6000,
+        "pairs_per_fold": 600
+      },
+      "mirror_note": "figshare mirror used by scikit-learn's fetch_lfw_pairs; integrity verified against the SHA-256 values pinned independently in scikit-learn 1.9.1 sklearn/datasets/_lfw.py",
+      "name": "Labeled Faces in the Wild, View 2 (original, non-aligned images)",
+      "official_page": "http://vis-www.cs.umass.edu/lfw/",
+      "official_page_status_at_acquisition": "DNS NXDOMAIN for vis-www.cs.umass.edu from the acquisition host on 2026-11-30/12-01",
+      "redistribution_in_evidence_zip": false,
+      "sha256": {
+        "lfw.tgz": "055f7d9c632d7370e6fb4afc7468d40f970c34a80d4c6f50ffec63f5a8d536c0",
+        "pairs.txt": "ea42330c62c92989f9d7c03237ed5d591365e89b3e649747777b70e692dc1592"
+      }
+    },
+    "nuaa": {
+      "access_terms": "Provided for research purposes to a researcher only, not for commercial use; the data and the download link must not be redistributed without permission. Cite Tan et al., ECCV 2010.",
+      "acquired_from": {
+        "NUAA_detectedface.zip": "withheld: the NUAA licence forbids redistributing the download link; obtain the database from the official NUAA download page cited in Tan et al., ECCV 2010",
+        "NUAA_normalized.zip": "withheld: the NUAA licence forbids redistributing the download link; obtain the database from the official NUAA download page cited in Tan et al., ECCV 2010",
+        "NUAA_raw.zip": "withheld: the NUAA licence forbids redistributing the download link; obtain the database from the official NUAA download page cited in Tan et al., ECCV 2010"
+      },
+      "expected": {
+        "client_test": 3362,
+        "client_train": 1743,
+        "imposter_test": 5761,
+        "imposter_train": 1748,
+        "total": 12614
+      },
+      "name": "NUAA Photograph Imposter Database",
+      "official_page": "withheld: the NUAA licence forbids redistributing the download link; obtain the database from the official NUAA download page cited in Tan et al., ECCV 2010",
+      "redistribution_in_evidence_zip": false,
+      "sha256": {
+        "NUAA_detectedface.zip": "a95d1130edebe31e002c19c0dfac1c2fc5cf52a82c11019928d414fdbffa5e83",
+        "NUAA_normalized.zip": "a422f8512da22e12bc480ea14db032a48825239094a3466db6d555ad3968e7e0",
+        "NUAA_raw.zip": "08aa6089618fdd355b9e574a07d30de5aa9580d9317a2367fbd96096a5911c74"
+      },
+      "sha256_source": "first-observed at acquisition (no publisher checksum available)"
+    }
+  }
+}

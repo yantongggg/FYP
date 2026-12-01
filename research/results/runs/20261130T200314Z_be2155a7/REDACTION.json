@@ -1,0 +1,43 @@
+{
+  "files": {
+    "../../../configs/experiment.json": {
+      "note": "code_fingerprint.json keeps the pre-redaction hash",
+      "sha256_after": "ff70b184dbdbf63a4a0c6016de4048f923e7cddcc5e89c1d7f5b13143bbe0f05",
+      "sha256_before": "c339b5ca6f48327edf11e6efcc93f37c663976a1e1b4f31b1a12c40c589beb13"
+    },
+    "backend_tests/backend_test_results.json": {
+      "sha256_after": "2d46243fd9675dc66120e2b7309ccf6d81f47ce5e7a093c78e02edec020da4ca",
+      "sha256_before": "ca564611693665555713ca9999e7224f366c94d9fa9ac1110a5a824106d2c633"
+    },
+    "config_used.json": {
+      "sha256_after": "e0495ce3897fc0f8f8813b12e5a098a67156fd0925267aadcfc5950661eb2dba",
+      "sha256_before": "32e77d89b07385f930595e595f39dcee729f39ddd9ee4fd3b945be4b933afe09"
+    },
+    "environment.json": {
+      "sha256_after": "687343442dae2953dde2213f250671ae3ca6680fa958156bfdb74bb8e7a6ebe6",
+      "sha256_before": "7f8857ef2979318ea3beeb74a28e5bf6834ed4101000271d97baa023fc90ae7a"
+    },
+    "logs/dynamic_pad.log": {
+      "sha256_after": "1b9e8faeb509b0e5802116f4a40a5e508a384da83254c5984cffbbed65bbc090",
+      "sha256_before": "3ad930fa5a349fa064e07482adc600562e0417427e4037a1b58acb5203ab1d1f"
+    },
+    "logs/pytest_junit.xml": {
+      "sha256_after": "92e3b7963123aa8869a715eee9a2d0ee7edac7f7512b19f90ed3f4000678a243",
+      "sha256_before": "4a44776eba5a65259745074881fdf421b7c38aa5f89cbe45e54eb765fee0dfd5"
+    },
+    "logs/pytest_output.txt": {
+      "sha256_after": "18ca4b3e3c3cc4d81d34ba15aa40ba0f3afe0121b28a81c5ce25ceab4e446e79",
+      "sha256_before": "3d9e7802b9132ab7f8cc8f2de9e8cbfb8876b3d4eac7cdb3d0495d9eb149358a"
+    },
+    "manifests/dataset_manifest.json": {
+      "sha256_after": "4d64b0ddc21cc2b11114802b8407994c5f98ce3c94c16d7ae4f93a30dfec3329",
+      "sha256_before": "43dab847194c9d8c5453bcf9854e570c6076b4d00d5729d6e968068e7a0a7920"
+    },
+    "manuscript_metrics.json": {
+      "note": "source hashes updated to the redacted files",
+      "sha256_after": "350e0ae73d541e994553b117fdca8395b1249b048813f2ff7433ee2b0864d8dc",
+      "sha256_before": "e162924c2b3daecf7623382596a679f1a11f195fafb78a1523db4cc4f9211c53"
+    }
+  },
+  "reason": "pre-publication redaction 2026-12-01: NUAA download links withheld per the NUAA licence; local user path and host name replaced. Scores, labels and metrics are unchanged."
+}

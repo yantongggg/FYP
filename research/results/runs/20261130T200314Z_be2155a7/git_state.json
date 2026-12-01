@@ -1,0 +1,33 @@
+{
+  "branch": "research/journal-evaluation",
+  "commit": "09b0f377aa18673eea77aab62b3a98b7314d08f6",
+  "dirty_files": [
+    "M research/.gitignore",
+    " M research/COMPLETION_REPORT.md",
+    " M research/README.md",
+    " M research/configs/experiment.json",
+    " M research/linked_session/evaluate_linked.py",
+    " M research/results/LATEST_RUN",
+    " M research/rfx/datasets.py",
+    " M research/rfx/figures.py",
+    " M research/rfx/manuscript.py",
+    " M research/scripts/build_evidence_zip.py",
+    " M research/scripts/compare_runs.py",
+    " M research/scripts/run_all.py",
+    " M research/scripts/validate_evidence.py",
+    " M research/tests/test_dataset_integrity.py",
+    " M research/tests/test_linked_session_guard.py",
+    " M src/App.tsx",
+    "?? research/collection/",
+    "?? research/linked_session/DATASET_SURVEY.md",
+    "?? research/results/runs/20261130T194656Z_37fb07af/",
+    "?? research/results/runs/20261130T200314Z_be2155a7/",
+    "?? research/rfx/dynamic_pad.py",
+    "?? research/rfx/mouse_balabit.py",
+    "?? research/rfx/server_latency.py",
+    "?? research/tests/test_dynamic_pad_harness.py",
+    "?? research/tests/test_mouse.py",
+    "?? src/pages/ResearchSession.tsx"
+  ],
+  "remote": "https://github.com/yantongggg/FYP.git"
+}

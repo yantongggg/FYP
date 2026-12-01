@@ -18,8 +18,10 @@ is used in the manuscript. Use only `manuscript_metrics.json` from a validated r
 | F | Face verification | LFW View 2, 6000 pairs, 10 folds | app pipeline: dlib HOG detector (upsample 1, first face) + dlib ResNet 128-D, similarity = 1 − L2 | fixed app 0.55 (also 0.40 = library default, 0.35 = app fallback); per test fold, the max-accuracy (and EER) threshold from the 9 training folds only |
 | B | Keystroke dynamics | CMU DSL-StrongPassword, 51 × 400 | genuine-only: scaled Manhattan, app keystroke similarity; supervised: Random Forest | per-subject EER; deployable thresholds from enrolment-derived validation only; app fixed 0.5 |
 | P | Static photo PAD | NUAA (normalised 64×64) | multi-scale uniform LBP + RBF-SVM (research baseline) | dev-subject EER threshold, official test reported; subject-disjoint grouped CV as sensitivity |
-| D | Dynamic challenge-response | — | existing regression suite only | not a PAD measurement (blocked, see below) |
-| L | Linked-session fusion | — | `linked_session/` protocol + evaluator | blocked until consented data exist |
+| M | Mouse dynamics | Balabit (10 users) | the app's own mouse code (enrolment px/s template vs monitoring px/ms probe), scaled Manhattan, one-class SVM, RF | per-user EER; validation thresholds; protocol A leakage-free, public-label protocol B secondary |
+| D | Dynamic challenge-response under attack | NUAA recorded print attacks, LFW photos | the real `process_frame_api` with a virtual server clock paced like the production client | APCER with Wilson CI, outcome and stage reached; bona fide side blocked (needs participants) |
+| E | Server latency | local HTTP to the real Flask app (DB mocked) | median/mean/SD/p95/p99 per endpoint | browser/camera latency blocked (needs participants) |
+| L | Linked-session fusion | — | `linked_session/evaluate_linked.py` (7 combinations, participant bootstrap, McNemar) + `collection/` interface | blocked until consented data exist |
 
 Rules applied throughout:
 
@@ -47,7 +49,7 @@ uv pip install numpy==1.26.4 scipy pandas scikit-learn scikit-image matplotlib s
 # backend regression env (separate): see logs/backend_env_install.log for the exact list
 # place datasets as recorded in configs/experiment.json -> data/raw/{lfw,cmu,nuaa}
 # and extract to data/extracted/ (the exact versions are in each run's environment.json)
-PYTHONHASHSEED=0 .venv/bin/python -I scripts/run_all.py --workers 10
+PYTHONHASHSEED=0 .venv/bin/python -I -B scripts/run_all.py --workers 10
 .venv/bin/python -I scripts/validate_evidence.py
 .venv/bin/python -I scripts/build_evidence_zip.py
 ```

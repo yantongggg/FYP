@@ -42,6 +42,12 @@ def verify_archives(config):
                                 "bytes": path.stat().st_size}
             if not ok:
                 raise IntegrityError(f"hash mismatch for {name}: {got} != {pinned[name]}")
+    if "balabit" in config["datasets"]:
+        got = balabit_tree_hash()
+        exp = config["datasets"]["balabit"]["sha256"]["tree"]
+        report["balabit"] = {"tree": {"sha256": got, "expected": exp, "match": got == exp}}
+        if got != exp:
+            raise IntegrityError(f"balabit tree hash mismatch: {got} != {exp}")
     return report
 
 
@@ -209,4 +215,36 @@ def check_expected(manifests, config):
     if nuaa["missing_files"] or nuaa["duplicate_entries"]:
         bad.append(("nuaa", "missing_or_duplicate", 0,
                     len(nuaa["missing_files"]) + nuaa["duplicate_entries"]))
+    if "balabit" in manifests:
+        e = config["datasets"]["balabit"]["expected"]
+        for k in ("users", "training_sessions", "public_labels"):
+            if e[k] != manifests["balabit"][k]:
+                bad.append(("balabit", k, e[k], manifests["balabit"][k]))
+        if manifests["balabit"]["git_commit"] != config["datasets"]["balabit"]["git_commit"]:
+            bad.append(("balabit", "git_commit", config["datasets"]["balabit"]["git_commit"],
+                        manifests["balabit"]["git_commit"]))
     return bad
+
+
+# ---------------------------------------------------------------- Balabit
+BALABIT_REPO = RAW / "balabit" / "repo"
+
+
+def balabit_tree_hash(root=BALABIT_REPO):
+    files = sorted(p for p in root.rglob("*") if p.is_file() and ".git" not in p.parts)
+    return sha256_json([[str(p.relative_to(root)), sha256_file(p)] for p in files])
+
+
+def balabit_manifest(root=BALABIT_REPO):
+    import subprocess
+    tr = root / "training_files"
+    users = sorted(p.name for p in tr.iterdir() if p.is_dir())
+    n_train = sum(len(list((tr / u).iterdir())) for u in users)
+    n_test = sum(len(list((root / "test_files" / u).iterdir())) for u in users)
+    labels = (root / "public_labels.csv").read_text().strip().splitlines()[1:]
+    try:
+        commit = subprocess.check_output(["git", "-C", str(root), "rev-parse", "HEAD"], text=True).strip()
+    except Exception:
+        commit = None
+    return {"users": len(users), "training_sessions": n_train, "test_sessions": n_test,
+            "public_labels": len(labels), "git_commit": commit, "tree_sha256": balabit_tree_hash(root)}

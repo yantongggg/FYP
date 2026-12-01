@@ -9,3 +9,4 @@ __pycache__/
 
 # derived package; rebuild with scripts/build_evidence_zip.py
 results/EXPERIMENT_EVIDENCE.zip
+results/EXPERIMENT_EVIDENCE_V2.zip

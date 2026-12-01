@@ -1,0 +1,63 @@
+{
+  "interpreter": "/Users/<user>/Research/FYP-Research/research/.venv-backend/bin/python",
+  "results": [
+    {
+      "returncode": 0,
+      "seconds": 0.03,
+      "status": "passed",
+      "summary": "OK",
+      "test_file": "test_blink_pulse.py",
+      "tests_ran": 11
+    },
+    {
+      "returncode": 0,
+      "seconds": 0.03,
+      "status": "passed",
+      "summary": "OK",
+      "test_file": "test_face_count_guard.py",
+      "tests_ran": 10
+    },
+    {
+      "returncode": 0,
+      "seconds": 2.24,
+      "status": "passed",
+      "summary": "OK",
+      "test_file": "test_flask_liveness_flow.py",
+      "tests_ran": 10
+    },
+    {
+      "returncode": 0,
+      "seconds": 0.03,
+      "status": "passed",
+      "summary": "OK",
+      "test_file": "test_liveness_challenge.py",
+      "tests_ran": 7
+    },
+    {
+      "returncode": 0,
+      "seconds": 0.03,
+      "status": "passed",
+      "summary": "OK",
+      "test_file": "test_liveness_gate_policy.py",
+      "tests_ran": 5
+    },
+    {
+      "returncode": 0,
+      "seconds": 0.03,
+      "status": "passed",
+      "summary": "OK",
+      "test_file": "test_screen_replay_challenge.py",
+      "tests_ran": 17
+    },
+    {
+      "returncode": 0,
+      "seconds": 1.9,
+      "status": "passed",
+      "summary": "OK",
+      "test_file": "test_screen_replay_detector_wiring.py",
+      "tests_ran": 1
+    }
+  ],
+  "scope": "software regression of the existing liveness/challenge-response code; NOT a PAD performance measurement",
+  "versions": "3.11.15 2.3.3 1.26.4 4.11.0"
+}

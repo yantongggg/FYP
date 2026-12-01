@@ -1,0 +1,22 @@
+[
+  {
+    "additional_blocker": "Login-mode liveness on this branch raises ValueError('Invalid action counts') for every frame (measured in experiment D); collection through the login flow requires an application fix first.",
+    "id": "dynamic_challenge_response_bona_fide_side",
+    "reason": "BPCER, bona fide challenge completion rate and bona fide timeout rate require prompted live participants responding to the server-issued randomised challenge. No public dataset provides prompt-aligned recordings (linked_session/DATASET_SURVEY.md). The attack side WAS measured (experiment D, dynamic_pad/).",
+    "status": "blocked",
+    "unblock": "Fix the login-mode defect, then follow collection/COLLECTION_GUIDE.md."
+  },
+  {
+    "id": "linked_session_fusion_ablation",
+    "reason": "Fusion of face + liveness + behaviour requires the SAME person/session to contribute all modalities. LFW, CMU, NUAA and Balabit are unrelated populations; pairing their records would create chimeric identities and is explicitly not done. No suitable public multimodal dataset exists (linked_session/DATASET_SURVEY.md).",
+    "status": "blocked",
+    "unblock": "Collect consented linked sessions per collection/COLLECTION_GUIDE.md.",
+    "what_was_done_instead": "Seven-combination evaluator with participant-disjoint calibration, participant bootstrap CIs and McNemar tests (linked_session/evaluate_linked.py, unit-tested), and a consent-gated collection interface integrated with the prototype (collection/, src/pages/ResearchSession.tsx)."
+  },
+  {
+    "id": "real_camera_end_to_end_latency",
+    "reason": "Browser camera capture, encoding and human response time need real-camera sessions. Automated local server latency over HTTP WAS measured (experiment E, server_latency/); Supabase/network time is excluded there (no credentials).",
+    "status": "blocked",
+    "unblock": "The collection server records server_timing.csv and per-stage browser timings for every session."
+  }
+]

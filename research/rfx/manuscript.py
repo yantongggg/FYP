@@ -110,6 +110,43 @@ def build_manuscript_metrics(run):
                       for r in b["results"]},
             "total_tests_ran": sum((r["tests_ran"] or 0) for r in b["results"]),
         }
+    if st["stages"].get("mouse_balabit", {}).get("status") == "ok":
+        m = read_json(run / "mouse" / "mouse_metrics.json")
+        R["mouse_balabit"] = {
+            "source": _src(run, "mouse/mouse_metrics.json"),
+            "raw_scores": _src(run, "mouse/mouse_scores_protocolA.csv.gz"),
+            "partitions": _src(run, "mouse/mouse_partitions.json"),
+            "primary_seed": m["primary_seed"], "seeds": m["seeds"],
+            "methods": {k: {"supervision": v["supervision"], "eer_mean": v["eer"]["mean"], "eer_std": v["eer"]["std"],
+                            "eer_median": v["eer"]["median"], "auc_mean": v["auc"]["mean"],
+                            "pooled_global_threshold_eer": v["pooled_global"]["eer"],
+                            "distinct_score_values": v["distinct_score_values"],
+                            "deployable": v.get("deployable"),
+                            "across_seed_mean_eer": m["seed_sensitivity"][k]["across_seeds"]}
+                        for k, v in m["primary"].items()},
+            "paired_test": m["paired_test_rf_vs_scaled_manhattan"],
+            "app_deployed_unit_analysis": m["app_deployed_unit_analysis"],
+            "official_public_label_protocol": m["official_public_label_protocol"],
+            "latency": m["latency"],
+            "comparison_note": "app_unit_consistent is a hypothetical fix and random_forest_seen_impostors leaks impostor identities; neither is a deployed or fair result",
+        }
+    if st["stages"].get("dynamic_pad", {}).get("status") == "ok":
+        d = read_json(run / "dynamic_pad" / "dynamic_pad_metrics.json")
+        R["dynamic_challenge_response_attacks"] = {
+            "source": _src(run, "dynamic_pad/dynamic_pad_metrics.json"),
+            "raw_scores": _src(run, "dynamic_pad/dynamic_pad_attempts.csv"),
+            "n_attempts": d["n_attempts"], "bona_fide_attempts": d["bona_fide_attempts"],
+            "bona_fide_note": d["bona_fide_note"], "by_mode_species": d["by_mode_species"],
+            "client_delay_s": d["client_delay_s"], "client_max_frames": d["client_max_frames"],
+        }
+    if st["stages"].get("server_latency", {}).get("status") == "ok":
+        e = read_json(run / "server_latency" / "server_latency_metrics.json")
+        R["server_latency_local"] = {
+            "source": _src(run, "server_latency/server_latency_metrics.json"),
+            "raw_scores": _src(run, "server_latency/server_latency_requests.csv"),
+            "endpoints": e["endpoints"],
+            "scope": "automated local HTTP round trip to the real Flask app; DB mocked; no browser/camera",
+        }
     if (run / "figures" / "figures_manifest.json").exists():
         out["figures"] = _src(run, "figures/figures_manifest.json")
     out["dataset_manifest"] = _src(run, "manifests/dataset_manifest.json")

@@ -1,0 +1,5 @@
+{
+  "purpose": "independent standalone rerun of rfx/dynamic_pad.py (identical dynamic_pad.py source, same seed) vs this run",
+  "n_attempts": 592,
+  "identical_excluding_measured_timing_columns": true
+}

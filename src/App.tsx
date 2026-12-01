@@ -20,6 +20,7 @@ import Architecture from './pages/Architecture';
 import DatabaseSchema from './pages/DatabaseSchema';
 import Documentation from './pages/Documentation';
 import LivenessLab from './pages/LivenessLab';
+import ResearchSession from './pages/ResearchSession';
 
 // Enhanced Dashboard redirect component
 const Dashboard = () => {
@@ -77,6 +78,7 @@ function AppContent() {
             <Route path="/register" element={<Register />} />
             {/* Only bundled as an accessible route in Vite dev mode. Never a login path. */}
             {import.meta.env.DEV && <Route path="/liveness-lab" element={<LivenessLab />} />}
+            {import.meta.env.VITE_RESEARCH_COLLECTION === '1' && <Route path="/research-session" element={<ResearchSession />} />}
             <Route path="/login" element={<Login />} />
             <Route path="/architecture" element={<Architecture />} />
             <Route path="/database" element={<DatabaseSchema />} />

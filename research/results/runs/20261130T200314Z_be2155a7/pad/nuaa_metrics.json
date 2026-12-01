@@ -1,0 +1,985 @@
+{
+  "experiment": "P_nuaa_static_photo_pad",
+  "feature_dim": 892,
+  "latency": {
+    "median_ms": 1.306624966673553,
+    "n": 300,
+    "note": "64x64 normalised image from disk -> LBP -> SVM decision; single process",
+    "p95_ms": 1.3736722350586206
+  },
+  "n_images": 12614,
+  "primary_official_split": {
+    "acer": 0.12700102155656803,
+    "apcer": 0.20343690331539663,
+    "auc": 0.9464676168220101,
+    "bpcer": 0.05056513979773944,
+    "bpcer_at_apcer_0.01_oracle": 0.7108863771564545,
+    "bpcer_at_apcer_0.05_oracle": 0.33045806067816774,
+    "bpcer_at_apcer_0.1_oracle": 0.111540749553837,
+    "confusion": {
+      "fn": 170,
+      "fp": 1172,
+      "tn": 4589,
+      "tp": 3192
+    },
+    "n_attack": 5761,
+    "n_bona_fide": 3362,
+    "per_test_subject": {
+      "1": {
+        "apcer": 0.012077294685990338,
+        "n_attack": 414,
+        "n_bona_fide": 0
+      },
+      "2": {
+        "apcer": 0.22249388753056235,
+        "n_attack": 409,
+        "n_bona_fide": 0
+      },
+      "3": {
+        "apcer": 0.23267326732673269,
+        "n_attack": 404,
+        "n_bona_fide": 0
+      },
+      "4": {
+        "acer": 0.0488997555012225,
+        "apcer": 0.097799511002445,
+        "auc": 0.9910890180648434,
+        "bpcer": 0.0,
+        "bpcer_at_apcer_0.01_oracle": 0.10375275938189846,
+        "bpcer_at_apcer_0.05_oracle": 0.0,
+        "bpcer_at_apcer_0.1_oracle": 0.0,
+        "confusion": {
+          "fn": 0,
+          "fp": 40,
+          "tn": 369,
+          "tp": 453
+        },
+        "n_attack": 409,
+        "n_bona_fide": 453,
+        "test_eer_oracle": 0.019559902200488977
+      },
+      "5": {
+        "apcer": 0.145679012345679,
+        "n_attack": 405,
+        "n_bona_fide": 0
+      },
+      "6": {
+        "acer": 0.2815884476534296,
+        "apcer": 0.5631768953068592,
+        "auc": 0.8206099028499311,
+        "bpcer": 0.0,
+        "bpcer_at_apcer_0.01_oracle": 1.0,
+        "bpcer_at_apcer_0.05_oracle": 0.9491869918699187,
+        "bpcer_at_apcer_0.1_oracle": 0.8414634146341463,
+        "confusion": {
+          "fn": 0,
+          "fp": 156,
+          "tn": 121,
+          "tp": 492
+        },
+        "n_attack": 277,
+        "n_bona_fide": 492,
+        "test_eer_oracle": 0.23465703971119134
+      },
+      "7": {
+        "acer": 0.013480392156862746,
+        "apcer": 0.02696078431372549,
+        "auc": 1.0,
+        "bpcer": 0.0,
+        "bpcer_at_apcer_0.01_oracle": 0.0,
+        "bpcer_at_apcer_0.05_oracle": 0.0,
+        "bpcer_at_apcer_0.1_oracle": 0.0,
+        "confusion": {
+          "fn": 0,
+          "fp": 11,
+          "tn": 397,
+          "tp": 430
+        },
+        "n_attack": 408,
+        "n_bona_fide": 430,
+        "test_eer_oracle": 0.0
+      },
+      "8": {
+        "apcer": 0.06419753086419754,
+        "n_attack": 405,
+        "n_bona_fide": 0
+      },
+      "9": {
+        "apcer": 0.036231884057971016,
+        "n_attack": 414,
+        "n_bona_fide": 0
+      },
+      "10": {
+        "acer": 0.30578512396694213,
+        "apcer": 0.6115702479338843,
+        "auc": 1.0,
+        "bpcer": 0.0,
+        "bpcer_at_apcer_0.01_oracle": 0.0,
+        "bpcer_at_apcer_0.05_oracle": 0.0,
+        "bpcer_at_apcer_0.1_oracle": 0.0,
+        "confusion": {
+          "fn": 0,
+          "fp": 148,
+          "tn": 94,
+          "tp": 76
+        },
+        "n_attack": 242,
+        "n_bona_fide": 76,
+        "test_eer_oracle": 0.0
+      },
+      "11": {
+        "acer": 0.1419141914191419,
+        "apcer": 0.2838283828382838,
+        "auc": 0.9261258644201829,
+        "bpcer": 0.0,
+        "bpcer_at_apcer_0.01_oracle": 0.9951100244498777,
+        "bpcer_at_apcer_0.05_oracle": 0.7383863080684596,
+        "bpcer_at_apcer_0.1_oracle": 0.13202933985330073,
+        "confusion": {
+          "fn": 0,
+          "fp": 86,
+          "tn": 217,
+          "tp": 409
+        },
+        "n_attack": 303,
+        "n_bona_fide": 409,
+        "test_eer_oracle": 0.10231023102310233
+      },
+      "12": {
+        "acer": 0.4230244252873563,
+        "apcer": 0.5104166666666666,
+        "auc": 0.5959949712643678,
+        "bpcer": 0.335632183908046,
+        "bpcer_at_apcer_0.01_oracle": 1.0,
+        "bpcer_at_apcer_0.05_oracle": 0.967816091954023,
+        "bpcer_at_apcer_0.1_oracle": 0.8850574712643678,
+        "confusion": {
+          "fn": 146,
+          "fp": 196,
+          "tn": 188,
+          "tp": 289
+        },
+        "n_attack": 384,
+        "n_bona_fide": 435,
+        "test_eer_oracle": 0.39322916666666663
+      },
+      "13": {
+        "bpcer": 0.0,
+        "n_attack": 0,
+        "n_bona_fide": 472
+      },
+      "14": {
+        "acer": 0.11171759716909499,
+        "apcer": 0.17312072892938496,
+        "auc": 0.9549051350744736,
+        "bpcer": 0.050314465408805034,
+        "bpcer_at_apcer_0.01_oracle": 0.9832285115303984,
+        "bpcer_at_apcer_0.05_oracle": 0.1970649895178197,
+        "bpcer_at_apcer_0.1_oracle": 0.07966457023060797,
+        "confusion": {
+          "fn": 24,
+          "fp": 76,
+          "tn": 363,
+          "tp": 453
+        },
+        "n_attack": 439,
+        "n_bona_fide": 477,
+        "test_eer_oracle": 0.08883826879271073
+      },
+      "15": {
+        "acer": 0.0881578947368421,
+        "apcer": 0.1763157894736842,
+        "auc": 1.0,
+        "bpcer": 0.0,
+        "bpcer_at_apcer_0.01_oracle": 0.0,
+        "bpcer_at_apcer_0.05_oracle": 0.0,
+        "bpcer_at_apcer_0.1_oracle": 0.0,
+        "confusion": {
+          "fn": 0,
+          "fp": 67,
+          "tn": 313,
+          "tp": 118
+        },
+        "n_attack": 380,
+        "n_bona_fide": 118,
+        "test_eer_oracle": 0.0
+      },
+      "16": {
+        "apcer": 0.21794871794871795,
+        "n_attack": 468,
+        "n_bona_fide": 0
+      }
+    },
+    "protocol": "official NUAA train (sessions 1-2) minus dev subjects -> fit; dev subjects -> EER threshold; official test (session 3) -> report",
+    "test_eer_oracle": 0.1050164901926749,
+    "threshold_selection": {
+      "dev_eer": 0.08369098712446352,
+      "dev_subjects": [
+        4,
+        6
+      ],
+      "fit_subjects": [
+        1,
+        2,
+        3,
+        5,
+        7,
+        8,
+        9
+      ],
+      "n_dev": 846,
+      "n_fit": 2645,
+      "threshold": -0.4751330296464669
+    }
+  },
+  "scope_note": "Experiment P: static photograph PAD on NUAA (single image, no motion).\n\nIMPORTANT SCOPE NOTE.  The deployed application has no single-image PAD\nmodel: its liveness decision is a dynamic, server-timed challenge-response\n(blink / mouth / head) plus a *temporal* static-media heuristic over many\nframes.  NUAA contains single still images and its bona fide subjects were\ninstructed to stay still without blinking, so NUAA cannot evaluate the\napplication's dynamic challenge-response.  This module therefore evaluates a\ndocumented classical single-image texture PAD baseline (multi-scale uniform\nLBP + RBF-SVM, cf. Maatta et al., IJCB 2011) as the STATIC photograph PAD\ncomponent, separately from the dynamic challenge-response.",
+  "sensitivity_subject_disjoint_cv": {
+    "acer_across_seeds": {
+      "mean": 0.13429167836771952,
+      "std": 0.028073261206403043,
+      "values": [
+        0.149791559302849,
+        0.10188563798531544,
+        0.15119783781499418
+      ]
+    },
+    "apcer_across_seeds": [
+      0.23944599813557066,
+      0.16753229457983754,
+      0.0982820615261686
+    ],
+    "bpcer_across_seeds": [
+      0.06013712047012733,
+      0.03623898139079334,
+      0.20411361410381978
+    ],
+    "runs": [
+      {
+        "folds": [
+          {
+            "acer": 0.1593793165033639,
+            "apcer": 0.31775259678942397,
+            "auc": 0.9689435004740435,
+            "bpcer": 0.001006036217303823,
+            "bpcer_at_apcer_0.01_oracle": 0.4024144869215292,
+            "bpcer_at_apcer_0.05_oracle": 0.20422535211267606,
+            "bpcer_at_apcer_0.1_oracle": 0.11368209255533199,
+            "confusion": {
+              "fn": 1,
+              "fp": 673,
+              "tn": 1445,
+              "tp": 993
+            },
+            "n_attack": 2118,
+            "n_bona_fide": 994,
+            "test_eer_oracle": 0.10462776659959759,
+            "test_subjects": [
+              9,
+              1,
+              11,
+              8
+            ],
+            "threshold_selection": {
+              "dev_eer": 0.09959349593495935,
+              "dev_subjects": [
+                2,
+                12
+              ],
+              "fit_subjects": [
+                3,
+                4,
+                5,
+                6,
+                7,
+                10,
+                13,
+                14,
+                15,
+                16
+              ],
+              "n_dev": 1485,
+              "n_fit": 8017,
+              "threshold": -0.5298612883105168
+            }
+          },
+          {
+            "acer": 0.025833878351863963,
+            "apcer": 0.0,
+            "auc": 0.9996892715929105,
+            "bpcer": 0.051667756703727925,
+            "bpcer_at_apcer_0.01_oracle": 0.008502289077828646,
+            "bpcer_at_apcer_0.05_oracle": 0.0013080444735120995,
+            "bpcer_at_apcer_0.1_oracle": 0.0006540222367560497,
+            "confusion": {
+              "fn": 79,
+              "fp": 0,
+              "tn": 1446,
+              "tp": 1450
+            },
+            "n_attack": 1446,
+            "n_bona_fide": 1529,
+            "test_eer_oracle": 0.009156311314584695,
+            "test_subjects": [
+              4,
+              6,
+              15
+            ],
+            "threshold_selection": {
+              "dev_eer": 0.11740216486261446,
+              "dev_subjects": [
+                8,
+                9
+              ],
+              "fit_subjects": [
+                1,
+                2,
+                3,
+                5,
+                7,
+                10,
+                11,
+                12,
+                13,
+                14,
+                16
+              ],
+              "n_dev": 1537,
+              "n_fit": 8102,
+              "threshold": -0.36972317160354534
+            }
+          },
+          {
+            "acer": 0.01408987052551409,
+            "apcer": 0.02817974105102818,
+            "auc": 1.0,
+            "bpcer": 0.0,
+            "bpcer_at_apcer_0.01_oracle": 0.0,
+            "bpcer_at_apcer_0.05_oracle": 0.0,
+            "bpcer_at_apcer_0.1_oracle": 0.0,
+            "confusion": {
+              "fn": 0,
+              "fp": 37,
+              "tn": 1276,
+              "tp": 189
+            },
+            "n_attack": 1313,
+            "n_bona_fide": 189,
+            "test_eer_oracle": 0.0,
+            "test_subjects": [
+              3,
+              10,
+              16
+            ],
+            "threshold_selection": {
+              "dev_eer": 0.0693000693000693,
+              "dev_subjects": [
+                4,
+                7
+              ],
+              "fit_subjects": [
+                1,
+                2,
+                5,
+                6,
+                8,
+                9,
+                11,
+                12,
+                13,
+                14,
+                15
+              ],
+              "n_dev": 2656,
+              "n_fit": 8456,
+              "threshold": -0.2627665087080813
+            }
+          },
+          {
+            "acer": 0.06800479328939485,
+            "apcer": 0.0,
+            "auc": 0.9865385628976864,
+            "bpcer": 0.1360095865787897,
+            "bpcer_at_apcer_0.01_oracle": 0.0665068903535051,
+            "bpcer_at_apcer_0.05_oracle": 0.04913121629718394,
+            "bpcer_at_apcer_0.1_oracle": 0.039544637507489516,
+            "confusion": {
+              "fn": 227,
+              "fp": 0,
+              "tn": 989,
+              "tp": 1442
+            },
+            "n_attack": 989,
+            "n_bona_fide": 1669,
+            "test_eer_oracle": 0.04913121629718394,
+            "test_subjects": [
+              13,
+              7,
+              12
+            ],
+            "threshold_selection": {
+              "dev_eer": 0.05802707930367501,
+              "dev_subjects": [
+                5,
+                14
+              ],
+              "fit_subjects": [
+                1,
+                2,
+                3,
+                4,
+                6,
+                8,
+                9,
+                10,
+                11,
+                15,
+                16
+              ],
+              "n_dev": 1701,
+              "n_fit": 8255,
+              "threshold": 0.2253394383562657
+            }
+          },
+          {
+            "acer": 0.33110164333536213,
+            "apcer": 0.6622032866707243,
+            "auc": 0.9890940302572776,
+            "bpcer": 0.0,
+            "bpcer_at_apcer_0.01_oracle": 0.11602209944751381,
+            "bpcer_at_apcer_0.05_oracle": 0.06629834254143646,
+            "bpcer_at_apcer_0.1_oracle": 0.04005524861878453,
+            "confusion": {
+              "fn": 0,
+              "fp": 1088,
+              "tn": 555,
+              "tp": 724
+            },
+            "n_attack": 1643,
+            "n_bona_fide": 724,
+            "test_eer_oracle": 0.060255629945222156,
+            "test_subjects": [
+              5,
+              14,
+              2
+            ],
+            "threshold_selection": {
+              "dev_eer": 0.060218978102189784,
+              "dev_subjects": [
+                3,
+                12
+              ],
+              "fit_subjects": [
+                1,
+                4,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                13,
+                15,
+                16
+              ],
+              "n_dev": 1535,
+              "n_fit": 8712,
+              "threshold": -0.5898064585628136
+            }
+          }
+        ],
+        "pooled_with_fold_thresholds": {
+          "acer": 0.149791559302849,
+          "apcer": 0.23944599813557066,
+          "bpcer": 0.06013712047012733,
+          "n_attack": 7509,
+          "n_bona_fide": 5105
+        },
+        "seed": 0
+      },
+      {
+        "folds": [
+          {
+            "acer": 0.032982612399798626,
+            "apcer": 0.05822328931572629,
+            "auc": 0.9939449328118344,
+            "bpcer": 0.007741935483870968,
+            "bpcer_at_apcer_0.01_oracle": 0.17419354838709677,
+            "bpcer_at_apcer_0.05_oracle": 0.012903225806451613,
+            "bpcer_at_apcer_0.1_oracle": 0.0012903225806451613,
+            "confusion": {
+              "fn": 6,
+              "fp": 97,
+              "tn": 1569,
+              "tp": 769
+            },
+            "n_attack": 1666,
+            "n_bona_fide": 775,
+            "test_eer_oracle": 0.03661464585834329,
+            "test_subjects": [
+              3,
+              13,
+              16,
+              5
+            ],
+            "threshold_selection": {
+              "dev_eer": 0.03289473684210531,
+              "dev_subjects": [
+                1,
+                9
+              ],
+              "fit_subjects": [
+                2,
+                4,
+                6,
+                7,
+                8,
+                10,
+                11,
+                12,
+                14,
+                15
+              ],
+              "n_dev": 1678,
+              "n_fit": 8495,
+              "threshold": 0.2079734301995338
+            }
+          },
+          {
+            "acer": 0.12044817927170869,
+            "apcer": 0.24089635854341737,
+            "auc": 0.9999473715866715,
+            "bpcer": 0.0,
+            "bpcer_at_apcer_0.01_oracle": 0.0,
+            "bpcer_at_apcer_0.05_oracle": 0.0,
+            "bpcer_at_apcer_0.1_oracle": 0.0,
+            "confusion": {
+              "fn": 0,
+              "fp": 344,
+              "tn": 1084,
+              "tp": 652
+            },
+            "n_attack": 1428,
+            "n_bona_fide": 652,
+            "test_eer_oracle": 0.004601226993865031,
+            "test_subjects": [
+              15,
+              14,
+              2
+            ],
+            "threshold_selection": {
+              "dev_eer": 0.035282258064516125,
+              "dev_subjects": [
+                4,
+                12
+              ],
+              "fit_subjects": [
+                1,
+                3,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                13,
+                16
+              ],
+              "n_dev": 2108,
+              "n_fit": 8426,
+              "threshold": -0.7966225649517731
+            }
+          },
+          {
+            "acer": 0.1719269102990033,
+            "apcer": 0.3438538205980066,
+            "auc": 0.9878032544826293,
+            "bpcer": 0.0,
+            "bpcer_at_apcer_0.01_oracle": 0.12568306010928962,
+            "bpcer_at_apcer_0.05_oracle": 0.07194899817850638,
+            "bpcer_at_apcer_0.1_oracle": 0.0546448087431694,
+            "confusion": {
+              "fn": 0,
+              "fp": 621,
+              "tn": 1185,
+              "tp": 1098
+            },
+            "n_attack": 1806,
+            "n_bona_fide": 1098,
+            "test_eer_oracle": 0.06648451730418943,
+            "test_subjects": [
+              7,
+              9,
+              8
+            ],
+            "threshold_selection": {
+              "dev_eer": 0.030060120240480992,
+              "dev_subjects": [
+                1,
+                12
+              ],
+              "fit_subjects": [
+                2,
+                3,
+                4,
+                5,
+                6,
+                10,
+                11,
+                13,
+                14,
+                15,
+                16
+              ],
+              "n_dev": 1682,
+              "n_fit": 8028,
+              "threshold": -0.7244350220692317
+            }
+          },
+          {
+            "acer": 0.09644892483044692,
+            "apcer": 0.19042871385842472,
+            "auc": 0.9985697229299755,
+            "bpcer": 0.0024691358024691358,
+            "bpcer_at_apcer_0.01_oracle": 0.0205761316872428,
+            "bpcer_at_apcer_0.05_oracle": 0.006584362139917695,
+            "bpcer_at_apcer_0.1_oracle": 0.0032921810699588477,
+            "confusion": {
+              "fn": 3,
+              "fp": 191,
+              "tn": 812,
+              "tp": 1212
+            },
+            "n_attack": 1003,
+            "n_bona_fide": 1215,
+            "test_eer_oracle": 0.014955134596211339,
+            "test_subjects": [
+              10,
+              11,
+              6
+            ],
+            "threshold_selection": {
+              "dev_eer": 0.041666666666666664,
+              "dev_subjects": [
+                8,
+                14
+              ],
+              "fit_subjects": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                7,
+                9,
+                12,
+                13,
+                15,
+                16
+              ],
+              "n_dev": 1638,
+              "n_fit": 8758,
+              "threshold": -0.46510052015470693
+            }
+          },
+          {
+            "acer": 0.06602552698443111,
+            "apcer": 0.00311332503113325,
+            "auc": 0.9947043823756152,
+            "bpcer": 0.12893772893772895,
+            "bpcer_at_apcer_0.01_oracle": 0.09010989010989011,
+            "bpcer_at_apcer_0.05_oracle": 0.020512820512820513,
+            "bpcer_at_apcer_0.1_oracle": 0.010256410256410256,
+            "confusion": {
+              "fn": 176,
+              "fp": 5,
+              "tn": 1601,
+              "tp": 1189
+            },
+            "n_attack": 1606,
+            "n_bona_fide": 1365,
+            "test_eer_oracle": 0.03486924034869243,
+            "test_subjects": [
+              1,
+              12,
+              4
+            ],
+            "threshold_selection": {
+              "dev_eer": 0.029933481152993324,
+              "dev_subjects": [
+                8,
+                11
+              ],
+              "fit_subjects": [
+                2,
+                3,
+                5,
+                6,
+                7,
+                9,
+                10,
+                13,
+                14,
+                15,
+                16
+              ],
+              "n_dev": 1434,
+              "n_fit": 8209,
+              "threshold": -0.4738636362856614
+            }
+          }
+        ],
+        "pooled_with_fold_thresholds": {
+          "acer": 0.10188563798531544,
+          "apcer": 0.16753229457983754,
+          "bpcer": 0.03623898139079334,
+          "n_attack": 7509,
+          "n_bona_fide": 5105
+        },
+        "seed": 1
+      },
+      {
+        "folds": [
+          {
+            "acer": 0.1323251417769376,
+            "apcer": 0.0,
+            "auc": 0.9969890006210695,
+            "bpcer": 0.2646502835538752,
+            "bpcer_at_apcer_0.01_oracle": 0.02722117202268431,
+            "bpcer_at_apcer_0.05_oracle": 0.012476370510396975,
+            "bpcer_at_apcer_0.1_oracle": 0.008695652173913044,
+            "confusion": {
+              "fn": 700,
+              "fp": 0,
+              "tn": 1671,
+              "tp": 1945
+            },
+            "n_attack": 1671,
+            "n_bona_fide": 2645,
+            "test_eer_oracle": 0.019281663516068054,
+            "test_subjects": [
+              7,
+              13,
+              4,
+              6
+            ],
+            "threshold_selection": {
+              "dev_eer": 0.0,
+              "dev_subjects": [
+                10,
+                16
+              ],
+              "fit_subjects": [
+                1,
+                2,
+                3,
+                5,
+                8,
+                9,
+                11,
+                12,
+                14,
+                15
+              ],
+              "n_dev": 786,
+              "n_fit": 7512,
+              "threshold": 0.4512690131156568
+            }
+          },
+          {
+            "acer": 0.08452482450905163,
+            "apcer": 0.09022082018927445,
+            "auc": 0.9816764714241055,
+            "bpcer": 0.07882882882882883,
+            "bpcer_at_apcer_0.01_oracle": 0.21846846846846846,
+            "bpcer_at_apcer_0.05_oracle": 0.12837837837837837,
+            "bpcer_at_apcer_0.1_oracle": 0.07657657657657657,
+            "confusion": {
+              "fn": 35,
+              "fp": 143,
+              "tn": 1442,
+              "tp": 409
+            },
+            "n_attack": 1585,
+            "n_bona_fide": 444,
+            "test_eer_oracle": 0.08558558558558559,
+            "test_subjects": [
+              3,
+              15,
+              9
+            ],
+            "threshold_selection": {
+              "dev_eer": 0.0,
+              "dev_subjects": [
+                2,
+                13
+              ],
+              "fit_subjects": [
+                1,
+                4,
+                5,
+                6,
+                7,
+                8,
+                10,
+                11,
+                12,
+                14,
+                16
+              ],
+              "n_dev": 1138,
+              "n_fit": 9447,
+              "threshold": 0.15782212269448231
+            }
+          },
+          {
+            "acer": 0.18920259503039083,
+            "apcer": 0.27876106194690264,
+            "auc": 0.8787338991591346,
+            "bpcer": 0.099644128113879,
+            "bpcer_at_apcer_0.01_oracle": 0.7704626334519573,
+            "bpcer_at_apcer_0.05_oracle": 0.6601423487544484,
+            "bpcer_at_apcer_0.1_oracle": 0.49644128113879005,
+            "confusion": {
+              "fn": 56,
+              "fp": 504,
+              "tn": 1304,
+              "tp": 506
+            },
+            "n_attack": 1808,
+            "n_bona_fide": 562,
+            "test_eer_oracle": 0.21626106194690264,
+            "test_subjects": [
+              5,
+              1,
+              8
+            ],
+            "threshold_selection": {
+              "dev_eer": 0.05142857142857143,
+              "dev_subjects": [
+                2,
+                15
+              ],
+              "fit_subjects": [
+                3,
+                4,
+                6,
+                7,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14,
+                16
+              ],
+              "n_dev": 1164,
+              "n_fit": 9080,
+              "threshold": 0.10143037613293127
+            }
+          },
+          {
+            "acer": 0.14546251764157794,
+            "apcer": 0.012345679012345678,
+            "auc": 0.9607706115290281,
+            "bpcer": 0.2785793562708102,
+            "bpcer_at_apcer_0.01_oracle": 0.30077691453940064,
+            "bpcer_at_apcer_0.05_oracle": 0.14428412874583796,
+            "bpcer_at_apcer_0.1_oracle": 0.11986681465038845,
+            "confusion": {
+              "fn": 251,
+              "fp": 16,
+              "tn": 1280,
+              "tp": 650
+            },
+            "n_attack": 1296,
+            "n_bona_fide": 901,
+            "test_eer_oracle": 0.11431742508324085,
+            "test_subjects": [
+              2,
+              11,
+              12
+            ],
+            "threshold_selection": {
+              "dev_eer": 0.002277904328018221,
+              "dev_subjects": [
+                13,
+                14
+              ],
+              "fit_subjects": [
+                1,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                15,
+                16
+              ],
+              "n_dev": 1388,
+              "n_fit": 9029,
+              "threshold": -0.26385456912547334
+            }
+          },
+          {
+            "acer": 0.03263707571801567,
+            "apcer": 0.06527415143603134,
+            "auc": 0.9999622283391328,
+            "bpcer": 0.0,
+            "bpcer_at_apcer_0.01_oracle": 0.0,
+            "bpcer_at_apcer_0.05_oracle": 0.0,
+            "bpcer_at_apcer_0.1_oracle": 0.0,
+            "confusion": {
+              "fn": 0,
+              "fp": 75,
+              "tn": 1074,
+              "tp": 553
+            },
+            "n_attack": 1149,
+            "n_bona_fide": 553,
+            "test_eer_oracle": 0.003616636528028933,
+            "test_subjects": [
+              14,
+              16,
+              10
+            ],
+            "threshold_selection": {
+              "dev_eer": 0.017814726840855055,
+              "dev_subjects": [
+                6,
+                12
+              ],
+              "fit_subjects": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                7,
+                8,
+                9,
+                11,
+                13,
+                15
+              ],
+              "n_dev": 2007,
+              "n_fit": 8905,
+              "threshold": -0.48106666832783607
+            }
+          }
+        ],
+        "pooled_with_fold_thresholds": {
+          "acer": 0.15119783781499418,
+          "apcer": 0.0982820615261686,
+          "bpcer": 0.20411361410381978,
+          "n_attack": 7509,
+          "n_bona_fide": 5105
+        },
+        "seed": 2
+      }
+    ]
+  }
+}

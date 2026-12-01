@@ -1,0 +1,203 @@
+{
+  "bona_fide_attempts": 0,
+  "bona_fide_note": "BPCER, bona fide completion rate and bona fide timeout rate require prompted live participants; none were available, so they are not reported.",
+  "by_mode_species": {
+    "login/lfw_photo_still": {
+      "apcer": 0.0,
+      "apcer_wilson95": [
+        0.0,
+        0.06017185214208986
+      ],
+      "attempts_with_any_action_credited": 0,
+      "attempts_with_face_in_all_frames": 0,
+      "error_rate": 1.0,
+      "frame_processing_ms": {
+        "mean": 20.46371255483084,
+        "median": 19.56289599183947,
+        "n": 14400,
+        "p95": 31.04814819525927,
+        "p99": 37.909594173543155,
+        "std": 5.952993290532474
+      },
+      "frames_per_attempt_median": 240.0,
+      "max_actions_completed": {
+        "blinks": 0,
+        "head": 0,
+        "mouth": 0
+      },
+      "n_attempts": 60,
+      "outcomes": {
+        "client_timeout": 60
+      },
+      "reached_perform_stage": 0,
+      "timeout_rate": 1.0,
+      "virtual_duration_s_median": 144.0
+    },
+    "login/nuaa_print_sequence": {
+      "apcer": 0.0,
+      "apcer_wilson95": [
+        0.0,
+        0.03152833902249433
+      ],
+      "attempts_with_any_action_credited": 0,
+      "attempts_with_face_in_all_frames": 0,
+      "error_rate": 1.0,
+      "frame_processing_ms": {
+        "mean": 46.99666705213541,
+        "median": 45.71720847161487,
+        "n": 28320,
+        "p95": 68.00550421467051,
+        "p99": 79.50886225909929,
+        "std": 11.811291230217165
+      },
+      "frames_per_attempt_median": 240.0,
+      "max_actions_completed": {
+        "blinks": 0,
+        "head": 0,
+        "mouth": 0
+      },
+      "n_attempts": 118,
+      "outcomes": {
+        "client_timeout": 118
+      },
+      "reached_perform_stage": 0,
+      "timeout_rate": 1.0,
+      "virtual_duration_s_median": 144.0
+    },
+    "login/nuaa_print_still": {
+      "apcer": 0.0,
+      "apcer_wilson95": [
+        0.0,
+        0.03152833902249433
+      ],
+      "attempts_with_any_action_credited": 0,
+      "attempts_with_face_in_all_frames": 0,
+      "error_rate": 1.0,
+      "frame_processing_ms": {
+        "mean": 43.86862934805291,
+        "median": 42.978770507033914,
+        "n": 28320,
+        "p95": 63.49623333662747,
+        "p99": 74.98266396229158,
+        "std": 11.232111208464042
+      },
+      "frames_per_attempt_median": 240.0,
+      "max_actions_completed": {
+        "blinks": 0,
+        "head": 0,
+        "mouth": 0
+      },
+      "n_attempts": 118,
+      "outcomes": {
+        "client_timeout": 118
+      },
+      "reached_perform_stage": 0,
+      "timeout_rate": 1.0,
+      "virtual_duration_s_median": 144.0
+    },
+    "registration/lfw_photo_still": {
+      "apcer": 0.0,
+      "apcer_wilson95": [
+        0.0,
+        0.06017185214208986
+      ],
+      "attempts_with_any_action_credited": 0,
+      "attempts_with_face_in_all_frames": 50,
+      "error_rate": 1.0,
+      "frame_processing_ms": {
+        "mean": 21.594600499807964,
+        "median": 20.661666989326477,
+        "n": 860,
+        "p95": 32.73598933592439,
+        "p99": 38.277949715266,
+        "std": 5.9345935607570475
+      },
+      "frames_per_attempt_median": 15.0,
+      "max_actions_completed": {
+        "blinks": 0,
+        "head": 0,
+        "mouth": 0
+      },
+      "n_attempts": 60,
+      "outcomes": {
+        "challenge_expired": 50,
+        "challenge_rejected_multiple_faces": 10
+      },
+      "reached_perform_stage": 16,
+      "timeout_rate": 0.8333333333333334,
+      "virtual_duration_s_median": 9.0
+    },
+    "registration/nuaa_print_sequence": {
+      "apcer": 0.0,
+      "apcer_wilson95": [
+        0.0,
+        0.03152833902249433
+      ],
+      "attempts_with_any_action_credited": 4,
+      "attempts_with_face_in_all_frames": 57,
+      "error_rate": 1.0,
+      "frame_processing_ms": {
+        "mean": 47.755173612528424,
+        "median": 45.82720797043294,
+        "n": 2027,
+        "p95": 69.88091701641679,
+        "p99": 86.54802555218339,
+        "std": 12.660163534507971
+      },
+      "frames_per_attempt_median": 15.0,
+      "max_actions_completed": {
+        "blinks": 1,
+        "head": 0,
+        "mouth": 1
+      },
+      "n_attempts": 118,
+      "outcomes": {
+        "challenge_expired": 101,
+        "challenge_rejected_multiple_faces": 17
+      },
+      "reached_perform_stage": 50,
+      "timeout_rate": 0.8559322033898306,
+      "virtual_duration_s_median": 9.0
+    },
+    "registration/nuaa_print_still": {
+      "apcer": 0.0,
+      "apcer_wilson95": [
+        0.0,
+        0.03152833902249433
+      ],
+      "attempts_with_any_action_credited": 0,
+      "attempts_with_face_in_all_frames": 110,
+      "error_rate": 1.0,
+      "frame_processing_ms": {
+        "mean": 44.08772823620561,
+        "median": 42.95645852107555,
+        "n": 2388,
+        "p95": 63.541758427163586,
+        "p99": 73.76403198577464,
+        "std": 10.590204522170978
+      },
+      "frames_per_attempt_median": 15.0,
+      "max_actions_completed": {
+        "blinks": 0,
+        "head": 0,
+        "mouth": 0
+      },
+      "n_attempts": 118,
+      "outcomes": {
+        "challenge_expired": 110,
+        "challenge_rejected_multiple_faces": 6,
+        "client_timeout": 2
+      },
+      "reached_perform_stage": 48,
+      "timeout_rate": 0.9491525423728814,
+      "virtual_duration_s_median": 9.0
+    }
+  },
+  "client_delay_s": 0.5,
+  "client_max_frames": 240,
+  "experiment": "D_dynamic_challenge_response_attacks",
+  "n_attempts": 592,
+  "nominal_roundtrip_s": 0.1,
+  "protocol_doc": "Experiment D: the deployed randomized, server-timed challenge-response under\nautomated presentation attacks (runs in the BACKEND virtualenv).\n\nWhat is exercised: the real backend code path ml_models.liveness_detector.\nprocess_frame_api (base64 JPEG -> MTCNN -> dlib landmarks -> BlinkPulseTracker\n-> ScreenReplayChallenge -> static-image gate), unmodified.\n\nTiming: the server uses time.monotonic().  The harness replaces the clock seen\nby the detector module with a virtual clock that advances, per frame, by the\nproduction client's inter-request delay (src/components/BiometricCapture.tsx:\nawait response, then 500 ms) plus the *measured* server processing time of that\nframe, plus a FIXED nominal round trip of 0.1 s (deterministic; the measured\nserver processing time is recorded separately).  The client gives up after 240\nframes (its maxAttempts).\n\nRandomness: the app draws challenge counts/order from `random` and the action\norder from `secrets.SystemRandom()`.  The harness seeds both per attempt\n(seed + attempt id) so every attempt is reproducible; the distribution of\nchallenges is unchanged.  The issued action sequence is recorded per attempt.\n\nAttack species (all are recorded or real photographs; nothing is synthesised):\n  nuaa_print_sequence  NUAA raw imposter recordings: a printed photograph held\n                       and moved in front of a webcam (one capture group =\n                       subject/glasses/position/session), frames in recorded\n                       order, looped as a video replay would be.\n  nuaa_print_still     first frame of each such group, injected repeatedly.\n  lfw_photo_still      a digital photograph (LFW) injected repeatedly.\nBona fide attempts need live, prompted humans and are NOT produced here\n(see linked_session/COLLECTION_GUIDE.md).\n\nAPCER here = fraction of attack attempts for which the server ever returned\nliveness_passed=True.",
+  "wall_seconds": 317.5
+}

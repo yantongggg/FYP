@@ -1,0 +1,451 @@
+endpoint,i,status,ms,request_bytes,success,error
+liveness_frame_registration,0,200,26.668083970434964,49739,True,
+liveness_frame_registration,1,200,28.38195802178234,50283,True,
+liveness_frame_registration,2,200,28.322583995759487,47167,True,
+liveness_frame_registration,3,200,24.505999987013638,40183,True,
+liveness_frame_registration,4,200,25.802207994274795,42387,True,
+liveness_frame_registration,5,200,23.47341598942876,42211,True,
+liveness_frame_registration,6,200,41.75241698976606,42315,True,
+liveness_frame_registration,7,200,24.684083997271955,42827,True,
+liveness_frame_registration,8,200,25.771999964490533,41947,True,
+liveness_frame_registration,9,200,27.66291704028845,41723,True,
+liveness_frame_registration,10,200,43.32033300306648,41479,True,
+liveness_frame_registration,11,200,26.796750025823712,50863,True,
+liveness_frame_registration,12,200,44.50583306606859,59227,True,
+liveness_frame_registration,13,200,26.670083054341376,50559,True,
+liveness_frame_registration,14,200,26.789332972839475,50587,True,
+liveness_frame_registration,15,200,24.699750007130206,41155,True,
+liveness_frame_registration,16,200,24.763041990809143,41111,True,
+liveness_frame_registration,17,200,37.73616696707904,42423,True,
+liveness_frame_registration,18,200,26.290458044968545,40083,True,
+liveness_frame_registration,19,200,22.734542028047144,41603,True,
+liveness_frame_registration,20,200,25.143333012238145,40547,True,
+liveness_frame_registration,21,200,39.326291996985674,42771,True,
+liveness_frame_registration,22,200,25.789499981328845,35315,True,
+liveness_frame_registration,23,200,26.031665969640017,32695,True,
+liveness_frame_registration,24,200,24.658916983753443,32731,True,
+liveness_frame_registration,25,200,25.58600006159395,33399,True,
+liveness_frame_registration,26,200,25.109500042162836,33103,True,
+liveness_frame_registration,27,200,25.05320799537003,32051,True,
+liveness_frame_registration,28,200,31.56775003299117,43975,True,
+liveness_frame_registration,29,200,30.835874960757792,45891,True,
+liveness_frame_registration,30,200,33.37258298415691,45591,True,
+liveness_frame_registration,31,200,27.35716593451798,42755,True,
+liveness_frame_registration,32,200,30.29433300253004,44839,True,
+liveness_frame_registration,33,200,46.23437498230487,44463,True,
+liveness_frame_registration,34,200,31.220292090438306,40987,True,
+liveness_frame_registration,35,200,30.067792045883834,46403,True,
+liveness_frame_registration,36,200,24.145249975845218,41811,True,
+liveness_frame_registration,37,200,23.15020898822695,42131,True,
+liveness_frame_registration,38,200,24.474916979670525,41843,True,
+liveness_frame_registration,39,200,25.996832991950214,41895,True,
+liveness_frame_registration,40,200,25.525375036522746,43851,True,
+liveness_frame_registration,41,200,21.9099159585312,42239,True,
+liveness_frame_registration,42,200,21.752167027443647,41407,True,
+liveness_frame_registration,43,200,20.4561660066247,43347,True,
+liveness_frame_registration,44,200,20.16299997922033,42019,True,
+liveness_frame_registration,45,200,20.844999933615327,43607,True,
+liveness_frame_registration,46,200,20.431082928553224,42483,True,
+liveness_frame_registration,47,200,18.830041051842272,42647,True,
+liveness_frame_registration,48,200,19.880124949850142,43523,True,
+liveness_frame_registration,49,200,20.102750044316053,42959,True,
+liveness_frame_registration,50,200,21.333207958377898,44351,True,
+liveness_frame_registration,51,200,20.096249994821846,43775,True,
+liveness_frame_registration,52,200,21.260916022583842,42631,True,
+liveness_frame_registration,53,200,25.302791967988014,42947,True,
+liveness_frame_registration,54,200,26.083125034347177,43491,True,
+liveness_frame_registration,55,200,25.96220897976309,43175,True,
+liveness_frame_registration,56,200,22.632124950177968,43343,True,
+liveness_frame_registration,57,200,20.615709014236927,43063,True,
+liveness_frame_registration,58,200,23.482708958908916,44299,True,
+liveness_frame_registration,59,200,25.296124978922307,43455,True,
+liveness_frame_registration,60,200,19.9115420691669,43963,True,
+liveness_frame_registration,61,200,20.310540916398168,42827,True,
+liveness_frame_registration,62,200,20.64145903568715,42051,True,
+liveness_frame_registration,63,200,21.91662508994341,42395,True,
+liveness_frame_registration,64,200,23.813416017219424,44423,True,
+liveness_frame_registration,65,200,24.6432910207659,44955,True,
+liveness_frame_registration,66,200,44.20958296395838,48635,True,
+liveness_frame_registration,67,200,27.300250018015504,45339,True,
+liveness_frame_registration,68,200,27.361790998838842,43123,True,
+liveness_frame_registration,69,200,29.58591701462865,48375,True,
+liveness_frame_registration,70,200,29.27962492685765,47551,True,
+liveness_frame_registration,71,200,29.51716596726328,47323,True,
+liveness_frame_registration,72,200,27.61999994982034,49035,True,
+liveness_frame_registration,73,200,24.738540989346802,46947,True,
+liveness_frame_registration,74,200,27.16191695071757,47547,True,
+liveness_frame_registration,75,200,27.17316709458828,50159,True,
+liveness_frame_registration,76,200,24.256040924228728,41775,True,
+liveness_frame_registration,77,200,25.08045791182667,39995,True,
+liveness_frame_registration,78,200,23.877750034444034,40099,True,
+liveness_frame_registration,79,200,22.79150008689612,40595,True,
+liveness_frame_registration,80,200,24.329124949872494,40931,True,
+liveness_frame_registration,81,200,29.459375073201954,40151,True,
+liveness_frame_registration,82,200,28.03679194767028,40495,True,
+liveness_frame_registration,83,200,27.473915950395167,41063,True,
+liveness_frame_registration,84,200,30.54595901630819,39731,True,
+liveness_frame_registration,85,200,27.990832924842834,40475,True,
+liveness_frame_registration,86,200,31.551499967463315,40723,True,
+liveness_frame_registration,87,200,28.778832987882197,39787,True,
+liveness_frame_registration,88,200,28.44100003130734,42899,True,
+liveness_frame_registration,89,200,24.4487919844687,42475,True,
+liveness_frame_registration,90,200,42.26920800283551,41599,True,
+liveness_frame_registration,91,200,23.44483300112188,42575,True,
+liveness_frame_registration,92,200,25.93366603832692,42683,True,
+liveness_frame_registration,93,200,28.60733401030302,42675,True,
+liveness_frame_registration,94,200,25.435624993406236,42503,True,
+liveness_frame_registration,95,200,25.49833303783089,42979,True,
+liveness_frame_registration,96,200,23.9024170441553,41395,True,
+liveness_frame_registration,97,200,24.413750041276217,41335,True,
+liveness_frame_registration,98,200,25.177208008244634,41535,True,
+liveness_frame_registration,99,200,25.866333045996726,42067,True,
+liveness_frame_registration,100,200,21.85858297161758,41367,True,
+liveness_frame_registration,101,200,23.62195902969688,41587,True,
+liveness_frame_registration,102,200,22.414708975702524,41043,True,
+liveness_frame_registration,103,200,21.265957970172167,42475,True,
+liveness_frame_registration,104,200,23.484208970330656,44719,True,
+liveness_frame_registration,105,200,22.067624959163368,42083,True,
+liveness_frame_registration,106,200,22.989333025179803,41027,True,
+liveness_frame_registration,107,200,24.375625071115792,41219,True,
+liveness_frame_registration,108,200,22.23300002515316,42007,True,
+liveness_frame_registration,109,200,26.123875053599477,42043,True,
+liveness_frame_registration,110,200,28.114499989897013,41211,True,
+liveness_frame_registration,111,200,26.61758300382644,41183,True,
+liveness_frame_registration,112,200,26.791707961820066,41103,True,
+liveness_frame_registration,113,200,26.383250020444393,41663,True,
+liveness_frame_registration,114,200,24.11229198332876,41571,True,
+liveness_frame_registration,115,200,26.359833078458905,41671,True,
+liveness_frame_registration,116,200,26.08274994418025,41663,True,
+liveness_frame_registration,117,200,22.919500013813376,41387,True,
+liveness_frame_registration,118,200,23.56824988964945,42699,True,
+liveness_frame_registration,119,200,23.383834050036967,41279,True,
+liveness_frame_registration,120,200,24.684541975148022,42147,True,
+liveness_frame_registration,121,200,23.07679201476276,42243,True,
+liveness_frame_registration,122,200,25.192916044034064,39715,True,
+liveness_frame_registration,123,200,35.720041021704674,39719,True,
+liveness_frame_registration,124,200,26.591333909891546,39871,True,
+liveness_frame_registration,125,200,27.21400000154972,39671,True,
+liveness_frame_registration,126,200,27.0461660111323,39591,True,
+liveness_frame_registration,127,200,25.685874978080392,39871,True,
+liveness_frame_registration,128,200,30.864750035107136,44455,True,
+liveness_frame_registration,129,200,29.4222499942407,48255,True,
+liveness_frame_registration,130,200,26.101374998688698,38915,True,
+liveness_frame_registration,131,200,25.174833950586617,38855,True,
+liveness_frame_registration,132,200,25.322417030110955,38895,True,
+liveness_frame_registration,133,200,24.305958999320865,38779,True,
+liveness_frame_registration,134,200,27.068707975558937,44427,True,
+liveness_frame_registration,135,200,29.117457917891443,39207,True,
+liveness_frame_registration,136,200,27.07658300641924,39587,True,
+liveness_frame_registration,137,200,26.33100003004074,40291,True,
+liveness_frame_registration,138,200,28.98854110389948,40151,True,
+liveness_frame_registration,139,200,30.943542020395398,39407,True,
+liveness_frame_registration,140,200,29.522291966713965,39635,True,
+liveness_frame_registration,141,200,31.84704191517085,39999,True,
+liveness_frame_registration,142,200,32.98970905598253,43183,True,
+liveness_frame_registration,143,200,24.78558395523578,48907,True,
+liveness_frame_registration,144,200,24.10624991171062,45643,True,
+liveness_frame_registration,145,200,24.92408303078264,44587,True,
+liveness_frame_registration,146,200,23.009957978501916,46147,True,
+liveness_frame_registration,147,200,20.917917019687593,48627,True,
+liveness_frame_registration,148,200,20.443542045541108,45795,True,
+liveness_frame_registration,149,200,25.5402090260759,46195,True,
+liveness_frame_registration,150,200,27.766874991357327,45455,True,
+liveness_frame_registration,151,200,27.863624971359968,45723,True,
+liveness_frame_registration,152,200,28.890957939438522,45323,True,
+liveness_frame_registration,153,200,30.55183298420161,45435,True,
+liveness_frame_registration,154,200,30.853667063638568,45527,True,
+liveness_frame_registration,155,200,29.38191604334861,44183,True,
+liveness_frame_registration,156,200,29.61387496907264,44103,True,
+liveness_frame_registration,157,200,46.82804201729596,44723,True,
+liveness_frame_registration,158,200,23.522417061030865,44359,True,
+liveness_frame_registration,159,200,25.32466605771333,44363,True,
+liveness_frame_registration,160,200,26.278791949152946,44155,True,
+liveness_frame_registration,161,200,25.41095798369497,44239,True,
+liveness_frame_registration,162,200,24.91899998858571,43623,True,
+liveness_frame_registration,163,200,27.092166943475604,43955,True,
+liveness_frame_registration,164,200,24.76145909167826,44231,True,
+liveness_frame_registration,165,200,23.290541023015976,46867,True,
+liveness_frame_registration,166,200,33.716749981977046,44563,True,
+liveness_frame_registration,167,200,47.08279191982001,44075,True,
+liveness_frame_registration,168,200,29.0116670075804,42131,True,
+liveness_frame_registration,169,200,25.78079199884087,38999,True,
+liveness_frame_registration,170,200,26.4457919402048,38555,True,
+liveness_frame_registration,171,200,24.18837498407811,39587,True,
+liveness_frame_registration,172,200,22.816458949819207,39975,True,
+liveness_frame_registration,173,200,25.00179095659405,40359,True,
+liveness_frame_registration,174,200,22.81304099597037,40251,True,
+liveness_frame_registration,175,200,21.20945800561458,40267,True,
+liveness_frame_registration,176,200,22.386042051948607,39619,True,
+liveness_frame_registration,177,200,24.6828340459615,40171,True,
+liveness_frame_registration,178,200,41.993458988144994,40595,True,
+liveness_frame_registration,179,200,26.892916997894645,40359,True,
+liveness_frame_registration,180,200,44.84216694254428,43139,True,
+liveness_frame_registration,181,200,30.63283406663686,42379,True,
+liveness_frame_registration,182,200,29.210500069893897,39359,True,
+liveness_frame_registration,183,200,27.461167075671256,41995,True,
+liveness_frame_registration,184,200,20.554166985675693,40423,True,
+liveness_frame_registration,185,200,23.4032089356333,40527,True,
+liveness_frame_registration,186,200,23.46174989361316,40671,True,
+liveness_frame_registration,187,200,22.156083025038242,40779,True,
+liveness_frame_registration,188,200,23.88258301652968,40883,True,
+liveness_frame_registration,189,200,23.791667073965073,41219,True,
+liveness_frame_registration,190,200,24.409665958955884,46283,True,
+liveness_frame_registration,191,200,23.53337500244379,47115,True,
+liveness_frame_registration,192,200,25.372750009410083,44047,True,
+liveness_frame_registration,193,200,28.929166961461306,44003,True,
+liveness_frame_registration,194,200,27.49850007239729,44479,True,
+liveness_frame_registration,195,200,26.31495799869299,38135,True,
+liveness_frame_registration,196,200,26.650333078578115,40507,True,
+liveness_frame_registration,197,200,26.44104207865894,40167,True,
+liveness_frame_registration,198,200,26.699332986027002,40147,True,
+liveness_frame_registration,199,200,27.468750020489097,38319,True,
+liveness_frame_registration,200,200,26.139458059333265,43547,True,
+liveness_frame_registration,201,200,26.33916598279029,44255,True,
+liveness_frame_registration,202,200,24.74829100538045,40339,True,
+liveness_frame_registration,203,200,26.424832991324365,41563,True,
+liveness_frame_registration,204,200,26.233082986436784,39487,True,
+liveness_frame_registration,205,200,31.46366705186665,40671,True,
+liveness_frame_registration,206,200,24.68879206571728,38483,True,
+liveness_frame_registration,207,200,47.89175000041723,45183,True,
+liveness_frame_registration,208,200,28.16166600678116,46179,True,
+liveness_frame_registration,209,200,31.048834091052413,44563,True,
+liveness_frame_registration,210,200,29.39500007778406,44671,True,
+liveness_frame_registration,211,200,26.498790946789086,38375,True,
+liveness_frame_registration,212,200,28.470083023421466,45015,True,
+liveness_frame_registration,213,200,25.183542049489915,38723,True,
+liveness_frame_registration,214,200,25.907417060807347,38747,True,
+liveness_frame_registration,215,200,26.430999976582825,38307,True,
+liveness_frame_registration,216,200,26.794667006470263,39547,True,
+liveness_frame_registration,217,200,23.390999995172024,39039,True,
+liveness_frame_registration,218,200,23.069042013958097,39451,True,
+liveness_frame_registration,219,200,25.508916936814785,37863,True,
+liveness_frame_registration,220,200,28.227875009179115,37907,True,
+liveness_frame_registration,221,200,31.122374930419028,39511,True,
+liveness_frame_registration,222,200,26.60716592799872,38967,True,
+liveness_frame_registration,223,200,27.49570889864117,39431,True,
+liveness_frame_registration,224,200,27.17570902314037,39607,True,
+liveness_frame_registration,225,200,24.872084031812847,39859,True,
+liveness_frame_registration,226,200,26.237249956466258,39559,True,
+liveness_frame_registration,227,200,22.791209048591554,38491,True,
+liveness_frame_registration,228,200,23.12137500848621,39635,True,
+liveness_frame_registration,229,200,25.0597910489887,39675,True,
+liveness_frame_registration,230,200,24.757083039730787,38111,True,
+liveness_frame_registration,231,200,23.375708959065378,38987,True,
+liveness_frame_registration,232,200,22.354749962687492,37815,True,
+liveness_frame_registration,233,200,41.648207930848,37459,True,
+liveness_frame_registration,234,200,43.09891606681049,37463,True,
+liveness_frame_registration,235,200,25.004124967381358,39187,True,
+liveness_frame_registration,236,200,27.23258303012699,39519,True,
+liveness_frame_registration,237,200,25.41479200590402,38999,True,
+liveness_frame_registration,238,200,26.196082937531173,38707,True,
+liveness_frame_registration,239,200,26.35083405766636,38599,True,
+liveness_frame_registration,240,200,23.233416955918074,38611,True,
+liveness_frame_registration,241,200,24.769832962192595,40023,True,
+liveness_frame_registration,242,200,25.62370791565627,39031,True,
+liveness_frame_registration,243,200,27.343416935764253,38915,True,
+liveness_frame_registration,244,200,41.07083298731595,40759,True,
+liveness_frame_registration,245,200,24.227124988101423,39855,True,
+liveness_frame_registration,246,200,25.266834069043398,39455,True,
+liveness_frame_registration,247,200,21.71312493737787,40591,True,
+liveness_frame_registration,248,200,32.24054106976837,45095,True,
+liveness_frame_registration,249,200,26.911624940112233,44755,True,
+liveness_frame_registration,250,200,27.065000031143427,43811,True,
+liveness_frame_registration,251,200,30.638083000667393,43675,True,
+liveness_frame_registration,252,200,27.177790994755924,43035,True,
+liveness_frame_registration,253,200,28.535707970149815,43339,True,
+liveness_frame_registration,254,200,25.896584033034742,43815,True,
+liveness_frame_registration,255,200,27.286959113553166,44099,True,
+liveness_frame_registration,256,200,26.2553330976516,45523,True,
+liveness_frame_registration,257,200,21.219334099441767,43615,True,
+liveness_frame_registration,258,200,23.17804202903062,44091,True,
+liveness_frame_registration,259,200,23.80958409048617,43731,True,
+liveness_frame_registration,260,200,24.29458301048726,44075,True,
+liveness_frame_registration,261,200,26.974999927915633,44427,True,
+liveness_frame_registration,262,200,27.988417074084282,43951,True,
+liveness_frame_registration,263,200,28.2720000250265,44271,True,
+liveness_frame_registration,264,200,29.00141605641693,43695,True,
+liveness_frame_registration,265,200,28.390957973897457,44107,True,
+liveness_frame_registration,266,200,29.06133304350078,44727,True,
+liveness_frame_registration,267,200,28.272249968722463,43495,True,
+liveness_frame_registration,268,200,25.307790958322585,43555,True,
+liveness_frame_registration,269,200,25.470249936915934,43771,True,
+liveness_frame_registration,270,200,26.3219999615103,43663,True,
+liveness_frame_registration,271,200,27.43737504351884,42923,True,
+liveness_frame_registration,272,200,25.059750070795417,42983,True,
+liveness_frame_registration,273,200,25.504291988909245,42867,True,
+liveness_frame_registration,274,200,21.080999984405935,44039,True,
+liveness_frame_registration,275,200,27.862208080478013,44163,True,
+liveness_frame_registration,276,200,30.747249955311418,44691,True,
+liveness_frame_registration,277,200,29.771957895718515,41211,True,
+liveness_frame_registration,278,200,26.522959000431,39731,True,
+liveness_frame_registration,279,200,27.724582934752107,43635,True,
+liveness_frame_registration,280,200,25.30929201748222,40475,True,
+liveness_frame_registration,281,200,27.404625085182488,41223,True,
+liveness_frame_registration,282,200,26.708166929893196,40303,True,
+liveness_frame_registration,283,200,24.782125023193657,40527,True,
+liveness_frame_registration,284,200,21.5251250192523,40359,True,
+liveness_frame_registration,285,200,25.16425005160272,41047,True,
+liveness_frame_registration,286,200,22.01799990143627,43223,True,
+liveness_frame_registration,287,200,21.24375000130385,42451,True,
+liveness_frame_registration,288,200,23.26991595327854,40515,True,
+liveness_frame_registration,289,200,23.703500046394765,39123,True,
+liveness_frame_registration,290,200,42.83420892897993,39571,True,
+liveness_frame_registration,291,200,26.767291012220085,39083,True,
+liveness_frame_registration,292,200,27.235958026722074,41591,True,
+liveness_frame_registration,293,200,26.96795796509832,39531,True,
+liveness_frame_registration,294,200,29.536667047068477,39407,True,
+liveness_frame_registration,295,200,24.559041019529104,39111,True,
+liveness_frame_registration,296,200,21.870750002563,39099,True,
+liveness_frame_registration,297,200,40.76104098930955,39779,True,
+liveness_frame_registration,298,200,24.68345803208649,41699,True,
+liveness_frame_registration,299,200,40.619874955154955,39883,True,
+liveness_frame_login,0,400,1.636708970181644,49779,False,Invalid action counts
+liveness_frame_login,1,400,1.3996249763295054,50323,False,Invalid action counts
+liveness_frame_login,2,400,1.3826669892296195,47207,False,Invalid action counts
+liveness_frame_login,3,400,1.454416080377996,40223,False,Invalid action counts
+liveness_frame_login,4,400,1.5287080314010382,42427,False,Invalid action counts
+liveness_frame_login,5,400,1.4067919692024589,42251,False,Invalid action counts
+liveness_frame_login,6,400,1.3819580199196935,42355,False,Invalid action counts
+liveness_frame_login,7,400,1.384083996526897,42867,False,Invalid action counts
+liveness_frame_login,8,400,1.3753339881077409,41987,False,Invalid action counts
+liveness_frame_login,9,400,1.3662909623235464,41763,False,Invalid action counts
+liveness_frame_login,10,400,1.4171670190989971,41519,False,Invalid action counts
+liveness_frame_login,11,400,1.4761249767616391,50903,False,Invalid action counts
+liveness_frame_login,12,400,1.5067498898133636,59267,False,Invalid action counts
+liveness_frame_login,13,400,1.4255410060286522,50599,False,Invalid action counts
+liveness_frame_login,14,400,1.464041997678578,50627,False,Invalid action counts
+liveness_frame_login,15,400,1.379749970510602,41195,False,Invalid action counts
+liveness_frame_login,16,400,1.4032089384272695,41151,False,Invalid action counts
+liveness_frame_login,17,400,1.5762910479679704,42463,False,Invalid action counts
+liveness_frame_login,18,400,1.3563749380409718,40123,False,Invalid action counts
+liveness_frame_login,19,400,1.3327909400686622,41643,False,Invalid action counts
+liveness_frame_login,20,400,1.4168750494718552,40587,False,Invalid action counts
+liveness_frame_login,21,400,1.4222500612959266,42811,False,Invalid action counts
+liveness_frame_login,22,400,1.4538749819621444,35355,False,Invalid action counts
+liveness_frame_login,23,400,1.424291986040771,32735,False,Invalid action counts
+liveness_frame_login,24,400,1.3185000279918313,32771,False,Invalid action counts
+liveness_frame_login,25,400,1.2998329475522041,33439,False,Invalid action counts
+liveness_frame_login,26,400,1.5077079879119992,33143,False,Invalid action counts
+liveness_frame_login,27,400,1.3025000225752592,32091,False,Invalid action counts
+liveness_frame_login,28,400,1.6749999485909939,44015,False,Invalid action counts
+liveness_frame_login,29,400,1.593707944266498,45931,False,Invalid action counts
+liveness_frame_login,30,400,1.448000082746148,45631,False,Invalid action counts
+liveness_frame_login,31,400,1.3745829928666353,42795,False,Invalid action counts
+liveness_frame_login,32,400,1.3536250917240977,44879,False,Invalid action counts
+liveness_frame_login,33,400,1.576000009663403,44503,False,Invalid action counts
+liveness_frame_login,34,400,1.6279580304399133,41027,False,Invalid action counts
+liveness_frame_login,35,400,1.616832916624844,46443,False,Invalid action counts
+liveness_frame_login,36,400,1.6453750431537628,41851,False,Invalid action counts
+liveness_frame_login,37,400,1.5408339677378535,42171,False,Invalid action counts
+liveness_frame_login,38,400,1.587499980814755,41883,False,Invalid action counts
+liveness_frame_login,39,400,1.5263749519363046,41935,False,Invalid action counts
+liveness_frame_login,40,400,1.550000044517219,43891,False,Invalid action counts
+liveness_frame_login,41,400,1.5934580005705357,42279,False,Invalid action counts
+liveness_frame_login,42,400,1.5686670085415244,41447,False,Invalid action counts
+liveness_frame_login,43,400,1.5553750563412905,43387,False,Invalid action counts
+liveness_frame_login,44,400,1.5613749856129289,42059,False,Invalid action counts
+liveness_frame_login,45,400,1.5437910333275795,43647,False,Invalid action counts
+liveness_frame_login,46,400,1.5227500116452575,42523,False,Invalid action counts
+liveness_frame_login,47,400,1.5804580179974437,42687,False,Invalid action counts
+liveness_frame_login,48,400,1.5605000080540776,43563,False,Invalid action counts
+liveness_frame_login,49,400,1.5369999455288053,42999,False,Invalid action counts
+biometric_login_verify,0,401,22.553125047124922,21574,False,Face verification failed
+biometric_login_verify,1,200,22.371958009898663,17962,True,
+biometric_login_verify,2,200,22.291709086857736,17962,True,
+biometric_login_verify,3,200,22.08899997640401,19706,True,
+biometric_login_verify,4,401,22.436250001192093,17534,False,Face verification failed
+biometric_login_verify,5,200,21.776042063720524,17634,True,
+biometric_login_verify,6,200,20.842749974690378,18742,True,
+biometric_login_verify,7,200,21.41866704914719,18742,True,
+biometric_login_verify,8,401,20.74345899745822,19630,False,Face verification failed
+biometric_login_verify,9,200,21.099000005051494,14690,True,
+biometric_login_verify,10,200,20.583917037583888,19679,True,
+biometric_login_verify,11,401,21.763125085271895,23071,False,Face verification failed
+biometric_login_verify,12,200,21.74216601997614,20159,True,
+biometric_login_verify,13,200,20.86862502619624,19927,True,
+biometric_login_verify,14,200,22.633290966041386,16743,True,
+biometric_login_verify,15,200,22.93775009457022,19931,True,
+biometric_login_verify,16,200,22.236415999941528,17239,True,
+biometric_login_verify,17,401,22.221165942028165,18143,False,Face verification failed
+biometric_login_verify,18,200,22.62608299497515,17359,True,
+biometric_login_verify,19,200,22.178457933478057,16383,True,
+biometric_login_verify,20,200,22.135875071398914,18795,True,
+biometric_login_verify,21,200,20.825084066018462,18179,True,
+biometric_login_verify,22,200,20.82395798061043,18831,True,
+biometric_login_verify,23,401,20.449207979254425,17951,False,Face verification failed
+biometric_login_verify,24,401,20.81583405379206,16795,False,Face verification failed
+biometric_login_verify,25,401,20.877000060863793,17295,False,Face verification failed
+biometric_login_verify,26,401,20.78258292749524,19323,False,Face verification failed
+biometric_login_verify,27,401,20.972584025003016,19323,False,Face verification failed
+biometric_login_verify,28,401,21.394959068857133,19323,False,Face verification failed
+biometric_login_verify,29,401,20.79041604883969,23035,False,Face verification failed
+biometric_login_verify,30,401,22.60741696227342,21679,False,Face verification failed
+biometric_login_verify,31,200,22.495875018648803,21679,True,
+biometric_login_verify,32,401,22.169208037666976,16683,False,Face verification failed
+biometric_login_verify,33,200,21.77658397704363,19891,True,
+biometric_login_verify,34,401,21.97441691532731,16175,False,Face verification failed
+biometric_login_verify,35,401,22.097709006629884,22751,False,Face verification failed
+biometric_login_verify,36,401,22.11433299817145,21711,False,Face verification failed
+biometric_login_verify,37,401,22.196542005985975,15991,False,Face verification failed
+biometric_login_verify,38,200,21.381542086601257,16963,True,
+biometric_login_verify,39,401,20.908541977405548,14191,False,Face verification failed
+biometric_login_verify,40,200,20.783208077773452,21739,True,
+biometric_login_verify,41,401,20.687249954789877,22343,False,Face verification failed
+biometric_login_verify,42,200,21.179292001761496,24267,True,
+biometric_login_verify,43,200,21.02337498217821,21507,True,
+biometric_login_verify,44,401,22.2557500237599,21823,False,Face verification failed
+biometric_login_verify,45,200,22.1819169819355,16659,True,
+biometric_login_verify,46,200,21.78187493700534,15599,True,
+biometric_login_verify,47,401,22.26845803670585,21475,False,Face verification failed
+biometric_login_verify,48,200,22.053166991099715,19819,True,
+biometric_login_verify,49,200,22.01333304401487,20251,True,
+biometric_login_verify,50,401,22.31745794415474,15983,False,Face verification failed
+biometric_login_verify,51,200,22.21545798238367,19535,True,
+biometric_login_verify,52,401,22.97391591127962,19535,False,Face verification failed
+biometric_login_verify,53,401,21.5670830802992,27107,False,Face verification failed
+biometric_login_verify,54,200,21.39987493865192,22999,True,
+biometric_login_verify,55,200,21.144457976333797,17335,True,
+biometric_login_verify,56,200,21.334250108338892,19279,True,
+biometric_login_verify,57,200,22.006374900229275,21195,True,
+biometric_login_verify,58,401,21.512583014555275,16411,False,Face verification failed
+biometric_login_verify,59,401,21.412292029708624,25575,False,Face verification failed
+biometric_login_verify,60,200,20.91762505006045,25575,True,
+biometric_login_verify,61,401,21.01941592991352,21327,False,Face verification failed
+biometric_login_verify,62,401,22.215374978259206,22471,False,Face verification failed
+biometric_login_verify,63,401,22.40408305078745,16743,False,Face verification failed
+biometric_login_verify,64,200,22.17358408961445,16743,True,
+biometric_login_verify,65,200,22.271124995313585,19599,True,
+biometric_login_verify,66,200,22.96654204837978,16935,True,
+biometric_login_verify,67,200,22.55133294966072,17399,True,
+biometric_login_verify,68,200,22.342374897561967,16631,True,
+biometric_login_verify,69,401,22.337000002153218,16631,False,Face verification failed
+biometric_login_verify,70,401,22.04291697125882,22123,False,Face verification failed
+biometric_login_verify,71,200,21.193041000515223,22123,True,
+biometric_login_verify,72,401,21.457833936437964,17699,False,Face verification failed
+biometric_login_verify,73,200,21.387333050370216,18355,True,
+biometric_login_verify,74,401,21.293625002726912,22163,False,Face verification failed
+biometric_login_verify,75,200,21.291750017553568,22163,True,
+biometric_login_verify,76,200,21.938375080935657,21531,True,
+biometric_login_verify,77,200,22.23399991635233,18035,True,
+biometric_login_verify,78,401,22.510083043016493,18483,False,Face verification failed
+biometric_login_verify,79,401,22.62037491891533,21415,False,Face verification failed
+biometric_login_verify,80,200,22.078542038798332,17039,True,
+biometric_login_verify,81,401,22.34633290208876,19043,False,Face verification failed
+biometric_login_verify,82,200,22.094000014476478,21243,True,
+biometric_login_verify,83,200,22.444291971623898,18371,True,
+biometric_login_verify,84,200,22.29949994944036,17763,True,
+biometric_login_verify,85,401,21.24137501232326,18179,False,Face verification failed
+biometric_login_verify,86,200,20.819958997890353,14967,True,
+biometric_login_verify,87,401,20.940416026860476,15759,False,Face verification failed
+biometric_login_verify,88,200,21.29208401311189,19299,True,
+biometric_login_verify,89,401,21.32812503259629,14079,False,Face verification failed
+biometric_login_verify,90,200,21.11824997700751,21619,True,
+biometric_login_verify,91,200,20.988999982364476,15091,True,
+biometric_login_verify,92,401,21.3032920146361,17799,False,Face verification failed
+biometric_login_verify,93,200,21.529666031710804,17431,True,
+biometric_login_verify,94,401,22.078124922700226,19931,False,Face verification failed
+biometric_login_verify,95,200,22.412999998778105,25335,True,
+biometric_login_verify,96,200,22.467875038273633,17691,True,
+biometric_login_verify,97,200,22.172875003889203,22171,True,
+biometric_login_verify,98,200,22.874874994158745,14843,True,
+biometric_login_verify,99,200,22.436375031247735,16495,True,

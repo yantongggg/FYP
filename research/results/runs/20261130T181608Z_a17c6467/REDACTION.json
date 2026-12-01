@@ -2,8 +2,8 @@
   "files": {
     "../../../configs/experiment.json": {
       "note": "code_fingerprint.json keeps the pre-redaction hash",
-      "sha256_after": "7e0ce2c909bea583e1c1f2495b9a588424187798c07ac475776b84903b1ee12a",
-      "sha256_before": "b34bbb1402a57531d65f554cd3b745ba187b7ba964da78b225cdb689e5b67cf4"
+      "sha256_after": "ff70b184dbdbf63a4a0c6016de4048f923e7cddcc5e89c1d7f5b13143bbe0f05",
+      "sha256_before": "c339b5ca6f48327edf11e6efcc93f37c663976a1e1b4f31b1a12c40c589beb13"
     },
     "backend_tests/backend_test_results.json": {
       "sha256_after": "6024aad138c45ac55b84b1ea581fcee2d8ef868592611a3a9e3399e68112cb51",

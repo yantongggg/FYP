@@ -39,7 +39,7 @@ def main(run_id=None):
     run_dir = HERE / "results" / "runs" / run_id
     rep = json.loads((run_dir / "validation_report.json").read_text())
     files = sorted(p for p in HERE.rglob("*") if p.is_file() and wanted(p, run_dir))
-    out = HERE / "results" / "EXPERIMENT_EVIDENCE.zip"
+    out = HERE / "results" / "EXPERIMENT_EVIDENCE_V2.zip"
     manifest = []
     with zipfile.ZipFile(out, "w", compression=zipfile.ZIP_DEFLATED) as z:
         for p in files:
@@ -48,7 +48,8 @@ def main(run_id=None):
             z.writestr(arc, data)
             manifest.append({"path": arc, "bytes": len(data), "sha256": hashlib.sha256(data).hexdigest()})
         # repository context needed to interpret the evidence (no app secrets)
-        for extra in ("backend/LIVENESS_EVALUATION_NOTES.md", "backend/PHYSICAL_SCREEN_REPLAY_MITIGATION.md"):
+        for extra in ("backend/LIVENESS_EVALUATION_NOTES.md", "backend/PHYSICAL_SCREEN_REPLAY_MITIGATION.md",
+                      "src/pages/ResearchSession.tsx", "src/App.tsx"):
             data = (REPO / extra).read_bytes()
             z.writestr(extra, data)
             manifest.append({"path": extra, "bytes": len(data), "sha256": hashlib.sha256(data).hexdigest()})

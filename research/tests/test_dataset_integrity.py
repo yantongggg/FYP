@@ -40,12 +40,15 @@ def test_cmu_feature_algebra_ud_equals_dd_minus_h():
 
 def test_evidence_zip_excludes_restricted_data(latest_run):
     import zipfile
-    z = latest_run.parents[1] / "EXPERIMENT_EVIDENCE.zip"
+    z = latest_run.parents[1] / "EXPERIMENT_EVIDENCE_V2.zip"
     if not z.exists():
         import pytest
         pytest.skip("evidence zip not built yet")
     names = zipfile.ZipFile(z).namelist()
     bad_ext = (".jpg", ".bmp", ".png.raw", ".tgz", ".zip", ".npz", ".env")
     assert not [n for n in names if n.lower().endswith(bad_ext)]
-    assert not [n for n in names if "/data/" in n or "DSL-StrongPasswordData" in n]
+    assert not [n for n in names if "/data/" in n or "DSL-StrongPasswordData" in n
+                or n.rsplit("/", 1)[-1] in ("public_labels.csv", "pairs.txt")
+                or "training_files/" in n or "test_files/" in n]
+    assert not [n for n in names if "consent_registry" in n or "/sessions/" in n]
     assert not [n for n in names if n.endswith(".env") or "secret" in n.lower()]

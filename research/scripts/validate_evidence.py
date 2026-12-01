@@ -101,6 +101,52 @@ def main(run):
     check("nuaa_threshold_reproduced_from_dev_scores_only", abs(dt - thr) < 1e-6, f"{dt} vs {thr}")
     check("nuaa_dev_test_disjoint", not ({r["path"] for r in devr} & {r["path"] for r in pr}))
 
+    # ---------------- mouse
+    mm_ = read_json(run / "mouse" / "mouse_metrics.json")
+    byu = defaultdict(lambda: ([], []))
+    nrows = 0
+    with gzip.open(run / "mouse" / "mouse_scores_protocolA.csv.gz", "rt") as fh:
+        for r in csv.DictReader(fh):
+            nrows += 1
+            if int(r["seed"]) == mm_["primary_seed"]:
+                b_ = byu[(r["method"], r["target"])]
+                b_[0].append(float(r["score"]))
+                b_[1].append(int(r["label"]))
+    exp_rows = sum(len(mm_["seeds"]) * n * len(mm_["primary"]) for n in mm_["n_test_windows_per_target"].values())
+    check("mouse_no_rows_dropped", nrows == exp_rows, f"{nrows} vs {exp_rows} (assumes equal windows per seed)")
+    worst = 0.0
+    for m, v in mm_["primary"].items():
+        for u, e_ in v["eer_per_user"].items():
+            sc_, yy_ = byu[(m, u)]
+            worst = max(worst, abs(M.eer(np.array(sc_), np.array(yy_))[0] - e_))
+    check("mouse_per_user_eer_recomputed", worst < 1e-12, f"max abs diff {worst}")
+    app = np.concatenate([byu[("app_as_deployed", u)][0] for u in mm_["users"]])
+    check("mouse_app_unit_analysis_recomputed",
+          abs(float(np.mean(app < 0.01)) - mm_["app_deployed_unit_analysis"]["fraction_scores_below_0.01"]) < 1e-12)
+
+    # ---------------- dynamic PAD
+    dp = read_json(run / "dynamic_pad" / "dynamic_pad_metrics.json")
+    ar = list(csv.DictReader(open(run / "dynamic_pad" / "dynamic_pad_attempts.csv")))
+    check("dynamic_pad_no_attempts_dropped", len(ar) == dp["n_attempts"], f"{len(ar)}")
+    ok_ = True
+    for key, v in dp["by_mode_species"].items():
+        mode, sp = key.split("/")
+        rs = [r for r in ar if r["mode"] == mode and r["species"] == sp]
+        ok_ &= len(rs) == v["n_attempts"] and abs(sum(r["passed"] == "1" for r in rs) / len(rs) - v["apcer"]) < 1e-12
+    check("dynamic_pad_apcer_recomputed", ok_)
+    check("dynamic_pad_no_bona_fide_claimed", dp["bona_fide_attempts"] == 0)
+
+    # ---------------- server latency
+    sl = read_json(run / "server_latency" / "server_latency_metrics.json")
+    lr = [r for r in csv.DictReader(open(run / "server_latency" / "server_latency_requests.csv")) if r["ms"]]
+    ok_ = True
+    for ep, v in sl["endpoints"].items():
+        if "latency_ms" not in v:
+            continue
+        x = np.array([float(r["ms"]) for r in lr if r["endpoint"] == ep])
+        ok_ &= abs(np.median(x) - v["latency_ms"]["median"]) < 1e-9 and abs(np.percentile(x, 99) - v["latency_ms"]["p99"]) < 1e-9
+    check("server_latency_recomputed", ok_)
+
     # ---------------- manuscript metrics and figures
     mm = read_json(run / "manuscript_metrics.json")
     ok = True
