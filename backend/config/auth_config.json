@@ -28,7 +28,11 @@
     "model": "one-class SVM (RBF, nu=0.1, gamma=scale) on 24 standardised window features, stored as JSON support vectors",
     "threshold_rule": "user-specific: 5th percentile of the decision values of the user's own enrolment windows; fixed a priori",
     "threshold_quantile": 0.05,
-    "deployment_role": "advisory (risk signal only): matched Balabit EER 32-36% per window, 27-33% with 5-window aggregation; never locks an account on its own"
+    "deployment_role": "advisory (risk signal only): matched Balabit EER 32-36% per window, 27-33% with 5-window aggregation; never locks an account on its own",
+    "enrolment_strong_auth_max_age_s": 900,
+    "enrolment_windows_per_session": 30,
+    "min_enrolment_sessions": 2,
+    "enrolment_policy": "windows are accepted only from sessions whose last strong authentication (password + liveness + face) is <= enrolment_strong_auth_max_age_s old; at most enrolment_windows_per_session per session; the model is fitted only once windows from >= min_enrolment_sessions sessions exist; each window is content-hashed and counted once"
   },
   "continuous": {
     "rules": [
@@ -37,11 +41,18 @@
       "risk 'elevated' if the aggregated mouse score of the last aggregate_windows windows is below the user threshold, or the free-text keystroke score is below its threshold",
       "risk 'elevated' -> recommended_action 'step_up' (type the reference sentence; verified by the keystroke decision module)",
       "a failed step-up increments a counter; after max_failed_step_ups the action becomes 'lock_recommended'",
-      "behavioural signals alone never produce 'lock_recommended'"
+      "behavioural signals alone never produce 'lock_recommended'",
+      "monitor-only invariant: with step_up_enabled false the engine never returns step_up or lock_recommended and /api/behavioral-reauth is refused without changing any state"
     ],
     "max_failed_step_ups": 2,
     "state_ttl_seconds": 1800,
     "step_up_enabled": false,
-    "step_up_status": "disabled by default (monitor-only): neither behavioural modality is accurate enough to trigger re-authentication at the prototype's enrolment sizes (mouse 5-window false step-up rate 93.7% at 20 enrolment windows, 9.9% at 300). Enable only after validation on consented linked sessions."
+    "step_up_status": "disabled by default (monitor-only): neither behavioural modality is accurate enough to trigger re-authentication at the prototype's enrolment sizes (mouse 5-window false step-up rate 93.7% at 20 enrolment windows, 9.9% at 300). Enable only after validation on consented linked sessions.",
+    "step_up_challenge_ttl_s": 300,
+    "session_auth": "behavioural endpoints require a server-issued session token (Authorization: Bearer); the user id is taken from the token, never from the request body (backend/utils/session_tokens.py)",
+    "sensitive_operations": [
+      "/api/update-profile"
+    ],
+    "sensitive_operation_policy": "when step_up_enabled is true, sensitive operations require a valid session token for the same user and no unresolved step-up challenge; a fresh biometric login (strong_at newer than the challenge) resolves it. When false (default) these endpoints behave as before."
   }
 }

@@ -1,5 +1,6 @@
 // FIXED GlobalBehavioralWrapper.tsx - Proper Global Behavioral Monitoring
 
+import { authHeaders, setStepUpChallenge } from '../lib/serverSession';
 import React, { useEffect, useRef, useCallback, useState } from 'react';
 import { useAuth } from '../contexts/AuthContext';
 
@@ -309,7 +310,8 @@ const GlobalBehavioralWrapper: React.FC<GlobalBehavioralWrapperProps> = ({ child
       // CRITICAL FIX: Enhanced API call with proper error handling
       const response = await fetch('http://localhost:5000/api/behavioral-check', {
         method: 'POST',
-        headers: { 
+        headers: {
+          ...authHeaders(), 
           'Content-Type': 'application/json',
           'Accept': 'application/json'
         },
@@ -344,8 +346,10 @@ const GlobalBehavioralWrapper: React.FC<GlobalBehavioralWrapperProps> = ({ child
         monitoringStatsRef.current.totalChecks++;
         if (result.is_anomaly) monitoringStatsRef.current.anomaliesDetected++;
         if (result.recommended_action === 'step_up' && !window.location.pathname.startsWith('/reauth')) {
+          setStepUpChallenge((result as any).step_up_challenge_id);
           window.location.href = `/reauth?return=${encodeURIComponent(window.location.pathname)}`;
         } else if (result.recommended_action === 'lock_recommended') {
+          setStepUpChallenge(null);
           alert('Repeated failed re-authentication. You will be signed out for security.');
           await logout();
           window.location.href = '/login?reason=security_reauth_failed';

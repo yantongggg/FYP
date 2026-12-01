@@ -1,3 +1,4 @@
+import { authHeaders, clearServerSession } from '../lib/serverSession';
 import React, { createContext, useContext, useEffect, useState } from 'react';
 import { supabase } from '../lib/supabase';
 import bcrypt from 'bcryptjs';
@@ -271,7 +272,11 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     try {
       setLoading(true);
       
-      // Clear all stored data
+      // Revoke the server session (best effort), then clear all stored data
+      try {
+        await fetch('http://localhost:5000/api/session/logout', { method: 'POST', headers: authHeaders() });
+      } catch { /* server unreachable: the token still expires */ }
+      clearServerSession();
       localStorage.removeItem('currentUser');
       localStorage.removeItem('auth_token');
       sessionStorage.clear();

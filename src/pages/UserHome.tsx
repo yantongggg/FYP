@@ -1,5 +1,6 @@
   // UserHome.tsx with Fixed Data Loading and Real-time Updates
-  import React, { useState, useEffect } from 'react';
+  import { authHeaders } from '../lib/serverSession';
+import React, { useState, useEffect } from 'react';
   import { useAuth } from '../contexts/AuthContext';
   import { motion } from 'framer-motion';
   import {
@@ -877,7 +878,8 @@
         const response = await fetch('http://localhost:5000/api/update-profile', {
           method: 'POST',
           headers: {
-            'Content-Type': 'application/json'
+            ...authHeaders(),
+          'Content-Type': 'application/json'
           },
           body: JSON.stringify(payload)
         });

@@ -1,5 +1,6 @@
 // FIXED BehavioralMonitor.tsx - Proper Continuous Monitoring with Real-time Updates
 
+import { authHeaders, setStepUpChallenge } from '../lib/serverSession';
 import React, { useEffect, useRef, useCallback, useState } from 'react';
 import { useAuth } from '../contexts/AuthContext';
 import { Activity, AlertTriangle, CheckCircle, Clock, Mouse, Keyboard } from 'lucide-react';
@@ -227,6 +228,7 @@ const BehavioralMonitor: React.FC<BehavioralMonitorProps> = ({
       const response = await fetch('http://localhost:5000/api/behavioral-check', {
         method: 'POST',
         headers: {
+          ...authHeaders(),
           'Content-Type': 'application/json',
         },
         body: JSON.stringify({
@@ -258,8 +260,10 @@ const BehavioralMonitor: React.FC<BehavioralMonitorProps> = ({
           anomaliesDetected: prev.anomaliesDetected + (result.is_anomaly ? 1 : 0)
         }));
         if (result.recommended_action === 'step_up') {
+          setStepUpChallenge((result as any).step_up_challenge_id);
           window.location.href = `/reauth?return=${encodeURIComponent(window.location.pathname)}`;
         } else if (result.recommended_action === 'lock_recommended') {
+          setStepUpChallenge(null);
           alert('Repeated failed re-authentication. You will be signed out for security.');
           await logout();
           window.location.href = '/login?reason=security_reauth_failed';

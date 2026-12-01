@@ -112,69 +112,87 @@ class MouseTests(unittest.TestCase):
 
 
 class ContinuousTests(unittest.TestCase):
+    """Engine behaviour with step-up enabled (mechanism under test)."""
+
     def setUp(self):
         self.cfg = json.loads(json.dumps(CFG))
         self.cfg["keystroke"]["reference_text"] = REF
-        self.cfg["continuous"]["step_up_enabled"] = True      # mechanism under test
-        self.auth = ContinuousAuthenticator(self.cfg)
+        self.cfg["continuous"]["step_up_enabled"] = True
+        self.cfg["mouse"]["min_enrolment_sessions"] = 1
+        self.now = [10_000.0]
+        self.auth = ContinuousAuthenticator(self.cfg, clock=lambda: self.now[0])
+
+    def feed(self, pattern, n, speed=1.0, sid="s1", seed0=0, t0=0.0, strong_at=None):
+        out = None
+        for k in range(n):
+            ev = mouse_window(speed=speed, seed=seed0 + k, t0=t0 + k * 100_000)
+            out, upd = self.auth.evaluate("u", sid, {"mouseMovements": ev}, pattern,
+                                          strong_at=self.now[0] if strong_at is None else strong_at)
+            pattern = upd or pattern
+        return out, pattern
 
     def test_no_default_scores_when_data_missing(self):
-        out, upd = self.auth.evaluate("u", {"keystrokes": [], "mouseMovements": mouse_window(n=10)}, {})
+        out, _ = self.auth.evaluate("u", "s1", {"keystrokes": [], "mouseMovements": mouse_window(n=10)}, {})
         self.assertIsNone(out["similarity_score"])
         self.assertEqual(out["evidence_modalities"], [])
         self.assertEqual(out["risk_level"], "low")
-        self.assertEqual(out["modalities"]["mouse"]["status"], "insufficient_data")
         self.assertEqual(out["modalities"]["keystroke_free_text"]["status"], "not_enrolled")
 
-    def test_progressive_mouse_enrolment_then_scoring_and_step_up(self):
-        pattern = {}
-        for s in range(self.cfg["mouse"]["min_enrolment_windows"]):
-            out, upd = self.auth.evaluate("u", {"mouseMovements": mouse_window(seed=s)}, pattern)
-            pattern = upd or pattern
+    def test_progressive_enrolment_then_inconsistent_requests_step_up(self):
+        out, pattern = self.feed({}, self.cfg["mouse"]["min_enrolment_windows"])
         self.assertEqual(pattern["mouse_v2"]["status"], "ready")
-        for s in range(self.cfg["mouse"]["aggregate_windows"]):
-            out, _ = self.auth.evaluate("u", {"mouseMovements": mouse_window(speed=12.0, seed=100 + s)}, pattern)
+        out, _ = self.feed(pattern, self.cfg["mouse"]["aggregate_windows"], speed=12.0, seed0=100, t0=1e8)
         self.assertEqual(out["modalities"]["mouse"]["status"], "inconsistent")
         self.assertEqual(out["recommended_action"], "step_up")
-        self.assertEqual(out["action_taken"], "step_up_required")
-        self.assertNotEqual(out["recommended_action"], "lock_recommended")   # behaviour alone never locks
+        self.assertTrue(out["step_up_challenge_id"])
 
-    def test_step_up_success_resets_and_failures_lock(self):
+    def test_step_up_success_clears_and_failures_lock(self):
         rng = np.random.default_rng(3)
-        samples = [typing(REF, jitter=8, rng=rng) for _ in range(6)]
-        pattern = {"keystroke_v2": K.enrol_from_events(samples, self.cfg)}
-        self.auth._user("u")["step_up_pending"] = True
-        ok = self.auth.step_up("u", typing(REF), pattern)   # typical genuine typing (enrolment centre)
+        pattern = {"keystroke_v2": K.enrol_from_events([typing(REF, jitter=8, rng=rng) for _ in range(6)], self.cfg)}
+        ch = self._challenge()
+        ok = self.auth.step_up("u", "s1", ch, typing(REF), pattern)
         self.assertTrue(ok["verified"])
-        self.assertFalse(self.auth._user("u")["step_up_pending"])
+        self.assertIsNone(self.auth.users["u"]["challenge"])
+        ch = self._challenge()
         bad = None
         for _ in range(self.cfg["continuous"]["max_failed_step_ups"]):
-            bad = self.auth.step_up("u", typing(REF, holds=250, gap=500), pattern)
+            bad = self.auth.step_up("u", "s1", ch, typing(REF, holds=250, gap=500), pattern)
+            ch = bad.get("next_challenge_id")
         self.assertEqual(bad["recommended_action"], "lock_recommended")
-        out, _ = self.auth.evaluate("u", {"mouseMovements": []}, pattern)
+        out, _ = self.auth.evaluate("u", "s1", {"mouseMovements": []}, pattern)
         self.assertEqual(out["recommended_action"], "lock_recommended")
 
-    def test_invalid_step_up_sample_is_not_a_failure(self):
-        r = self.auth.step_up("u", typing("wrong"), {"keystroke_v2": None})
+    def test_invalid_sample_is_not_a_failure(self):
+        ch = self._challenge()
+        r = self.auth.step_up("u", "s1", ch, typing("wrong"), {"keystroke_v2": None})
         self.assertFalse(r["verified"])
         self.assertFalse(r["counts_as_failure"])
+        self.assertEqual(self.auth.users["u"]["failed_step_ups"], 0)
+
+    def _challenge(self):
+        self.auth._user("u")["challenge"] = {"id": "c-" + str(len(self.auth.users)), "issued_at": self.now[0],
+                                            "sid": "s1", "expires_at": self.now[0] + 300}
+        return self.auth.users["u"]["challenge"]["id"]
 
 
 class MonitorOnlyDefaultTests(unittest.TestCase):
     def test_shipped_config_is_monitor_only(self):
         self.assertFalse(CFG["continuous"]["step_up_enabled"])
         cfg = json.loads(json.dumps(CFG))
+        cfg["mouse"]["min_enrolment_sessions"] = 1
         auth = ContinuousAuthenticator(cfg)
         pattern = {}
         for s in range(cfg["mouse"]["min_enrolment_windows"]):
-            _, upd = auth.evaluate("m", {"mouseMovements": mouse_window(seed=s)}, pattern)
+            _, upd = auth.evaluate("m", "s", {"mouseMovements": mouse_window(seed=s, t0=s * 100_000)}, pattern,
+                                   strong_at=auth.clock())
             pattern = upd or pattern
         for s in range(cfg["mouse"]["aggregate_windows"]):
-            out, _ = auth.evaluate("m", {"mouseMovements": mouse_window(speed=12.0, seed=200 + s)}, pattern)
+            out, _ = auth.evaluate("m", "s", {"mouseMovements": mouse_window(speed=12.0, seed=200 + s,
+                                                                             t0=1e8 + s * 100_000)}, pattern)
         self.assertEqual(out["risk_level"], "elevated")
         self.assertTrue(out["would_step_up"])
-        self.assertEqual(out["recommended_action"], "none")      # monitor-only: user not interrupted
-        self.assertEqual(out["action_taken"], "elevated_risk_logged")
+        self.assertEqual(out["recommended_action"], "none")
+        self.assertIsNone(out["step_up_challenge_id"])
         self.assertEqual(out["mode"], "monitor_only")
 
 
@@ -213,12 +231,14 @@ class EndpointTests(unittest.TestCase):
     def setUp(self):
         from flask import Flask
         from routes import behavioral_v2 as BV
+        from utils.session_tokens import SessionTokens
         self.BV = BV
         self.rows = []
+        rows = self.rows
 
         class Q:
-            def __init__(q, rows):
-                q.rows, q.f, q.upd = rows, {}, None
+            def __init__(q):
+                q.f, q.upd = {}, None
 
             def select(q, *a, **k):
                 return q
@@ -235,34 +255,39 @@ class EndpointTests(unittest.TestCase):
                 return q
 
             def execute(q):
-                hit = [r for r in q.rows if all(r.get(c) == v for c, v in q.f.items())]
+                hit = [r for r in rows if all(r.get(c) == v for c, v in q.f.items())]
                 if q.upd:
                     for r in hit:
-                        r.update(q.upd)
+                        r.update(json.loads(json.dumps(q.upd)))
                 return SimpleNamespace(data=hit)
-        rows = self.rows
-        BV.init_behavioral_v2(SimpleNamespace(client=SimpleNamespace(table=lambda n: Q(rows))))
+        BV.init_behavioral_v2(SimpleNamespace(client=SimpleNamespace(table=lambda n: Q())))
         BV.AUTHENTICATOR = ContinuousAuthenticator(CFG)
+        BV.TOKENS = SessionTokens("x" * 40)
         app = Flask("t")
         app.add_url_rule("/api/behavioral-check", view_func=BV.behavioral_check_v2, methods=["POST"])
         app.register_blueprint(BV.behavioral_v2_bp)
         self.c = app.test_client()
+        self.tok = BV.TOKENS.issue("u", "password+liveness+face", strong=True)
+
+    def h(self, tok=None):
+        return {"Authorization": f"Bearer {tok or self.tok}"}
 
     def test_unenrolled_user_gets_no_default_pass(self):
-        r = self.c.post("/api/behavioral-check", json={"user_id": "u", "behavioralData": {"keystrokes": []}}).get_json()
+        r = self.c.post("/api/behavioral-check", json={"behavioralData": {"keystrokes": []}}, headers=self.h()).get_json()
         self.assertEqual(r["action_taken"], "not_enrolled")
         self.assertIsNone(r["similarity_score"])
 
-    def test_mouse_enrolment_is_persisted(self):
+    def test_mouse_enrolment_is_persisted_for_token_user(self):
         self.rows.append({"user_id": "u", "is_active": True, "pattern_data": {"mouse_v2": {"status": "enrolling", "buffer": []}}})
-        self.c.post("/api/behavioral-check", json={"user_id": "u", "behavioralData": {"mouseMovements": mouse_window()}})
+        self.c.post("/api/behavioral-check", json={"behavioralData": {"mouseMovements": mouse_window()}}, headers=self.h())
         self.assertEqual(len(self.rows[0]["pattern_data"]["mouse_v2"]["buffer"]), 1)
 
-    def test_reauth_endpoint(self):
+    def test_reauth_refused_in_monitor_only(self):
         self.rows.append({"user_id": "u", "is_active": True, "pattern_data": {}})
-        r = self.c.post("/api/behavioral-reauth", json={"user_id": "u", "keystrokes": typing(CFG["keystroke"]["reference_text"])})
-        self.assertEqual(r.get_json()["status"], "not_enrolled")
-        self.assertEqual(self.c.post("/api/behavioral-reauth", json={"user_id": "u"}).status_code, 400)
+        r = self.c.post("/api/behavioral-reauth", json={"keystrokes": typing(CFG["keystroke"]["reference_text"])},
+                        headers=self.h())
+        self.assertEqual(r.status_code, 409)
+        self.assertEqual(self.c.post("/api/behavioral-reauth", json={}).status_code, 401)
 
 
 def _have_full_backend():

@@ -1,3 +1,4 @@
+import { authHeaders } from '../lib/serverSession';
 import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { 
@@ -182,6 +183,7 @@ const EditProfile = () => {
       const response = await fetch('http://localhost:5000/api/update-profile', {
         method: 'POST',
         headers: {
+          ...authHeaders(),
           'Content-Type': 'application/json'
         },
         body: JSON.stringify(updatePayload)
