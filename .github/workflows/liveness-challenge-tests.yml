@@ -17,6 +17,7 @@ on:
       - 'backend/ml_models/face_count_guard.py'
       - 'backend/tests/test_face_count_guard.py'
       - 'backend/tests/test_login_mode_challenge.py'
+      - 'backend/tests/test_login_mode_requirements_static.py'
       - 'backend/ml_models/keystroke_auth.py'
       - 'backend/ml_models/mouse_auth.py'
       - 'backend/ml_models/continuous_auth.py'
@@ -49,8 +50,10 @@ jobs:
         run: python -m unittest discover -s backend/tests -p 'test_face_count_guard.py' -v
       - name: Static photo premature rejection policy tests
         run: python -m unittest discover -s backend/tests -p 'test_liveness_gate_policy.py' -v
-      - name: Login-mode challenge construction regression tests
-        run: python -m unittest discover -s backend/tests -p 'test_login_mode_challenge.py' -v
+      - name: Login-mode challenge requirements regression tests (stdlib only)
+        # test_login_mode_challenge.py needs the full detector stack (numpy, OpenCV, dlib, torch)
+        # and runs locally; this dependency-free check guards the same defect in CI.
+        run: python -m unittest discover -s backend/tests -p 'test_login_mode_requirements_static.py' -v
 
   behavioural-v2-unit:
     runs-on: ubuntu-latest
