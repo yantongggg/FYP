@@ -1,0 +1,408 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="885.932812pt" height="196.860352pt" viewBox="0 0 885.932812 196.860352" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-01T09:03:10.557545</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 196.860352 
+L 885.932812 196.860352 
+L 885.932812 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 76.08625 173.659648 
+L 215.94375 173.659648 
+L 215.94375 33.802148 
+L 76.08625 33.802148 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g clip-path="url(#p7203091c15)">
+    <image xlink:href="data:image/png;base64,
+iVBORw0KGgoAAAANSUhEUgAAAMIAAADCCAYAAAAb4R0xAAAB60lEQVR4nO3WwQkCMRRF0T/DLGzLoixhCrIkuxBcKHiLiOA5FYSEy8t2uZ7vYanH/eYFFttXHwB+gRBACBCLAEKAWAQQAsQigBAgFgGEALEIIASIRQAhQCwCCAFiEUAIEIsAQoBYBBACxCKAECAWAYQAsQggBIhFACFALAIIAWIRQAgQiwBCgFgEEALEIoAQIBYBhACxCCAEiEUAIUAsAggBYhFACBCLAEKAWAQQAsQigBAgFgGEALEIIASIRQAhQCwCCAFiEUAIEIsAQoBYBBACxCKAECAWAYQAsQggBIhFACFALAIIAWIRQAgQiwBCgFgEEALEIoAQIBYBhACxCCAEiEUAIUAsAszMMa+ni1js2LfVR/h7FgF8jSAWAYQAsQggBIhFACFALAIIAWIRQAgQiwBCgFgEEALEIoAQIBYBhACxCCAEiEUAIUAsAggBYhFACBCLAEKAWAQQAsQigBAgFgGEALEIIASIRQAhQCwCCAFiEUAIEIsAQoBYBBACxCKAECAWAYQAsQggBIhFACFALAIIAWIRQAgQiwBCgFgEEALEIoAQIBYBhACxCCAEiEUAIUAsAggBYhFACBCLAEKAWAQQAsQigBAgFgGEALEIIASIRQAhQCwCCAFiEUAIEIsAQoBYBBACzNcHZM4HVHmVaP4AAAAASUVORK5CYII=" id="imagebb3cadbab2" transform="scale(1 -1) translate(0 -139.68)" x="76.32" y="-34.140352" width="139.68" height="139.68"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1">
+      <defs>
+       <path id="m6eb703050f" d="M 0 0 
+L 0 3.5 
+" style="stroke: #52514e; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#m6eb703050f" x="111.050625" y="173.659648" style="fill: #52514e; stroke: #52514e; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_1">
+      <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #52514e" x="111.050625" y="187.498242" transform="rotate(-0 111.050625 187.498242)">Pred. genuine</text>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_2">
+      <g>
+       <use xlink:href="#m6eb703050f" x="180.979375" y="173.659648" style="fill: #52514e; stroke: #52514e; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_2">
+      <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #52514e" x="180.979375" y="187.498242" transform="rotate(-0 180.979375 187.498242)">Pred. impostor</text>
+     </g>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_3">
+      <defs>
+       <path id="m4d1ae68c5e" d="M 0 0 
+L -3.5 0 
+" style="stroke: #52514e; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#m4d1ae68c5e" x="76.08625" y="68.766523" style="fill: #52514e; stroke: #52514e; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_3">
+      <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #52514e" x="69.08625" y="72.18582" transform="rotate(-0 69.08625 72.18582)">True genuine</text>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_4">
+      <g>
+       <use xlink:href="#m4d1ae68c5e" x="76.08625" y="138.695273" style="fill: #52514e; stroke: #52514e; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_4">
+      <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #52514e" x="69.08625" y="142.11457" transform="rotate(-0 69.08625 142.11457)">True impostor</text>
+     </g>
+    </g>
+   </g>
+   <g id="patch_3">
+    <path d="M 76.08625 173.659648 
+L 76.08625 33.802148 
+" style="fill: none; stroke: #52514e; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 76.08625 173.659648 
+L 215.94375 173.659648 
+" style="fill: none; stroke: #52514e; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="text_5">
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'; fill: #ffffff" transform="translate(102.46125 65.703535)">950</text>
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'; fill: #ffffff" transform="translate(90.380859 76.505293)">(95.00%)</text>
+   </g>
+   <g id="text_6">
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'; fill: #0b0b0b" transform="translate(175.253125 65.703535)">50</text>
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'; fill: #0b0b0b" transform="translate(163.172734 76.505293)">(5.00%)</text>
+   </g>
+   <g id="text_7">
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'; fill: #ffffff" transform="translate(102.46125 135.632285)">931</text>
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'; fill: #ffffff" transform="translate(90.380859 146.434043)">(93.10%)</text>
+   </g>
+   <g id="text_8">
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'; fill: #0b0b0b" transform="translate(175.253125 135.632285)">69</text>
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'; fill: #0b0b0b" transform="translate(163.172734 146.434043)">(6.90%)</text>
+   </g>
+   <g id="text_9">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'" transform="translate(57.386094 15.799414)">App mouse similarity (as deployed)</text>
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'" transform="translate(92.360312 27.802148)">(validation threshold)</text>
+   </g>
+  </g>
+  <g id="axes_2">
+   <g id="patch_5">
+    <path d="M 296.85625 173.659648 
+L 436.71375 173.659648 
+L 436.71375 33.802148 
+L 296.85625 33.802148 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g clip-path="url(#p8c713bdac3)">
+    <image xlink:href="data:image/png;base64,
+iVBORw0KGgoAAAANSUhEUgAAAMMAAADCCAYAAAD0I3YPAAAB+ElEQVR4nO3Vuw0CMRBAweMjIUF7F9AYKT1RCAENHBfwqMEOZqINrV09+XBdn9+FoV6PuwtM4Dj6ATALMUDEABEDRAwQMUDEABEDRAwQMUDEABEDRAwQMUDEABEDRAwQMUDEABEDRAwQMUDEABEDRAwQMUDEABEDRAwQMUDEABEDRAwQMUDEABEDRAwQMUDEABEDRAwQMUDEABEDRAwQMUDEABEDRAwQMUDEABEDRAwQMUDEABEDRAwQMUDEABEDRAwQMUDEABEDRAwQMUDEABEDRAwQMUDEABEDRAwQMUDEABEDRAwQMUDEABEDRAwQMUDEABEDRAwQMUDEABEDRAwQMUDEABEDRAwQMUDEABED5Lx93v+ZQW6Xk91PwM8AEQNEDBAxQMQAEQNEDBAxQMQAEQNEDBAxQMQAEQNEDBAxQMQAEQNEDBAxQMQAEQNEDBAxQMQAEQNEDBAxQMQAEQNEDBAxQMQAEQNEDBAxQMQAEQNEDBAxQMQAEQNEDBAxQMQAEQNEDBAxQMQAEQNEDBAxQMQAEQNEDBAxQMQAEQNEDBAxQMQAEQNEDBAxQMQAEQNEDBAxQMQAEQNEDBAxQMQAEQNEDBAxQMQAEQNEDBAxQMQAEQNEDBAxQMQAEQNEDBAxQMQAEQNEDBAxQMQAEQNEDBAxwPKzA9DrCDA4Cc3+AAAAAElFTkSuQmCC" id="imagefa38f4ec49" transform="scale(1 -1) translate(0 -139.68)" x="296.64" y="-34.140352" width="140.4" height="139.68"/>
+   </g>
+   <g id="matplotlib.axis_3">
+    <g id="xtick_3">
+     <g id="line2d_5">
+      <g>
+       <use xlink:href="#m6eb703050f" x="331.820625" y="173.659648" style="fill: #52514e; stroke: #52514e; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_10">
+      <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #52514e" x="331.820625" y="187.498242" transform="rotate(-0 331.820625 187.498242)">Pred. genuine</text>
+     </g>
+    </g>
+    <g id="xtick_4">
+     <g id="line2d_6">
+      <g>
+       <use xlink:href="#m6eb703050f" x="401.749375" y="173.659648" style="fill: #52514e; stroke: #52514e; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_11">
+      <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #52514e" x="401.749375" y="187.498242" transform="rotate(-0 401.749375 187.498242)">Pred. impostor</text>
+     </g>
+    </g>
+   </g>
+   <g id="matplotlib.axis_4">
+    <g id="ytick_3">
+     <g id="line2d_7">
+      <g>
+       <use xlink:href="#m4d1ae68c5e" x="296.85625" y="68.766523" style="fill: #52514e; stroke: #52514e; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_12">
+      <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #52514e" x="289.85625" y="72.18582" transform="rotate(-0 289.85625 72.18582)">True genuine</text>
+     </g>
+    </g>
+    <g id="ytick_4">
+     <g id="line2d_8">
+      <g>
+       <use xlink:href="#m4d1ae68c5e" x="296.85625" y="138.695273" style="fill: #52514e; stroke: #52514e; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_13">
+      <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #52514e" x="289.85625" y="142.11457" transform="rotate(-0 289.85625 142.11457)">True impostor</text>
+     </g>
+    </g>
+   </g>
+   <g id="patch_6">
+    <path d="M 296.85625 173.659648 
+L 296.85625 33.802148 
+" style="fill: none; stroke: #52514e; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 296.85625 173.659648 
+L 436.71375 173.659648 
+" style="fill: none; stroke: #52514e; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="text_14">
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'; fill: #ffffff" transform="translate(323.23125 65.703535)">915</text>
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'; fill: #ffffff" transform="translate(311.150859 76.505293)">(91.50%)</text>
+   </g>
+   <g id="text_15">
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'; fill: #0b0b0b" transform="translate(396.023125 65.703535)">85</text>
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'; fill: #0b0b0b" transform="translate(383.942734 76.505293)">(8.50%)</text>
+   </g>
+   <g id="text_16">
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'; fill: #ffffff" transform="translate(323.23125 135.632285)">860</text>
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'; fill: #ffffff" transform="translate(311.150859 146.434043)">(86.00%)</text>
+   </g>
+   <g id="text_17">
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'; fill: #0b0b0b" transform="translate(393.16 135.632285)">140</text>
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'; fill: #0b0b0b" transform="translate(381.079609 146.434043)">(14.00%)</text>
+   </g>
+   <g id="text_18">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'" transform="translate(283.449063 15.799414)">Scaled Manhattan (genuine-only)</text>
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'" transform="translate(313.130313 27.802148)">(validation threshold)</text>
+   </g>
+  </g>
+  <g id="axes_3">
+   <g id="patch_8">
+    <path d="M 517.62625 173.659648 
+L 657.48375 173.659648 
+L 657.48375 33.802148 
+L 517.62625 33.802148 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g clip-path="url(#p4e5456628f)">
+    <image xlink:href="data:image/png;base64,
+iVBORw0KGgoAAAANSUhEUgAAAMIAAADCCAYAAAAb4R0xAAAB70lEQVR4nO3WUQlCQRRF0asYRvDTBCaxxgtiGEP4YwObKLhDjOBaCYYZNmd2x+3+Hpa6Xc9eYLH96gPALxACCAFiEUAIEIsAQoBYBBACxCKAECAWAYQAsQggBIhFACFALAIIAWIRQAgQiwBCgFgEEALEIoAQIBYBhACxCCAEiEUAIUAsAggBYhFACBCLAEKAWAQQAsQigBAgFgGEALEIIASIRQAhQCwCCAFiEUAIEIsAQoBYBBACxCKAECAWAYQAsQggBIhFACFALAIIAWIRQAgQiwBCgFgEEALEIoAQIBYBhACxCCAEiEUAIUAsAggBYhFACBCLAEKAWAQQAsQigBAgFgGEALEIIASIRYCZObweTxex2Gm7rD7C37MI4GsEsQggBIhFACFALAIIAWIRQAgQiwBCgFgEEALEIoAQIBYBhACxCCAEiEUAIUAsAggBYhFACBCLAEKAWAQQAsQigBAgFgGEALEIIASIRQAhQCwCCAFiEUAIEIsAQoBYBBACxCKAECAWAYQAsQggBIhFACFALAIIAWIRQAgQiwBCgFgEEALEIoAQIBYBhACxCCAEiEUAIUAsAggBYhFACBCLAEKAWAQQAsQigBAgFgGEALEIIASIRQAhQCwCCAFiEUAIEIsAQoBYBBACxCKAEGC+PjfqCGSAu1weAAAAAElFTkSuQmCC" id="image17a1f856a1" transform="scale(1 -1) translate(0 -139.68)" x="517.68" y="-34.140352" width="139.68" height="139.68"/>
+   </g>
+   <g id="matplotlib.axis_5">
+    <g id="xtick_5">
+     <g id="line2d_9">
+      <g>
+       <use xlink:href="#m6eb703050f" x="552.590625" y="173.659648" style="fill: #52514e; stroke: #52514e; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_19">
+      <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #52514e" x="552.590625" y="187.498242" transform="rotate(-0 552.590625 187.498242)">Pred. genuine</text>
+     </g>
+    </g>
+    <g id="xtick_6">
+     <g id="line2d_10">
+      <g>
+       <use xlink:href="#m6eb703050f" x="622.519375" y="173.659648" style="fill: #52514e; stroke: #52514e; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_20">
+      <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #52514e" x="622.519375" y="187.498242" transform="rotate(-0 622.519375 187.498242)">Pred. impostor</text>
+     </g>
+    </g>
+   </g>
+   <g id="matplotlib.axis_6">
+    <g id="ytick_5">
+     <g id="line2d_11">
+      <g>
+       <use xlink:href="#m4d1ae68c5e" x="517.62625" y="68.766523" style="fill: #52514e; stroke: #52514e; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_21">
+      <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #52514e" x="510.62625" y="72.18582" transform="rotate(-0 510.62625 72.18582)">True genuine</text>
+     </g>
+    </g>
+    <g id="ytick_6">
+     <g id="line2d_12">
+      <g>
+       <use xlink:href="#m4d1ae68c5e" x="517.62625" y="138.695273" style="fill: #52514e; stroke: #52514e; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_22">
+      <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #52514e" x="510.62625" y="142.11457" transform="rotate(-0 510.62625 142.11457)">True impostor</text>
+     </g>
+    </g>
+   </g>
+   <g id="patch_9">
+    <path d="M 517.62625 173.659648 
+L 517.62625 33.802148 
+" style="fill: none; stroke: #52514e; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 517.62625 173.659648 
+L 657.48375 173.659648 
+" style="fill: none; stroke: #52514e; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="text_23">
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'; fill: #ffffff" transform="translate(544.00125 65.703535)">919</text>
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'; fill: #ffffff" transform="translate(531.920859 76.505293)">(91.90%)</text>
+   </g>
+   <g id="text_24">
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'; fill: #0b0b0b" transform="translate(616.793125 65.703535)">81</text>
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'; fill: #0b0b0b" transform="translate(604.712734 76.505293)">(8.10%)</text>
+   </g>
+   <g id="text_25">
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'; fill: #ffffff" transform="translate(544.00125 135.632285)">720</text>
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'; fill: #ffffff" transform="translate(531.920859 146.434043)">(72.00%)</text>
+   </g>
+   <g id="text_26">
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'; fill: #0b0b0b" transform="translate(613.93 135.632285)">280</text>
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'; fill: #0b0b0b" transform="translate(601.849609 146.434043)">(28.00%)</text>
+   </g>
+   <g id="text_27">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'" transform="translate(512.47375 15.799414)">One-class SVM (genuine-only)</text>
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'" transform="translate(533.900313 27.802148)">(validation threshold)</text>
+   </g>
+  </g>
+  <g id="axes_4">
+   <g id="patch_11">
+    <path d="M 738.39625 173.659648 
+L 878.25375 173.659648 
+L 878.25375 33.802148 
+L 738.39625 33.802148 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g clip-path="url(#p87884b50da)">
+    <image xlink:href="data:image/png;base64,
+iVBORw0KGgoAAAANSUhEUgAAAMIAAADCCAYAAAAb4R0xAAAB7UlEQVR4nO3VsQlCQRRFwf0WYHFmFmVsLliHsYE9CBbyBU8Rz2CmgmUfh7vdX599Mer6eLvAsMP0A+AfCAGEALEIIASIRQAhQCwCCAFiEUAIEIsAQoBYBBACxCKAECAWAYQAsQggBIhFACFALAIIAWIRQAgQiwBCgFgEEALEIoAQIBYBhACxCCAEiEUAIUAsAggBYhFACBCLAEKAWAQQAsQigBAgFgGEALEIIASIRQAhQCwCCAFiEUAIEIsAQoBYBBACxCKAECAWAYQAsQggBIhFACFALAIIAWIRQAgQiwBCgFgEEALEIoAQIBYBhACxCCAEiEUAIUAsAggBYhFACBCLAEKAWAQQAsQiwFprO55vu5+Y9bycnGCYRQAhQCwCCAFiEUAIEIsAQoBYBBACxCKAECAWAYQAsQggBIhFACFALAIIAWIRQAgQiwBCgFgEEALEIoAQIBYBhACxCCAEiEUAIUAsAggBYhFACBCLAEKAWAQQAsQigBAgFgGEALEIIASIRQAhQCwCCAFiEUAIEIsAQoBYBBACxCKAECAWAYQAsQggBIhFACFALAIIAWIRQAgQiwBCgFgEEALEIoAQIBYBhACxCCAEiEUAIUAsAggBYhFACBCLAEKAWAQQAsQigBAgFgGEALEIIARYP1+pAAq9X/sbaQAAAABJRU5ErkJggg==" id="image318db99093" transform="scale(1 -1) translate(0 -139.68)" x="738.72" y="-34.140352" width="139.68" height="139.68"/>
+   </g>
+   <g id="matplotlib.axis_7">
+    <g id="xtick_7">
+     <g id="line2d_13">
+      <g>
+       <use xlink:href="#m6eb703050f" x="773.360625" y="173.659648" style="fill: #52514e; stroke: #52514e; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_28">
+      <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #52514e" x="773.360625" y="187.498242" transform="rotate(-0 773.360625 187.498242)">Pred. genuine</text>
+     </g>
+    </g>
+    <g id="xtick_8">
+     <g id="line2d_14">
+      <g>
+       <use xlink:href="#m6eb703050f" x="843.289375" y="173.659648" style="fill: #52514e; stroke: #52514e; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_29">
+      <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #52514e" x="843.289375" y="187.498242" transform="rotate(-0 843.289375 187.498242)">Pred. impostor</text>
+     </g>
+    </g>
+   </g>
+   <g id="matplotlib.axis_8">
+    <g id="ytick_7">
+     <g id="line2d_15">
+      <g>
+       <use xlink:href="#m4d1ae68c5e" x="738.39625" y="68.766523" style="fill: #52514e; stroke: #52514e; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_30">
+      <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #52514e" x="731.39625" y="72.18582" transform="rotate(-0 731.39625 72.18582)">True genuine</text>
+     </g>
+    </g>
+    <g id="ytick_8">
+     <g id="line2d_16">
+      <g>
+       <use xlink:href="#m4d1ae68c5e" x="738.39625" y="138.695273" style="fill: #52514e; stroke: #52514e; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_31">
+      <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #52514e" x="731.39625" y="142.11457" transform="rotate(-0 731.39625 142.11457)">True impostor</text>
+     </g>
+    </g>
+   </g>
+   <g id="patch_12">
+    <path d="M 738.39625 173.659648 
+L 738.39625 33.802148 
+" style="fill: none; stroke: #52514e; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_13">
+    <path d="M 738.39625 173.659648 
+L 878.25375 173.659648 
+" style="fill: none; stroke: #52514e; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="text_32">
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'; fill: #ffffff" transform="translate(764.77125 65.703535)">843</text>
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'; fill: #ffffff" transform="translate(752.690859 76.505293)">(84.30%)</text>
+   </g>
+   <g id="text_33">
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'; fill: #0b0b0b" transform="translate(834.7 65.703535)">157</text>
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'; fill: #0b0b0b" transform="translate(822.619609 76.505293)">(15.70%)</text>
+   </g>
+   <g id="text_34">
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'; fill: #0b0b0b" transform="translate(764.77125 135.632285)">352</text>
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'; fill: #0b0b0b" transform="translate(752.690859 146.434043)">(35.20%)</text>
+   </g>
+   <g id="text_35">
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'; fill: #ffffff" transform="translate(834.7 135.632285)">648</text>
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'; fill: #ffffff" transform="translate(822.619609 146.434043)">(64.80%)</text>
+   </g>
+   <g id="text_36">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'" transform="translate(737.917188 15.799414)">Random Forest (supervised)</text>
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'" transform="translate(754.670313 27.802148)">(validation threshold)</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p7203091c15">
+   <rect x="76.08625" y="33.802148" width="139.8575" height="139.8575"/>
+  </clipPath>
+  <clipPath id="p8c713bdac3">
+   <rect x="296.85625" y="33.802148" width="139.8575" height="139.8575"/>
+  </clipPath>
+  <clipPath id="p4e5456628f">
+   <rect x="517.62625" y="33.802148" width="139.8575" height="139.8575"/>
+  </clipPath>
+  <clipPath id="p87884b50da">
+   <rect x="738.39625" y="33.802148" width="139.8575" height="139.8575"/>
+  </clipPath>
+ </defs>
+</svg>

@@ -1,0 +1,7 @@
+{
+  "purpose": "independent standalone rerun of rfx/dynamic_pad.py on the fixed backend (same code, same seed) vs this run",
+  "n_attempts": 592,
+  "identical_excluding_measured_timing_columns": true,
+  "registration_mode_attempts_identical_to_V2": true,
+  "login_mode_note": "login-mode attempts differ from V2 by design: V2 measured the pre-fix defect (all errored); V3 measures the fixed challenge"
+}

@@ -1,0 +1,44 @@
+PASS stage:backend_regression_tests 
+PASS stage:backend_untouched 
+PASS stage:dataset_integrity 
+PASS stage:dynamic_pad 
+PASS stage:face_lfw 
+PASS stage:figures 
+PASS stage:keystroke_cmu 
+PASS stage:manuscript_metrics 
+PASS stage:mouse_balabit 
+PASS stage:pad_nuaa 
+PASS stage:server_latency 
+PASS dataset_hashes 
+PASS dataset_counts []
+PASS lfw_no_pairs_dropped 6000 rows
+PASS lfw_eer_recomputed 0.02833333333333332 vs 0.02833333333333332
+PASS lfw_fixed_far_frr_recomputed 
+PASS lfw_cv_accuracy_recomputed 0.977 vs 0.977
+PASS lfw_fta_retained_and_counted 
+PASS cmu_no_rows_dropped 828750 rows
+PASS cmu_mean_eer_recomputed:app_derived 
+PASS cmu_mean_eer_recomputed:app_derived_single 
+PASS cmu_mean_eer_recomputed:random_forest 
+PASS cmu_mean_eer_recomputed:random_forest_seen_impostors 
+PASS cmu_mean_eer_recomputed:scaled_manhattan 
+PASS cmu_per_subject_eer_recomputed max abs diff 0.0
+PASS cmu_ablation_full_set_equals_main 
+PASS nuaa_no_test_images_dropped 9123
+PASS nuaa_apcer_bpcer_recomputed 
+PASS nuaa_threshold_reproduced_from_dev_scores_only -0.47513303 vs -0.47513303
+PASS nuaa_dev_test_disjoint 
+PASS mouse_no_rows_dropped 140000 vs 140000 (assumes equal windows per seed)
+PASS mouse_per_user_eer_recomputed max abs diff 0.0
+PASS mouse_app_unit_analysis_recomputed 
+PASS dynamic_pad_no_attempts_dropped 592
+PASS dynamic_pad_apcer_recomputed 
+PASS dynamic_pad_no_bona_fide_claimed 
+PASS server_latency_recomputed 
+PASS manuscript_source_hashes 
+PASS blocked_experiments_reported 
+PASS figures_exist_png_svg_and_sources_unchanged 31 figures
+PASS figures_png_at_least_300dpi []
+PASS backend_regression_tests_pass 64 tests
+PASS research_test_suite 50 passed, 1 warning in 19.57s
+OVERALL PASS

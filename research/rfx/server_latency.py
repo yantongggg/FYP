@@ -13,8 +13,9 @@ image of the same identity; audit/storage writes are no-ops.  Database and
 internet latency are therefore NOT included.
 Harness-only route /__harness/issue (added at runtime in the child, not in the
 app source) issues a login challenge and, for the face-verification benchmark,
-marks liveness complete, because login-mode liveness cannot complete on this
-branch (ValueError 'Invalid action counts', see dynamic PAD results).
+marks liveness complete, because completing the randomised challenge needs a
+live, prompted person.  Login-mode frames are timed with fresh challenges
+(each request starts a new liveness session).
 Browser capture/encoding and camera latency are NOT measured here.
 Every registration-mode frame is sent with reset_counters=True so that each request runs the
 full detection pipeline instead of short-circuiting on a terminated session.

@@ -1,0 +1,43 @@
+{
+  "run_a": "20261130T181608Z_a17c6467",
+  "run_b": "20261201T005525Z_f4865358",
+  "scores": {
+    "face/lfw_pair_scores.csv": {
+      "sha256": "fdb702d8e457f15efd7657c371b06887b40bd506c3e1b8625e7610ca1977dd42",
+      "identical": true
+    },
+    "pad/nuaa_scores_official.csv": {
+      "sha256": "1d62ebc360e56fcea1178a3bc32a7a164e3b65fe5034a22fb9265c2b55102088",
+      "identical": true
+    },
+    "pad/nuaa_scores_subject_disjoint_cv.csv": {
+      "sha256": "786fff381b3c219edec4557d2b1e4b73326a9d9f3d0f51ceb87cd849928be366",
+      "identical": true
+    },
+    "keystroke/cmu_scores_all_features.csv.gz": {
+      "sha256": "c8a7fba5a9a0bffaff664be0513e1beb2f20f56921275c25b554e51c1c52962b",
+      "identical": true
+    },
+    "keystroke/cmu_scores_ablation.csv.gz": {
+      "sha256": "60c54351b4867178f44d716db62dffd6d231e32b28e3673f2e845dc2369f3307",
+      "identical": true
+    },
+    "keystroke/cmu_partitions.json": {
+      "sha256": "0f8c36e7605ae1787e4ee033ef7dc7a2978cd403661a57fe28845cc5444b2c1a",
+      "identical": true
+    }
+  },
+  "metrics_excluding_latency": {
+    "face/lfw_metrics.json": true,
+    "keystroke/cmu_metrics.json": true,
+    "pad/nuaa_metrics.json": true
+  },
+  "not_in_both_runs": [
+    "mouse/mouse_scores_protocolA.csv.gz",
+    "mouse/mouse_scores_official_public_labels.csv",
+    "mouse/mouse_partitions.json",
+    "mouse/mouse_metrics.json"
+  ],
+  "timed_csv_excluding_timing_columns": {},
+  "all_identical": true
+}

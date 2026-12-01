@@ -1,0 +1,370 @@
+[
+  {
+    "caption": "ROC of LFW View 2 pooled over 10 folds; FTA pairs scored -inf.",
+    "figure": "face_lfw_roc",
+    "files": {
+      "png": "face_lfw_roc.png",
+      "svg": "face_lfw_roc.svg"
+    },
+    "sources": {
+      "face/lfw_metrics.json": "84407dfb5c0f534a78cff3d049686f4cd9e0f7cd77e7bd84ece223ff9c19260f",
+      "face/lfw_pair_scores.csv": "fdb702d8e457f15efd7657c371b06887b40bd506c3e1b8625e7610ca1977dd42"
+    }
+  },
+  {
+    "caption": "DET curve (probit axes) of LFW View 2.",
+    "figure": "face_lfw_det",
+    "files": {
+      "png": "face_lfw_det.png",
+      "svg": "face_lfw_det.svg"
+    },
+    "sources": {
+      "face/lfw_metrics.json": "84407dfb5c0f534a78cff3d049686f4cd9e0f7cd77e7bd84ece223ff9c19260f",
+      "face/lfw_pair_scores.csv": "fdb702d8e457f15efd7657c371b06887b40bd506c3e1b8625e7610ca1977dd42"
+    }
+  },
+  {
+    "caption": "FAR and FRR versus similarity threshold.",
+    "figure": "face_lfw_far_frr",
+    "files": {
+      "png": "face_lfw_far_frr.png",
+      "svg": "face_lfw_far_frr.svg"
+    },
+    "sources": {
+      "face/lfw_metrics.json": "84407dfb5c0f534a78cff3d049686f4cd9e0f7cd77e7bd84ece223ff9c19260f",
+      "face/lfw_pair_scores.csv": "fdb702d8e457f15efd7657c371b06887b40bd506c3e1b8625e7610ca1977dd42"
+    }
+  },
+  {
+    "caption": "Genuine and impostor similarity distributions.",
+    "figure": "face_lfw_score_distribution",
+    "files": {
+      "png": "face_lfw_score_distribution.png",
+      "svg": "face_lfw_score_distribution.svg"
+    },
+    "sources": {
+      "face/lfw_metrics.json": "84407dfb5c0f534a78cff3d049686f4cd9e0f7cd77e7bd84ece223ff9c19260f",
+      "face/lfw_pair_scores.csv": "fdb702d8e457f15efd7657c371b06887b40bd506c3e1b8625e7610ca1977dd42"
+    }
+  },
+  {
+    "caption": "Confusion matrices for fixed and train-fold-calibrated thresholds.",
+    "figure": "face_lfw_confusion",
+    "files": {
+      "png": "face_lfw_confusion.png",
+      "svg": "face_lfw_confusion.svg"
+    },
+    "sources": {
+      "face/lfw_metrics.json": "84407dfb5c0f534a78cff3d049686f4cd9e0f7cd77e7bd84ece223ff9c19260f",
+      "face/lfw_pair_scores.csv": "fdb702d8e457f15efd7657c371b06887b40bd506c3e1b8625e7610ca1977dd42"
+    }
+  },
+  {
+    "caption": "Per-fold accuracy distribution.",
+    "figure": "face_lfw_fold_boxplot",
+    "files": {
+      "png": "face_lfw_fold_boxplot.png",
+      "svg": "face_lfw_fold_boxplot.svg"
+    },
+    "sources": {
+      "face/lfw_metrics.json": "84407dfb5c0f534a78cff3d049686f4cd9e0f7cd77e7bd84ece223ff9c19260f",
+      "face/lfw_pair_scores.csv": "fdb702d8e457f15efd7657c371b06887b40bd506c3e1b8625e7610ca1977dd42"
+    }
+  },
+  {
+    "caption": "ROC from scores pooled over 51 subjects (single global threshold), primary seed.",
+    "figure": "keystroke_cmu_roc",
+    "files": {
+      "png": "keystroke_cmu_roc.png",
+      "svg": "keystroke_cmu_roc.svg"
+    },
+    "sources": {
+      "keystroke/cmu_metrics.json": "7dd83d31aec6c7a6a4954da45c028474b0759b8134e71156f133fa86b0fad95e",
+      "keystroke/cmu_scores_all_features.csv.gz": "0f0b261e2e930f3c52737d1a119f00050a4d62f7204900b2ab8646ba63b52213"
+    }
+  },
+  {
+    "caption": "DET from pooled scores, primary seed.",
+    "figure": "keystroke_cmu_det",
+    "files": {
+      "png": "keystroke_cmu_det.png",
+      "svg": "keystroke_cmu_det.svg"
+    },
+    "sources": {
+      "keystroke/cmu_metrics.json": "7dd83d31aec6c7a6a4954da45c028474b0759b8134e71156f133fa86b0fad95e",
+      "keystroke/cmu_scores_all_features.csv.gz": "0f0b261e2e930f3c52737d1a119f00050a4d62f7204900b2ab8646ba63b52213"
+    }
+  },
+  {
+    "caption": "Distribution of per-subject EER by method.",
+    "figure": "keystroke_cmu_eer_boxplot",
+    "files": {
+      "png": "keystroke_cmu_eer_boxplot.png",
+      "svg": "keystroke_cmu_eer_boxplot.svg"
+    },
+    "sources": {
+      "keystroke/cmu_metrics.json": "7dd83d31aec6c7a6a4954da45c028474b0759b8134e71156f133fa86b0fad95e"
+    }
+  },
+  {
+    "caption": "Mean per-subject EER for each seed (points) and the across-seed mean (bar).",
+    "figure": "keystroke_cmu_seed_sensitivity",
+    "files": {
+      "png": "keystroke_cmu_seed_sensitivity.png",
+      "svg": "keystroke_cmu_seed_sensitivity.svg"
+    },
+    "sources": {
+      "keystroke/cmu_metrics.json": "7dd83d31aec6c7a6a4954da45c028474b0759b8134e71156f133fa86b0fad95e"
+    }
+  },
+  {
+    "caption": "Feature-group ablation, mean over 51 subjects, SD over seeds.",
+    "figure": "keystroke_cmu_ablation",
+    "files": {
+      "png": "keystroke_cmu_ablation.png",
+      "svg": "keystroke_cmu_ablation.svg"
+    },
+    "sources": {
+      "keystroke/cmu_metrics.json": "7dd83d31aec6c7a6a4954da45c028474b0759b8134e71156f133fa86b0fad95e"
+    }
+  },
+  {
+    "caption": "Pooled score distributions, primary seed.",
+    "figure": "keystroke_cmu_score_distribution",
+    "files": {
+      "png": "keystroke_cmu_score_distribution.png",
+      "svg": "keystroke_cmu_score_distribution.svg"
+    },
+    "sources": {
+      "keystroke/cmu_metrics.json": "7dd83d31aec6c7a6a4954da45c028474b0759b8134e71156f133fa86b0fad95e",
+      "keystroke/cmu_scores_all_features.csv.gz": "0f0b261e2e930f3c52737d1a119f00050a4d62f7204900b2ab8646ba63b52213"
+    }
+  },
+  {
+    "caption": "FAR/FRR of the deployed keystroke similarity.",
+    "figure": "keystroke_cmu_app_far_frr",
+    "files": {
+      "png": "keystroke_cmu_app_far_frr.png",
+      "svg": "keystroke_cmu_app_far_frr.svg"
+    },
+    "sources": {
+      "keystroke/cmu_metrics.json": "7dd83d31aec6c7a6a4954da45c028474b0759b8134e71156f133fa86b0fad95e",
+      "keystroke/cmu_scores_all_features.csv.gz": "0f0b261e2e930f3c52737d1a119f00050a4d62f7204900b2ab8646ba63b52213"
+    }
+  },
+  {
+    "caption": "Pooled confusion matrices at non-oracle thresholds.",
+    "figure": "keystroke_cmu_confusion",
+    "files": {
+      "png": "keystroke_cmu_confusion.png",
+      "svg": "keystroke_cmu_confusion.svg"
+    },
+    "sources": {
+      "keystroke/cmu_metrics.json": "7dd83d31aec6c7a6a4954da45c028474b0759b8134e71156f133fa86b0fad95e"
+    }
+  },
+  {
+    "caption": "APCER/BPCER on the official test set with the dev-selected threshold.",
+    "figure": "pad_nuaa_apcer_bpcer",
+    "files": {
+      "png": "pad_nuaa_apcer_bpcer.png",
+      "svg": "pad_nuaa_apcer_bpcer.svg"
+    },
+    "sources": {
+      "pad/nuaa_metrics.json": "b76223c6b810cdf7695cfb93c4e54506a8bbfb602334f0fe5fe0b91237c9a317",
+      "pad/nuaa_scores_official.csv": "1d62ebc360e56fcea1178a3bc32a7a164e3b65fe5034a22fb9265c2b55102088"
+    }
+  },
+  {
+    "caption": "DET of the static PAD baseline (official split and subject-disjoint CV pooled within seed).",
+    "figure": "pad_nuaa_det",
+    "files": {
+      "png": "pad_nuaa_det.png",
+      "svg": "pad_nuaa_det.svg"
+    },
+    "sources": {
+      "pad/nuaa_metrics.json": "b76223c6b810cdf7695cfb93c4e54506a8bbfb602334f0fe5fe0b91237c9a317",
+      "pad/nuaa_scores_official.csv": "1d62ebc360e56fcea1178a3bc32a7a164e3b65fe5034a22fb9265c2b55102088",
+      "pad/nuaa_scores_subject_disjoint_cv.csv": "786fff381b3c219edec4557d2b1e4b73326a9d9f3d0f51ceb87cd849928be366"
+    }
+  },
+  {
+    "caption": "Score distributions on the official test set.",
+    "figure": "pad_nuaa_score_distribution",
+    "files": {
+      "png": "pad_nuaa_score_distribution.png",
+      "svg": "pad_nuaa_score_distribution.svg"
+    },
+    "sources": {
+      "pad/nuaa_metrics.json": "b76223c6b810cdf7695cfb93c4e54506a8bbfb602334f0fe5fe0b91237c9a317",
+      "pad/nuaa_scores_official.csv": "1d62ebc360e56fcea1178a3bc32a7a164e3b65fe5034a22fb9265c2b55102088"
+    }
+  },
+  {
+    "caption": "Confusion matrix on the official test set.",
+    "figure": "pad_nuaa_confusion",
+    "files": {
+      "png": "pad_nuaa_confusion.png",
+      "svg": "pad_nuaa_confusion.svg"
+    },
+    "sources": {
+      "pad/nuaa_metrics.json": "b76223c6b810cdf7695cfb93c4e54506a8bbfb602334f0fe5fe0b91237c9a317",
+      "pad/nuaa_scores_official.csv": "1d62ebc360e56fcea1178a3bc32a7a164e3b65fe5034a22fb9265c2b55102088"
+    }
+  },
+  {
+    "caption": "Per-fold APCER/BPCER in subject-disjoint CV.",
+    "figure": "pad_nuaa_subject_disjoint_boxplot",
+    "files": {
+      "png": "pad_nuaa_subject_disjoint_boxplot.png",
+      "svg": "pad_nuaa_subject_disjoint_boxplot.svg"
+    },
+    "sources": {
+      "pad/nuaa_metrics.json": "b76223c6b810cdf7695cfb93c4e54506a8bbfb602334f0fe5fe0b91237c9a317",
+      "pad/nuaa_scores_subject_disjoint_cv.csv": "786fff381b3c219edec4557d2b1e4b73326a9d9f3d0f51ceb87cd849928be366"
+    }
+  },
+  {
+    "caption": "Measured per-probe latency of each component.",
+    "figure": "latency_components",
+    "files": {
+      "png": "latency_components.png",
+      "svg": "latency_components.svg"
+    },
+    "sources": {
+      "face/lfw_latency.csv": "96c2f6aeb9cd8bbfdd36ddca44db72058f99deddddc42f5a01c4127cac6ee6a4",
+      "face/lfw_metrics.json": "84407dfb5c0f534a78cff3d049686f4cd9e0f7cd77e7bd84ece223ff9c19260f",
+      "keystroke/cmu_metrics.json": "7dd83d31aec6c7a6a4954da45c028474b0759b8134e71156f133fa86b0fad95e",
+      "pad/nuaa_metrics.json": "b76223c6b810cdf7695cfb93c4e54506a8bbfb602334f0fe5fe0b91237c9a317"
+    }
+  },
+  {
+    "caption": "ROC of mouse verification, protocol A, primary seed, scores pooled over 10 users.",
+    "figure": "mouse_balabit_roc",
+    "files": {
+      "png": "mouse_balabit_roc.png",
+      "svg": "mouse_balabit_roc.svg"
+    },
+    "sources": {
+      "mouse/mouse_metrics.json": "8bcf6e85ca573b8c964b7b3ea36098540d3eca78f59f918636e846c6d57a3ea1",
+      "mouse/mouse_scores_protocolA.csv.gz": "a333779127b92761b2e0140de8bab8eb1bb7d50ec7b2e38289adb1901b2830ce"
+    }
+  },
+  {
+    "caption": "DET of mouse verification, protocol A, primary seed.",
+    "figure": "mouse_balabit_det",
+    "files": {
+      "png": "mouse_balabit_det.png",
+      "svg": "mouse_balabit_det.svg"
+    },
+    "sources": {
+      "mouse/mouse_metrics.json": "8bcf6e85ca573b8c964b7b3ea36098540d3eca78f59f918636e846c6d57a3ea1",
+      "mouse/mouse_scores_protocolA.csv.gz": "a333779127b92761b2e0140de8bab8eb1bb7d50ec7b2e38289adb1901b2830ce"
+    }
+  },
+  {
+    "caption": "Per-user EER by method; dotted line = chance.",
+    "figure": "mouse_balabit_eer_boxplot",
+    "files": {
+      "png": "mouse_balabit_eer_boxplot.png",
+      "svg": "mouse_balabit_eer_boxplot.svg"
+    },
+    "sources": {
+      "mouse/mouse_metrics.json": "8bcf6e85ca573b8c964b7b3ea36098540d3eca78f59f918636e846c6d57a3ea1"
+    }
+  },
+  {
+    "caption": "Score distributions, central 99% of scores shown.",
+    "figure": "mouse_balabit_score_distribution",
+    "files": {
+      "png": "mouse_balabit_score_distribution.png",
+      "svg": "mouse_balabit_score_distribution.svg"
+    },
+    "sources": {
+      "mouse/mouse_metrics.json": "8bcf6e85ca573b8c964b7b3ea36098540d3eca78f59f918636e846c6d57a3ea1",
+      "mouse/mouse_scores_protocolA.csv.gz": "a333779127b92761b2e0140de8bab8eb1bb7d50ec7b2e38289adb1901b2830ce"
+    }
+  },
+  {
+    "caption": "FAR/FRR versus threshold for the deployed app score and scaled Manhattan.",
+    "figure": "mouse_balabit_far_frr",
+    "files": {
+      "png": "mouse_balabit_far_frr.png",
+      "svg": "mouse_balabit_far_frr.svg"
+    },
+    "sources": {
+      "mouse/mouse_metrics.json": "8bcf6e85ca573b8c964b7b3ea36098540d3eca78f59f918636e846c6d57a3ea1",
+      "mouse/mouse_scores_protocolA.csv.gz": "a333779127b92761b2e0140de8bab8eb1bb7d50ec7b2e38289adb1901b2830ce"
+    }
+  },
+  {
+    "caption": "Pooled confusion matrices at enrolment-validation thresholds.",
+    "figure": "mouse_balabit_confusion",
+    "files": {
+      "png": "mouse_balabit_confusion.png",
+      "svg": "mouse_balabit_confusion.svg"
+    },
+    "sources": {
+      "mouse/mouse_metrics.json": "8bcf6e85ca573b8c964b7b3ea36098540d3eca78f59f918636e846c6d57a3ea1"
+    }
+  },
+  {
+    "caption": "Mean per-user EER per seed.",
+    "figure": "mouse_balabit_seed_sensitivity",
+    "files": {
+      "png": "mouse_balabit_seed_sensitivity.png",
+      "svg": "mouse_balabit_seed_sensitivity.svg"
+    },
+    "sources": {
+      "mouse/mouse_metrics.json": "8bcf6e85ca573b8c964b7b3ea36098540d3eca78f59f918636e846c6d57a3ea1"
+    }
+  },
+  {
+    "caption": "Termination outcome of every attack attempt against the deployed challenge-response (no attempt passed).",
+    "figure": "dynamic_pad_attack_outcomes",
+    "files": {
+      "png": "dynamic_pad_attack_outcomes.png",
+      "svg": "dynamic_pad_attack_outcomes.svg"
+    },
+    "sources": {
+      "dynamic_pad/dynamic_pad_attempts.csv": "ce965934b62810ece00ac802e4214eab883d519d554fe2f9c03bc2a85e1d3c6b",
+      "dynamic_pad/dynamic_pad_metrics.json": "6e91d49768adff910958ac4887842c0fea41feb6ad391ea9a5fc09689a21416a"
+    }
+  },
+  {
+    "caption": "Progress of attack attempts through the challenge stages.",
+    "figure": "dynamic_pad_attack_progress",
+    "files": {
+      "png": "dynamic_pad_attack_progress.png",
+      "svg": "dynamic_pad_attack_progress.svg"
+    },
+    "sources": {
+      "dynamic_pad/dynamic_pad_attempts.csv": "ce965934b62810ece00ac802e4214eab883d519d554fe2f9c03bc2a85e1d3c6b",
+      "dynamic_pad/dynamic_pad_metrics.json": "6e91d49768adff910958ac4887842c0fea41feb6ad391ea9a5fc09689a21416a"
+    }
+  },
+  {
+    "caption": "Per-frame server processing latency of the real liveness pipeline.",
+    "figure": "dynamic_pad_frame_latency",
+    "files": {
+      "png": "dynamic_pad_frame_latency.png",
+      "svg": "dynamic_pad_frame_latency.svg"
+    },
+    "sources": {
+      "dynamic_pad/dynamic_pad_frame_latency.csv": "e9e686df1a19f7abfb07316bbee64c053405b94211c9ca0865be92b38f2532d0",
+      "dynamic_pad/dynamic_pad_metrics.json": "6e91d49768adff910958ac4887842c0fea41feb6ad391ea9a5fc09689a21416a"
+    }
+  },
+  {
+    "caption": "Round-trip latency of the real Flask endpoints.",
+    "figure": "server_latency_endpoints",
+    "files": {
+      "png": "server_latency_endpoints.png",
+      "svg": "server_latency_endpoints.svg"
+    },
+    "sources": {
+      "server_latency/server_latency_metrics.json": "7c5adeb7413797d305ad44637441c4e0a92a93e80e43cc6687313a1c284a1777",
+      "server_latency/server_latency_requests.csv": "ba3c875527e885183f2e15b12150005206ea080237eca4100d46e15dbee958a2"
+    }
+  }
+]

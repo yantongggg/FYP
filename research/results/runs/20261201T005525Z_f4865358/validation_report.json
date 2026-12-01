@@ -1,0 +1,222 @@
+{
+  "checks": [
+    {
+      "check": "stage:backend_regression_tests",
+      "detail": "",
+      "pass": true
+    },
+    {
+      "check": "stage:backend_untouched",
+      "detail": "",
+      "pass": true
+    },
+    {
+      "check": "stage:dataset_integrity",
+      "detail": "",
+      "pass": true
+    },
+    {
+      "check": "stage:dynamic_pad",
+      "detail": "",
+      "pass": true
+    },
+    {
+      "check": "stage:face_lfw",
+      "detail": "",
+      "pass": true
+    },
+    {
+      "check": "stage:figures",
+      "detail": "",
+      "pass": true
+    },
+    {
+      "check": "stage:keystroke_cmu",
+      "detail": "",
+      "pass": true
+    },
+    {
+      "check": "stage:manuscript_metrics",
+      "detail": "",
+      "pass": true
+    },
+    {
+      "check": "stage:mouse_balabit",
+      "detail": "",
+      "pass": true
+    },
+    {
+      "check": "stage:pad_nuaa",
+      "detail": "",
+      "pass": true
+    },
+    {
+      "check": "stage:server_latency",
+      "detail": "",
+      "pass": true
+    },
+    {
+      "check": "dataset_hashes",
+      "detail": "",
+      "pass": true
+    },
+    {
+      "check": "dataset_counts",
+      "detail": "[]",
+      "pass": true
+    },
+    {
+      "check": "lfw_no_pairs_dropped",
+      "detail": "6000 rows",
+      "pass": true
+    },
+    {
+      "check": "lfw_eer_recomputed",
+      "detail": "0.02833333333333332 vs 0.02833333333333332",
+      "pass": true
+    },
+    {
+      "check": "lfw_fixed_far_frr_recomputed",
+      "detail": "",
+      "pass": true
+    },
+    {
+      "check": "lfw_cv_accuracy_recomputed",
+      "detail": "0.977 vs 0.977",
+      "pass": true
+    },
+    {
+      "check": "lfw_fta_retained_and_counted",
+      "detail": "",
+      "pass": true
+    },
+    {
+      "check": "cmu_no_rows_dropped",
+      "detail": "828750 rows",
+      "pass": true
+    },
+    {
+      "check": "cmu_mean_eer_recomputed:app_derived",
+      "detail": "",
+      "pass": true
+    },
+    {
+      "check": "cmu_mean_eer_recomputed:app_derived_single",
+      "detail": "",
+      "pass": true
+    },
+    {
+      "check": "cmu_mean_eer_recomputed:random_forest",
+      "detail": "",
+      "pass": true
+    },
+    {
+      "check": "cmu_mean_eer_recomputed:random_forest_seen_impostors",
+      "detail": "",
+      "pass": true
+    },
+    {
+      "check": "cmu_mean_eer_recomputed:scaled_manhattan",
+      "detail": "",
+      "pass": true
+    },
+    {
+      "check": "cmu_per_subject_eer_recomputed",
+      "detail": "max abs diff 0.0",
+      "pass": true
+    },
+    {
+      "check": "cmu_ablation_full_set_equals_main",
+      "detail": "",
+      "pass": true
+    },
+    {
+      "check": "nuaa_no_test_images_dropped",
+      "detail": "9123",
+      "pass": true
+    },
+    {
+      "check": "nuaa_apcer_bpcer_recomputed",
+      "detail": "",
+      "pass": true
+    },
+    {
+      "check": "nuaa_threshold_reproduced_from_dev_scores_only",
+      "detail": "-0.47513303 vs -0.47513303",
+      "pass": true
+    },
+    {
+      "check": "nuaa_dev_test_disjoint",
+      "detail": "",
+      "pass": true
+    },
+    {
+      "check": "mouse_no_rows_dropped",
+      "detail": "140000 vs 140000 (assumes equal windows per seed)",
+      "pass": true
+    },
+    {
+      "check": "mouse_per_user_eer_recomputed",
+      "detail": "max abs diff 0.0",
+      "pass": true
+    },
+    {
+      "check": "mouse_app_unit_analysis_recomputed",
+      "detail": "",
+      "pass": true
+    },
+    {
+      "check": "dynamic_pad_no_attempts_dropped",
+      "detail": "592",
+      "pass": true
+    },
+    {
+      "check": "dynamic_pad_apcer_recomputed",
+      "detail": "",
+      "pass": true
+    },
+    {
+      "check": "dynamic_pad_no_bona_fide_claimed",
+      "detail": "",
+      "pass": true
+    },
+    {
+      "check": "server_latency_recomputed",
+      "detail": "",
+      "pass": true
+    },
+    {
+      "check": "manuscript_source_hashes",
+      "detail": "",
+      "pass": true
+    },
+    {
+      "check": "blocked_experiments_reported",
+      "detail": "",
+      "pass": true
+    },
+    {
+      "check": "figures_exist_png_svg_and_sources_unchanged",
+      "detail": "31 figures",
+      "pass": true
+    },
+    {
+      "check": "figures_png_at_least_300dpi",
+      "detail": "[]",
+      "pass": true
+    },
+    {
+      "check": "backend_regression_tests_pass",
+      "detail": "64 tests",
+      "pass": true
+    },
+    {
+      "check": "research_test_suite",
+      "detail": "50 passed, 1 warning in 19.57s",
+      "pass": true
+    }
+  ],
+  "overall": "PASS",
+  "run_id": "20261201T005525Z_f4865358",
+  "validated_utc": "2026-12-01T01:03:44Z"
+}

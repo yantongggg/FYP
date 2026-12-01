@@ -1,0 +1,72 @@
+{
+ "registration/lfw_photo_still": {
+  "n_attempts": 60,
+  "apcer": 0.0,
+  "outcomes": {
+   "challenge_expired": 50,
+   "challenge_rejected_multiple_faces": 10
+  }
+ },
+ "registration/nuaa_print_sequence": {
+  "n_attempts": 118,
+  "apcer": 0.0,
+  "outcomes": {
+   "challenge_expired": 101,
+   "challenge_rejected_multiple_faces": 17
+  }
+ },
+ "registration/nuaa_print_still": {
+  "n_attempts": 118,
+  "apcer": 0.0,
+  "outcomes": {
+   "challenge_expired": 110,
+   "client_timeout": 2,
+   "challenge_rejected_multiple_faces": 6
+  }
+ },
+ "login/lfw_photo_still": {
+  "n_attempts": 60,
+  "apcer": 0.0,
+  "outcomes": {
+   "challenge_expired": 50,
+   "challenge_rejected_multiple_faces": 10
+  }
+ },
+ "login/nuaa_print_sequence": {
+  "n_attempts": 118,
+  "apcer": 0.0,
+  "outcomes": {
+   "challenge_expired": 101,
+   "challenge_rejected_multiple_faces": 17
+  }
+ },
+ "login/nuaa_print_still": {
+  "n_attempts": 118,
+  "apcer": 0.0,
+  "outcomes": {
+   "challenge_expired": 110,
+   "client_timeout": 2,
+   "challenge_rejected_multiple_faces": 6
+  }
+ }
+}
+/Users/<user>/Research/FYP-Research/research/.venv-backend/lib/python3.11/site-packages/face_recognition_models/__init__.py:7: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  from pkg_resources import resource_filename
+/Users/<user>/Research/FYP-Research/research/.venv-backend/lib/python3.11/site-packages/face_recognition_models/__init__.py:7: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  from pkg_resources import resource_filename
+/Users/<user>/Research/FYP-Research/research/.venv-backend/lib/python3.11/site-packages/face_recognition_models/__init__.py:7: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  from pkg_resources import resource_filename
+/Users/<user>/Research/FYP-Research/research/.venv-backend/lib/python3.11/site-packages/face_recognition_models/__init__.py:7: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  from pkg_resources import resource_filename
+/Users/<user>/Research/FYP-Research/research/.venv-backend/lib/python3.11/site-packages/face_recognition_models/__init__.py:7: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  from pkg_resources import resource_filename
+/Users/<user>/Research/FYP-Research/research/.venv-backend/lib/python3.11/site-packages/face_recognition_models/__init__.py:7: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  from pkg_resources import resource_filename
+/Users/<user>/Research/FYP-Research/research/.venv-backend/lib/python3.11/site-packages/face_recognition_models/__init__.py:7: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  from pkg_resources import resource_filename
+/Users/<user>/Research/FYP-Research/research/.venv-backend/lib/python3.11/site-packages/face_recognition_models/__init__.py:7: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  from pkg_resources import resource_filename
+/Users/<user>/Research/FYP-Research/research/.venv-backend/lib/python3.11/site-packages/face_recognition_models/__init__.py:7: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  from pkg_resources import resource_filename
+/Users/<user>/Research/FYP-Research/research/.venv-backend/lib/python3.11/site-packages/face_recognition_models/__init__.py:7: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  from pkg_resources import resource_filename

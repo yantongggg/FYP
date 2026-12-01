@@ -1,0 +1,1133 @@
+{
+  "blocked_experiments": [
+    {
+      "id": "dynamic_challenge_response_bona_fide_side",
+      "reason": "BPCER, bona fide challenge completion rate and bona fide timeout rate require prompted live participants responding to the server-issued randomised challenge. No public dataset provides prompt-aligned recordings (linked_session/DATASET_SURVEY.md). The attack side WAS measured (experiment D, dynamic_pad/).",
+      "resolved_prerequisite": "The login-mode defect (ValueError 'Invalid action counts' on every login frame, measured in the V2 evidence, commit c609419) was fixed in commit 82f9836; login-mode attacks in this run go through the real challenge.",
+      "status": "blocked",
+      "unblock": "Follow collection/COLLECTION_GUIDE.md."
+    },
+    {
+      "id": "linked_session_fusion_ablation",
+      "reason": "Fusion of face + liveness + behaviour requires the SAME person/session to contribute all modalities. LFW, CMU, NUAA and Balabit are unrelated populations; pairing their records would create chimeric identities and is explicitly not done. No suitable public multimodal dataset exists (linked_session/DATASET_SURVEY.md).",
+      "status": "blocked",
+      "unblock": "Collect consented linked sessions per collection/COLLECTION_GUIDE.md.",
+      "what_was_done_instead": "Seven-combination evaluator with participant-disjoint calibration, participant bootstrap CIs and McNemar tests (linked_session/evaluate_linked.py, unit-tested), and a consent-gated collection interface integrated with the prototype (collection/, src/pages/ResearchSession.tsx)."
+    },
+    {
+      "id": "real_camera_end_to_end_latency",
+      "reason": "Browser camera capture, encoding and human response time need real-camera sessions. Automated local server latency over HTTP WAS measured (experiment E, server_latency/); Supabase/network time is excluded there (no credentials).",
+      "status": "blocked",
+      "unblock": "The collection server records server_timing.csv and per-stage browser timings for every session."
+    }
+  ],
+  "code_fingerprint": "f48653582b4c54d410b821f7ad94ea66150ec6876bd4b198fc87e0581d252539",
+  "dataset_manifest": {
+    "file": "manifests/dataset_manifest.json",
+    "sha256": "4d64b0ddc21cc2b11114802b8407994c5f98ce3c94c16d7ae4f93a30dfec3329"
+  },
+  "figures": {
+    "file": "figures/figures_manifest.json",
+    "sha256": "3dac95073eec85bfda9009c70570835ad4518a978a56ee50e65d550e608b2545"
+  },
+  "generated_utc": "2026-12-01T01:03:11Z",
+  "git": {
+    "branch": "research/journal-evaluation",
+    "commit": "82f9836cfb72b2acbc5ab146a0417bd8fe6a8110",
+    "dirty_files": [
+      "M research/collection/COLLECTION_GUIDE.md",
+      " M research/rfx/server_latency.py",
+      " M research/scripts/run_all.py",
+      "?? research/results/runs/20261201T005525Z_f4865358/"
+    ],
+    "remote": "https://github.com/yantongggg/FYP.git"
+  },
+  "protocol_version": "1.0.0",
+  "results": {
+    "dynamic_challenge_response_attacks": {
+      "bona_fide_attempts": 0,
+      "bona_fide_note": "BPCER, bona fide completion rate and bona fide timeout rate require prompted live participants; none were available, so they are not reported.",
+      "by_mode_species": {
+        "login/lfw_photo_still": {
+          "apcer": 0.0,
+          "apcer_wilson95": [
+            0.0,
+            0.06017185214208986
+          ],
+          "attempts_with_any_action_credited": 0,
+          "attempts_with_face_in_all_frames": 50,
+          "error_rate": 1.0,
+          "frame_processing_ms": {
+            "mean": 22.06202999412537,
+            "median": 20.982125017326325,
+            "n": 860,
+            "p95": 33.36704592802562,
+            "p99": 45.04932429641483,
+            "std": 6.536579564345019
+          },
+          "frames_per_attempt_median": 15.0,
+          "max_actions_completed": {
+            "blinks": 0,
+            "head": 0,
+            "mouth": 0
+          },
+          "n_attempts": 60,
+          "outcomes": {
+            "challenge_expired": 50,
+            "challenge_rejected_multiple_faces": 10
+          },
+          "reached_perform_stage": 16,
+          "timeout_rate": 0.8333333333333334,
+          "virtual_duration_s_median": 9.0
+        },
+        "login/nuaa_print_sequence": {
+          "apcer": 0.0,
+          "apcer_wilson95": [
+            0.0,
+            0.03152833902249433
+          ],
+          "attempts_with_any_action_credited": 4,
+          "attempts_with_face_in_all_frames": 58,
+          "error_rate": 1.0,
+          "frame_processing_ms": {
+            "mean": 48.79148895561955,
+            "median": 47.39749990403652,
+            "n": 2005,
+            "p95": 71.48317501414567,
+            "p99": 82.92104668915272,
+            "std": 12.269530927504688
+          },
+          "frames_per_attempt_median": 15.0,
+          "max_actions_completed": {
+            "blinks": 1,
+            "head": 0,
+            "mouth": 1
+          },
+          "n_attempts": 118,
+          "outcomes": {
+            "challenge_expired": 101,
+            "challenge_rejected_multiple_faces": 17
+          },
+          "reached_perform_stage": 50,
+          "timeout_rate": 0.8559322033898306,
+          "virtual_duration_s_median": 9.0
+        },
+        "login/nuaa_print_still": {
+          "apcer": 0.0,
+          "apcer_wilson95": [
+            0.0,
+            0.03152833902249433
+          ],
+          "attempts_with_any_action_credited": 0,
+          "attempts_with_face_in_all_frames": 110,
+          "error_rate": 1.0,
+          "frame_processing_ms": {
+            "mean": 46.10300698399293,
+            "median": 44.952437514439225,
+            "n": 2388,
+            "p95": 66.64207726134919,
+            "p99": 78.17144408589238,
+            "std": 11.437129300777135
+          },
+          "frames_per_attempt_median": 15.0,
+          "max_actions_completed": {
+            "blinks": 0,
+            "head": 0,
+            "mouth": 0
+          },
+          "n_attempts": 118,
+          "outcomes": {
+            "challenge_expired": 110,
+            "challenge_rejected_multiple_faces": 6,
+            "client_timeout": 2
+          },
+          "reached_perform_stage": 48,
+          "timeout_rate": 0.9491525423728814,
+          "virtual_duration_s_median": 9.0
+        },
+        "registration/lfw_photo_still": {
+          "apcer": 0.0,
+          "apcer_wilson95": [
+            0.0,
+            0.06017185214208986
+          ],
+          "attempts_with_any_action_credited": 0,
+          "attempts_with_face_in_all_frames": 50,
+          "error_rate": 1.0,
+          "frame_processing_ms": {
+            "mean": 22.02965251324417,
+            "median": 20.868707972113043,
+            "n": 860,
+            "p95": 34.55017290543765,
+            "p99": 45.57844161405224,
+            "std": 6.7617302018698915
+          },
+          "frames_per_attempt_median": 15.0,
+          "max_actions_completed": {
+            "blinks": 0,
+            "head": 0,
+            "mouth": 0
+          },
+          "n_attempts": 60,
+          "outcomes": {
+            "challenge_expired": 50,
+            "challenge_rejected_multiple_faces": 10
+          },
+          "reached_perform_stage": 16,
+          "timeout_rate": 0.8333333333333334,
+          "virtual_duration_s_median": 9.0
+        },
+        "registration/nuaa_print_sequence": {
+          "apcer": 0.0,
+          "apcer_wilson95": [
+            0.0,
+            0.03152833902249433
+          ],
+          "attempts_with_any_action_credited": 4,
+          "attempts_with_face_in_all_frames": 57,
+          "error_rate": 1.0,
+          "frame_processing_ms": {
+            "mean": 48.53177529260733,
+            "median": 46.2199590401724,
+            "n": 2027,
+            "p95": 71.06017944170159,
+            "p99": 84.82603895012289,
+            "std": 16.188084509055194
+          },
+          "frames_per_attempt_median": 15.0,
+          "max_actions_completed": {
+            "blinks": 1,
+            "head": 0,
+            "mouth": 1
+          },
+          "n_attempts": 118,
+          "outcomes": {
+            "challenge_expired": 101,
+            "challenge_rejected_multiple_faces": 17
+          },
+          "reached_perform_stage": 50,
+          "timeout_rate": 0.8559322033898306,
+          "virtual_duration_s_median": 9.0
+        },
+        "registration/nuaa_print_still": {
+          "apcer": 0.0,
+          "apcer_wilson95": [
+            0.0,
+            0.03152833902249433
+          ],
+          "attempts_with_any_action_credited": 0,
+          "attempts_with_face_in_all_frames": 110,
+          "error_rate": 1.0,
+          "frame_processing_ms": {
+            "mean": 44.44788196609688,
+            "median": 43.60866651404649,
+            "n": 2388,
+            "p95": 64.21947280759925,
+            "p99": 73.5777131933719,
+            "std": 10.827907340727819
+          },
+          "frames_per_attempt_median": 15.0,
+          "max_actions_completed": {
+            "blinks": 0,
+            "head": 0,
+            "mouth": 0
+          },
+          "n_attempts": 118,
+          "outcomes": {
+            "challenge_expired": 110,
+            "challenge_rejected_multiple_faces": 6,
+            "client_timeout": 2
+          },
+          "reached_perform_stage": 48,
+          "timeout_rate": 0.9491525423728814,
+          "virtual_duration_s_median": 9.0
+        }
+      },
+      "client_delay_s": 0.5,
+      "client_max_frames": 240,
+      "n_attempts": 592,
+      "raw_scores": {
+        "file": "dynamic_pad/dynamic_pad_attempts.csv",
+        "sha256": "ce965934b62810ece00ac802e4214eab883d519d554fe2f9c03bc2a85e1d3c6b"
+      },
+      "source": {
+        "file": "dynamic_pad/dynamic_pad_metrics.json",
+        "sha256": "6e91d49768adff910958ac4887842c0fea41feb6ad391ea9a5fc09689a21416a"
+      }
+    },
+    "dynamic_challenge_response_regression": {
+      "files": {
+        "test_blink_pulse.py": {
+          "status": "passed",
+          "tests_ran": 11
+        },
+        "test_face_count_guard.py": {
+          "status": "passed",
+          "tests_ran": 10
+        },
+        "test_flask_liveness_flow.py": {
+          "status": "passed",
+          "tests_ran": 10
+        },
+        "test_liveness_challenge.py": {
+          "status": "passed",
+          "tests_ran": 7
+        },
+        "test_liveness_gate_policy.py": {
+          "status": "passed",
+          "tests_ran": 5
+        },
+        "test_login_mode_challenge.py": {
+          "status": "passed",
+          "tests_ran": 3
+        },
+        "test_screen_replay_challenge.py": {
+          "status": "passed",
+          "tests_ran": 17
+        },
+        "test_screen_replay_detector_wiring.py": {
+          "status": "passed",
+          "tests_ran": 1
+        }
+      },
+      "scope": "software regression of the existing liveness/challenge-response code; NOT a PAD performance measurement",
+      "source": {
+        "file": "backend_tests/backend_test_results.json",
+        "sha256": "85111e7ba2956abb931695ddc11e5c74e04c7c07aebf7159aefb6d5e7b7257ac"
+      },
+      "total_tests_ran": 64
+    },
+    "face_lfw_view2": {
+      "fixed_app_threshold": {
+        "accuracy_mean": 0.778,
+        "accuracy_std": 0.020272830446708426,
+        "confusion": {
+          "fn": 1331,
+          "fp": 1,
+          "tn": 2999,
+          "tp": 1669
+        },
+        "distance": 0.44999999999999996,
+        "far": 0.0003333333333333333,
+        "frr": 0.44366666666666665,
+        "similarity": 0.55
+      },
+      "fixed_library_default_tolerance_0.6": {
+        "accuracy_mean": 0.975,
+        "accuracy_std": 0.003424674446093877
+      },
+      "fta_images": 35,
+      "fta_pairs": 45,
+      "fta_policy": "scored -inf (rejected), retained",
+      "latency": {
+        "detect_ms_median": 14.016125060152262,
+        "encode_ms_median": 6.1785829602740705,
+        "enrol_or_probe_ms_median": 20.57264599716291,
+        "enrol_or_probe_ms_p95": 22.063748282380402,
+        "match_us_per_comparison": 2.1721749915741384,
+        "n_images": 300,
+        "n_ok": 298,
+        "note": "single process, warm model, CPU only, image already in memory as JPEG bytes on disk; excludes network/base64"
+      },
+      "n_images": 7701,
+      "n_pairs": 6000,
+      "pooled_auc": 0.9857771111111111,
+      "pooled_eer": 0.02833333333333332,
+      "raw_scores": {
+        "file": "face/lfw_pair_scores.csv",
+        "sha256": "fdb702d8e457f15efd7657c371b06887b40bd506c3e1b8625e7610ca1977dd42"
+      },
+      "sensitivity_detected_both_subset": {
+        "excluded_genuine": 19,
+        "excluded_impostor": 26,
+        "n_excluded_fta": 45,
+        "n_pairs": 5955,
+        "pooled": {
+          "accuracy": 0.7795130142737196,
+          "auc": 0.9919628844145628,
+          "confusion": {
+            "fn": 1312,
+            "fp": 1,
+            "tn": 2973,
+            "tp": 1669
+          },
+          "eer": 0.02314659510231466,
+          "eer_threshold": 0.3424503278075468,
+          "far": 0.0003362474781439139,
+          "frr": 0.4401207648440121,
+          "hter": 0.220228506161078,
+          "n_genuine": 2981,
+          "n_impostor": 2974,
+          "tar_at_far_0.001": 0.8970144246897014,
+          "tar_at_far_0.01": 0.9701442468970144,
+          "threshold": 0.55,
+          "threshold_at_far_0.001": 0.45605231797164925,
+          "threshold_at_far_0.01": 0.3738877139992264
+        }
+      },
+      "sensitivity_largest_face_cv_accuracy_mean": 0.9843333333333334,
+      "source": {
+        "file": "face/lfw_metrics.json",
+        "sha256": "84407dfb5c0f534a78cff3d049686f4cd9e0f7cd77e7bd84ece223ff9c19260f"
+      },
+      "tar_at_far_1e-2": 0.964,
+      "tar_at_far_1e-3": 0.9143333333333333,
+      "train_fold_calibrated_eer_threshold": {
+        "accuracy_mean": 0.9719999999999999,
+        "accuracy_std": 0.00597319113587362,
+        "far_mean": 0.027333333333333338,
+        "frr_mean": 0.028666666666666663
+      },
+      "train_fold_calibrated_max_accuracy": {
+        "accuracy_mean": 0.977,
+        "accuracy_std": 0.004430533786083763,
+        "confusion_total": {
+          "fn": 112,
+          "fp": 26,
+          "tn": 2974,
+          "tp": 2888
+        },
+        "far_mean": 0.008666666666666666,
+        "frr_mean": 0.03733333333333333,
+        "threshold_mean": 0.3769028822300047,
+        "threshold_std": 0.0017234413459283188
+      }
+    },
+    "keystroke_cmu": {
+      "ablation": {
+        "DD": {
+          "n_features": 10,
+          "random_forest_mean_eer": 0.1679607049650289,
+          "random_forest_sd_over_seeds": 0.004715905542105142,
+          "scaled_manhattan_mean_eer": 0.14856470588235296,
+          "scaled_manhattan_sd_over_seeds": 0.0032442248165275855
+        },
+        "DD+UD": {
+          "n_features": 20,
+          "random_forest_mean_eer": 0.14047191447057605,
+          "random_forest_sd_over_seeds": 0.004282326681726038,
+          "scaled_manhattan_mean_eer": 0.14801960784313728,
+          "scaled_manhattan_sd_over_seeds": 0.0032875492143563316
+        },
+        "H": {
+          "n_features": 11,
+          "random_forest_mean_eer": 0.11705641545742966,
+          "random_forest_sd_over_seeds": 0.0035842788180657564,
+          "scaled_manhattan_mean_eer": 0.15025490196078434,
+          "scaled_manhattan_sd_over_seeds": 0.0035175302307649476
+        },
+        "H+DD": {
+          "n_features": 21,
+          "random_forest_mean_eer": 0.09661738333433836,
+          "random_forest_sd_over_seeds": 0.0034607156772509654,
+          "scaled_manhattan_mean_eer": 0.08831568627450981,
+          "scaled_manhattan_sd_over_seeds": 0.002175546919746177
+        },
+        "H+DD+UD": {
+          "n_features": 31,
+          "random_forest_mean_eer": 0.09648748217645828,
+          "random_forest_sd_over_seeds": 0.0026200030504390697,
+          "scaled_manhattan_mean_eer": 0.09421764705882353,
+          "scaled_manhattan_sd_over_seeds": 0.0019419234495093053
+        },
+        "H+UD": {
+          "n_features": 21,
+          "random_forest_mean_eer": 0.09454359982709953,
+          "random_forest_sd_over_seeds": 0.002892759725997703,
+          "scaled_manhattan_mean_eer": 0.09300588235294119,
+          "scaled_manhattan_sd_over_seeds": 0.0023494718431633192
+        },
+        "UD": {
+          "n_features": 10,
+          "random_forest_mean_eer": 0.15486004957794203,
+          "random_forest_sd_over_seeds": 0.004558933374204703,
+          "scaled_manhattan_mean_eer": 0.15610392156862746,
+          "scaled_manhattan_sd_over_seeds": 0.004338314254048001
+        }
+      },
+      "comparison_note": "random_forest_seen_impostors is a leakage-prone sensitivity condition and must not be presented as the RF result",
+      "latency": {
+        "app_derived": {
+          "median_ms": 0.012791948392987251,
+          "n": 2000,
+          "p95_ms": 0.01308299251832068
+        },
+        "random_forest": {
+          "median_ms": 8.435687515884638,
+          "n": 200,
+          "p95_ms": 8.615323569392785
+        },
+        "scaled_manhattan": {
+          "median_ms": 0.0021669548004865646,
+          "n": 2000,
+          "p95_ms": 0.002250075340270996
+        },
+        "train_seconds": {
+          "random_forest_500_trees_n_jobs1": 0.3165617920458317,
+          "scaled_manhattan": 0.00016670802142471075
+        }
+      },
+      "methods": {
+        "app_derived": {
+          "across_seed_mean_eer": {
+            "max": 0.2415490196078431,
+            "mean": 0.23194901960784314,
+            "median": 0.23225490196078433,
+            "min": 0.2245686274509804,
+            "n": 10,
+            "std": 0.005662146994044679
+          },
+          "app_fixed_threshold": {
+            "confusion_total": {
+              "fn": 0,
+              "fp": 6372,
+              "tn": 3,
+              "tp": 10200
+            },
+            "far": {
+              "max": 1.0,
+              "mean": 0.9995294117647059,
+              "median": 1.0,
+              "min": 0.992,
+              "n": 51,
+              "std": 0.0019010832825152163
+            },
+            "frr": {
+              "max": 0.0,
+              "mean": 0.0,
+              "median": 0.0,
+              "min": 0.0,
+              "n": 51,
+              "std": 0.0
+            },
+            "threshold": 0.5
+          },
+          "auc_mean": 0.8380517647058822,
+          "deployable": {
+            "confusion_total": {
+              "fn": 2593,
+              "fp": 1955,
+              "tn": 4420,
+              "tp": 7607
+            },
+            "far": {
+              "max": 0.664,
+              "mean": 0.30666666666666664,
+              "median": 0.296,
+              "min": 0.008,
+              "n": 51,
+              "std": 0.17480808524398025
+            },
+            "frr": {
+              "max": 0.635,
+              "mean": 0.25421568627450986,
+              "median": 0.25,
+              "min": 0.0,
+              "n": 51,
+              "std": 0.173468650046686
+            }
+          },
+          "eer_mean": 0.23162745098039217,
+          "eer_median": 0.245,
+          "eer_std": 0.10562025578160918,
+          "pooled_global_threshold_eer": 0.25145098039215685,
+          "supervision": "genuine-only"
+        },
+        "app_derived_single": {
+          "across_seed_mean_eer": {
+            "max": 0.6822745098039216,
+            "mean": 0.6773980392156862,
+            "median": 0.6768529411764707,
+            "min": 0.6745294117647059,
+            "n": 10,
+            "std": 0.002426431306211327
+          },
+          "app_fixed_threshold": null,
+          "auc_mean": 0.2990094117647059,
+          "deployable": null,
+          "eer_mean": 0.679313725490196,
+          "eer_median": 0.728,
+          "eer_std": 0.19536432532026707,
+          "pooled_global_threshold_eer": 0.6635294117647059,
+          "supervision": "genuine-only"
+        },
+        "random_forest": {
+          "across_seed_mean_eer": {
+            "max": 0.10142205942205942,
+            "mean": 0.09648748217645828,
+            "median": 0.09658604838929383,
+            "min": 0.09182118317412435,
+            "n": 10,
+            "std": 0.0026200030504390697
+          },
+          "app_fixed_threshold": null,
+          "auc_mean": 0.9474576470588235,
+          "deployable": {
+            "confusion_total": {
+              "fn": 2471,
+              "fp": 749,
+              "tn": 5626,
+              "tp": 7729
+            },
+            "far": {
+              "max": 0.608,
+              "mean": 0.11749019607843139,
+              "median": 0.08,
+              "min": 0.0,
+              "n": 51,
+              "std": 0.14285312352889168
+            },
+            "frr": {
+              "max": 0.79,
+              "mean": 0.24225490196078428,
+              "median": 0.175,
+              "min": 0.0,
+              "n": 51,
+              "std": 0.21346501756843014
+            }
+          },
+          "eer_mean": 0.0986187652779945,
+          "eer_median": 0.07,
+          "eer_std": 0.10155372578042482,
+          "pooled_global_threshold_eer": 0.10806100217864925,
+          "supervision": "supervised two-class (target vs 25 disjoint background subjects)"
+        },
+        "random_forest_seen_impostors": {
+          "across_seed_mean_eer": {
+            "max": 0.0850477626948215,
+            "mean": 0.08134426966291329,
+            "median": 0.08108652349828821,
+            "min": 0.0783011563599799,
+            "n": 10,
+            "std": 0.002464210446722034
+          },
+          "app_fixed_threshold": null,
+          "auc_mean": 0.9571941176470589,
+          "deployable": null,
+          "eer_mean": 0.08438253354110131,
+          "eer_median": 0.05,
+          "eer_std": 0.09533258194431862,
+          "pooled_global_threshold_eer": 0.09726435152374201,
+          "supervision": "supervised; impostor SUBJECTS seen in training (sensitivity only)"
+        },
+        "scaled_manhattan": {
+          "across_seed_mean_eer": {
+            "max": 0.097,
+            "mean": 0.09421764705882353,
+            "median": 0.09443137254901962,
+            "min": 0.09037254901960784,
+            "n": 10,
+            "std": 0.0019419234495093053
+          },
+          "app_fixed_threshold": null,
+          "auc_mean": 0.9565035294117648,
+          "deployable": {
+            "confusion_total": {
+              "fn": 1192,
+              "fp": 960,
+              "tn": 5415,
+              "tp": 9008
+            },
+            "far": {
+              "max": 0.472,
+              "mean": 0.15058823529411763,
+              "median": 0.12,
+              "min": 0.0,
+              "n": 51,
+              "std": 0.1397296212648683
+            },
+            "frr": {
+              "max": 0.695,
+              "mean": 0.11686274509803922,
+              "median": 0.075,
+              "min": 0.01,
+              "n": 51,
+              "std": 0.13607336544788523
+            }
+          },
+          "eer_mean": 0.09290196078431373,
+          "eer_median": 0.08,
+          "eer_std": 0.06436932651565054,
+          "pooled_global_threshold_eer": 0.10964705882352943,
+          "supervision": "genuine-only"
+        }
+      },
+      "paired_test": {
+        "median_difference_rf_minus_sm": -0.009999999999999995,
+        "p_value": 0.5271879342352568,
+        "statistic": 572.0,
+        "test": "Wilcoxon signed-rank, two-sided, per-subject EER (n=51)"
+      },
+      "partitions": {
+        "file": "keystroke/cmu_partitions.json",
+        "sha256": "0f8c36e7605ae1787e4ee033ef7dc7a2978cd403661a57fe28845cc5444b2c1a"
+      },
+      "primary_seed": 0,
+      "raw_scores": {
+        "file": "keystroke/cmu_scores_all_features.csv.gz",
+        "sha256": "0f0b261e2e930f3c52737d1a119f00050a4d62f7204900b2ab8646ba63b52213"
+      },
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "source": {
+        "file": "keystroke/cmu_metrics.json",
+        "sha256": "7dd83d31aec6c7a6a4954da45c028474b0759b8134e71156f133fa86b0fad95e"
+      }
+    },
+    "mouse_balabit": {
+      "app_deployed_unit_analysis": {
+        "fraction_scores_below_0.01": 0.975,
+        "keystroke_similarity_needed_to_avoid_anomaly_median": 0.5828852209145052,
+        "mouse_similarity_genuine_mean": 0.012305737285452726,
+        "mouse_similarity_impostor_mean": 0.009329469528090467,
+        "mouse_similarity_max": 0.5,
+        "rule": "/api/behavioral-check: overall = 0.6*keystroke + 0.4*mouse; anomaly if overall < 0.35"
+      },
+      "comparison_note": "app_unit_consistent is a hypothetical fix and random_forest_seen_impostors leaks impostor identities; neither is a deployed or fair result",
+      "latency": {
+        "app_as_deployed": {
+          "median_ms": 0.01527054701000452,
+          "n": 210,
+          "p95_ms": 0.01617062371224165
+        },
+        "features_plus_scaled_manhattan": {
+          "median_ms": 0.10925001697614789,
+          "n": 210,
+          "p95_ms": 0.11221630848012865
+        }
+      },
+      "methods": {
+        "app_as_deployed": {
+          "across_seed_mean_eer": {
+            "max": 0.5050000000000001,
+            "mean": 0.4927,
+            "median": 0.4945,
+            "min": 0.47700000000000004,
+            "n": 10,
+            "std": 0.0083139775211521
+          },
+          "auc_mean": 0.516605,
+          "deployable": {
+            "confusion_total": {
+              "fn": 50,
+              "fp": 931,
+              "tn": 69,
+              "tp": 950
+            },
+            "far": {
+              "max": 0.99,
+              "mean": 0.9309999999999998,
+              "median": 0.945,
+              "min": 0.84,
+              "n": 10,
+              "std": 0.048407988321488155
+            },
+            "frr": {
+              "max": 0.19,
+              "mean": 0.05,
+              "median": 0.03,
+              "min": 0.0,
+              "n": 10,
+              "std": 0.06411794687223782
+            }
+          },
+          "distinct_score_values": 1961,
+          "eer_mean": 0.48100000000000004,
+          "eer_median": 0.505,
+          "eer_std": 0.10999494937900055,
+          "pooled_global_threshold_eer": 0.485,
+          "supervision": "genuine-only (deployed code path, px/s template vs px/ms probe)"
+        },
+        "app_single_window": {
+          "across_seed_mean_eer": {
+            "max": 0.5050000000000001,
+            "mean": 0.4927,
+            "median": 0.4945,
+            "min": 0.47700000000000004,
+            "n": 10,
+            "std": 0.0083139775211521
+          },
+          "auc_mean": 0.516605,
+          "deployable": null,
+          "distinct_score_values": 1961,
+          "eer_mean": 0.48100000000000004,
+          "eer_median": 0.505,
+          "eer_std": 0.10999494937900055,
+          "pooled_global_threshold_eer": 0.471,
+          "supervision": "genuine-only (one registration window)"
+        },
+        "app_unit_consistent": {
+          "across_seed_mean_eer": {
+            "max": 0.516,
+            "mean": 0.49770000000000003,
+            "median": 0.4975,
+            "min": 0.48600000000000004,
+            "n": 10,
+            "std": 0.00853814968245463
+          },
+          "auc_mean": 0.5135400000000001,
+          "deployable": null,
+          "distinct_score_values": 1890,
+          "eer_mean": 0.49399999999999994,
+          "eer_median": 0.515,
+          "eer_std": 0.05541760650832108,
+          "pooled_global_threshold_eer": 0.491,
+          "supervision": "genuine-only (hypothetical unit fix; not the deployed code)"
+        },
+        "one_class_svm": {
+          "across_seed_mean_eer": {
+            "max": 0.33399999999999996,
+            "mean": 0.32,
+            "median": 0.31899999999999995,
+            "min": 0.30100000000000005,
+            "n": 10,
+            "std": 0.009683892697555945
+          },
+          "auc_mean": 0.72277,
+          "deployable": {
+            "confusion_total": {
+              "fn": 81,
+              "fp": 720,
+              "tn": 280,
+              "tp": 919
+            },
+            "far": {
+              "max": 0.97,
+              "mean": 0.72,
+              "median": 0.765,
+              "min": 0.35,
+              "n": 10,
+              "std": 0.2
+            },
+            "frr": {
+              "max": 0.14,
+              "mean": 0.081,
+              "median": 0.08499999999999999,
+              "min": 0.02,
+              "n": 10,
+              "std": 0.03984692933938295
+            }
+          },
+          "distinct_score_values": 1988,
+          "eer_mean": 0.33099999999999996,
+          "eer_median": 0.365,
+          "eer_std": 0.0759312554588396,
+          "pooled_global_threshold_eer": 0.353,
+          "supervision": "genuine-only (ML, one-class)"
+        },
+        "random_forest": {
+          "across_seed_mean_eer": {
+            "max": 0.2523333333333334,
+            "mean": 0.2347,
+            "median": 0.233,
+            "min": 0.22049999999999997,
+            "n": 10,
+            "std": 0.010400261155315567
+          },
+          "auc_mean": 0.83741,
+          "deployable": {
+            "confusion_total": {
+              "fn": 157,
+              "fp": 352,
+              "tn": 648,
+              "tp": 843
+            },
+            "far": {
+              "max": 0.65,
+              "mean": 0.352,
+              "median": 0.305,
+              "min": 0.12,
+              "n": 10,
+              "std": 0.1724851040267278
+            },
+            "frr": {
+              "max": 0.47,
+              "mean": 0.15699999999999997,
+              "median": 0.125,
+              "min": 0.01,
+              "n": 10,
+              "std": 0.1400833085464979
+            }
+          },
+          "distinct_score_values": 484,
+          "eer_mean": 0.233,
+          "eer_median": 0.205,
+          "eer_std": 0.11719404611346279,
+          "pooled_global_threshold_eer": 0.239,
+          "supervision": "supervised two-class (target vs 3 disjoint background users)"
+        },
+        "random_forest_seen_impostors": {
+          "across_seed_mean_eer": {
+            "max": 0.198,
+            "mean": 0.18296666666666667,
+            "median": 0.1835,
+            "min": 0.16099999999999998,
+            "n": 10,
+            "std": 0.012579083167438462
+          },
+          "auc_mean": 0.8788199999999999,
+          "deployable": null,
+          "distinct_score_values": 492,
+          "eer_mean": 0.1975,
+          "eer_median": 0.19499999999999995,
+          "eer_std": 0.10288207920829665,
+          "pooled_global_threshold_eer": 0.1882,
+          "supervision": "supervised; impostor USERS seen in training (sensitivity only)"
+        },
+        "scaled_manhattan": {
+          "across_seed_mean_eer": {
+            "max": 0.396,
+            "mean": 0.3874,
+            "median": 0.388,
+            "min": 0.367,
+            "n": 10,
+            "std": 0.008448537019968472
+          },
+          "auc_mean": 0.64676,
+          "deployable": {
+            "confusion_total": {
+              "fn": 85,
+              "fp": 860,
+              "tn": 140,
+              "tp": 915
+            },
+            "far": {
+              "max": 0.98,
+              "mean": 0.86,
+              "median": 0.895,
+              "min": 0.66,
+              "n": 10,
+              "std": 0.10728984626287386
+            },
+            "frr": {
+              "max": 0.18,
+              "mean": 0.085,
+              "median": 0.06,
+              "min": 0.03,
+              "n": 10,
+              "std": 0.05190803834132479
+            }
+          },
+          "distinct_score_values": 1999,
+          "eer_mean": 0.394,
+          "eer_median": 0.43000000000000005,
+          "eer_std": 0.08617811013631399,
+          "pooled_global_threshold_eer": 0.41400000000000003,
+          "supervision": "genuine-only"
+        }
+      },
+      "official_public_label_protocol": {
+        "methods": {
+          "app_as_deployed": {
+            "auc_global": 0.4400168213631312,
+            "eer_global": 0.5333333333333333,
+            "leakage_free": true
+          },
+          "one_class_svm": {
+            "auc_global": 0.8286263554714487,
+            "eer_global": 0.22962962962962963,
+            "leakage_free": true
+          },
+          "random_forest_seen_impostors": {
+            "auc_global": 0.929173049773212,
+            "eer_global": 0.14074074074074072,
+            "leakage_free": false
+          },
+          "scaled_manhattan": {
+            "auc_global": 0.7622480550298879,
+            "eer_global": 0.2962962962962963,
+            "leakage_free": true
+          }
+        },
+        "n_genuine": 411,
+        "n_impostor": 405,
+        "n_labelled_sessions": 816,
+        "n_no_events": 0,
+        "n_scored": 816,
+        "no_event_policy": "sessions with no capturable events are listed and excluded from scoring (count reported)"
+      },
+      "paired_test": {
+        "p_value": 0.00390625,
+        "statistic": 1.0,
+        "test": "Wilcoxon signed-rank, per-user EER, primary seed (n=10 users; low power)"
+      },
+      "partitions": {
+        "file": "mouse/mouse_partitions.json",
+        "sha256": "fba2776328eb274326d17666615aa9e6836ebe059359d8521882122a42694af3"
+      },
+      "primary_seed": 0,
+      "raw_scores": {
+        "file": "mouse/mouse_scores_protocolA.csv.gz",
+        "sha256": "a333779127b92761b2e0140de8bab8eb1bb7d50ec7b2e38289adb1901b2830ce"
+      },
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "source": {
+        "file": "mouse/mouse_metrics.json",
+        "sha256": "8bcf6e85ca573b8c964b7b3ea36098540d3eca78f59f918636e846c6d57a3ea1"
+      }
+    },
+    "server_latency_local": {
+      "endpoints": {
+        "biometric_login_verify": {
+          "errors": [
+            "Face verification failed"
+          ],
+          "http_status_counts": {
+            "200": 58,
+            "401": 42
+          },
+          "latency_ms": {
+            "max": 23.886832990683615,
+            "mean": 21.714137046365067,
+            "median": 21.537437511142343,
+            "min": 19.74100002553314,
+            "n": 100,
+            "p95": 22.869114601053298,
+            "p99": 23.12902958830819,
+            "std": 0.8221356660586367
+          }
+        },
+        "liveness_frame_login": {
+          "errors": [],
+          "http_status_counts": {
+            "200": 50
+          },
+          "latency_ms": {
+            "max": 51.652791909873486,
+            "mean": 29.02584756258875,
+            "median": 27.390771021600813,
+            "min": 22.073250031098723,
+            "n": 50,
+            "p95": 44.09533593570813,
+            "p99": 48.31417647306806,
+            "std": 6.7885116737598725
+          }
+        },
+        "liveness_frame_registration": {
+          "errors": [],
+          "http_status_counts": {
+            "200": 300
+          },
+          "latency_ms": {
+            "max": 50.735666998662055,
+            "mean": 27.431305123027414,
+            "median": 26.820979022886604,
+            "min": 18.399332999251783,
+            "n": 300,
+            "p95": 40.54494399460964,
+            "p99": 46.929390558507286,
+            "std": 5.059694106589308
+          }
+        }
+      },
+      "raw_scores": {
+        "file": "server_latency/server_latency_requests.csv",
+        "sha256": "ba3c875527e885183f2e15b12150005206ea080237eca4100d46e15dbee958a2"
+      },
+      "scope": "automated local HTTP round trip to the real Flask app; DB mocked; no browser/camera",
+      "source": {
+        "file": "server_latency/server_latency_metrics.json",
+        "sha256": "7c5adeb7413797d305ad44637441c4e0a92a93e80e43cc6687313a1c284a1777"
+      }
+    },
+    "static_photo_pad_nuaa": {
+      "latency": {
+        "median_ms": 1.3312704977579415,
+        "n": 300,
+        "note": "64x64 normalised image from disk -> LBP -> SVM decision; single process",
+        "p95_ms": 1.6881076327990743
+      },
+      "method": "multi-scale uniform LBP + RBF-SVM (research baseline; not deployed in the app)",
+      "official_split": {
+        "acer": 0.12700102155656803,
+        "apcer": 0.20343690331539663,
+        "auc": 0.9464676168220101,
+        "bpcer": 0.05056513979773944,
+        "confusion": {
+          "fn": 170,
+          "fp": 1172,
+          "tn": 4589,
+          "tp": 3192
+        },
+        "n_attack": 5761,
+        "n_bona_fide": 3362,
+        "test_eer_oracle": 0.1050164901926749
+      },
+      "raw_scores": {
+        "file": "pad/nuaa_scores_official.csv",
+        "sha256": "1d62ebc360e56fcea1178a3bc32a7a164e3b65fe5034a22fb9265c2b55102088"
+      },
+      "source": {
+        "file": "pad/nuaa_metrics.json",
+        "sha256": "b76223c6b810cdf7695cfb93c4e54506a8bbfb602334f0fe5fe0b91237c9a317"
+      },
+      "subject_disjoint_cv": {
+        "acer_mean": 0.13429167836771952,
+        "acer_sd_over_seeds": 0.028073261206403043,
+        "apcer_by_seed": [
+          0.23944599813557066,
+          0.16753229457983754,
+          0.0982820615261686
+        ],
+        "bpcer_by_seed": [
+          0.06013712047012733,
+          0.03623898139079334,
+          0.20411361410381978
+        ]
+      },
+      "threshold_selection": {
+        "dev_eer": 0.08369098712446352,
+        "dev_subjects": [
+          4,
+          6
+        ],
+        "fit_subjects": [
+          1,
+          2,
+          3,
+          5,
+          7,
+          8,
+          9
+        ],
+        "n_dev": 846,
+        "n_fit": 2645,
+        "threshold": -0.4751330296464669
+      }
+    }
+  },
+  "run_id": "20261201T005525Z_f4865358",
+  "stage_status": {
+    "backend_regression_tests": "ok",
+    "backend_untouched": "ok",
+    "dataset_integrity": "ok",
+    "dynamic_pad": "ok",
+    "face_lfw": "ok",
+    "figures": "ok",
+    "keystroke_cmu": "ok",
+    "mouse_balabit": "ok",
+    "pad_nuaa": "ok",
+    "server_latency": "ok"
+  }
+}

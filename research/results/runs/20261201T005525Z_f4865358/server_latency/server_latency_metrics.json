@@ -1,0 +1,58 @@
+{
+  "endpoints": {
+    "biometric_login_verify": {
+      "errors": [
+        "Face verification failed"
+      ],
+      "http_status_counts": {
+        "200": 58,
+        "401": 42
+      },
+      "latency_ms": {
+        "max": 23.886832990683615,
+        "mean": 21.714137046365067,
+        "median": 21.537437511142343,
+        "min": 19.74100002553314,
+        "n": 100,
+        "p95": 22.869114601053298,
+        "p99": 23.12902958830819,
+        "std": 0.8221356660586367
+      }
+    },
+    "liveness_frame_login": {
+      "errors": [],
+      "http_status_counts": {
+        "200": 50
+      },
+      "latency_ms": {
+        "max": 51.652791909873486,
+        "mean": 29.02584756258875,
+        "median": 27.390771021600813,
+        "min": 22.073250031098723,
+        "n": 50,
+        "p95": 44.09533593570813,
+        "p99": 48.31417647306806,
+        "std": 6.7885116737598725
+      }
+    },
+    "liveness_frame_registration": {
+      "errors": [],
+      "http_status_counts": {
+        "200": 300
+      },
+      "latency_ms": {
+        "max": 50.735666998662055,
+        "mean": 27.431305123027414,
+        "median": 26.820979022886604,
+        "min": 18.399332999251783,
+        "n": 300,
+        "p95": 40.54494399460964,
+        "p99": 46.929390558507286,
+        "std": 5.059694106589308
+      }
+    }
+  },
+  "experiment": "E_server_end_to_end_latency_local",
+  "protocol_doc": "Experiment E: automated local end-to-end SERVER latency of the real Flask app.\n\nRuns in the BACKEND virtualenv.  A child process imports backend/app.py\nunchanged and serves it with werkzeug on 127.0.0.1; the parent process is an\nHTTP client that sends the same JSON the React frontend sends (base64 data-URL\nJPEG frames) and measures wall-clock round-trip time per request.\n\nReal components: HTTP + JSON, base64 decode, OpenCV decode, MTCNN, dlib\nlandmarks, challenge logic, dlib 128-D face encoding and matching.\nReplaced (no credentials / no external service): Supabase reads are answered by\nan in-memory table holding an enrolment embedding computed from a real LFW\nimage of the same identity; audit/storage writes are no-ops.  Database and\ninternet latency are therefore NOT included.\nHarness-only route /__harness/issue (added at runtime in the child, not in the\napp source) issues a login challenge and, for the face-verification benchmark,\nmarks liveness complete, because completing the randomised challenge needs a\nlive, prompted person.  Login-mode frames are timed with fresh challenges\n(each request starts a new liveness session).\nBrowser capture/encoding and camera latency are NOT measured here.\nEvery registration-mode frame is sent with reset_counters=True so that each request runs the\nfull detection pipeline instead of short-circuiting on a terminated session.",
+  "warmup_requests_excluded_per_endpoint": 5
+}

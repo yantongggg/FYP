@@ -1,0 +1,1026 @@
+{
+  "app_deployed_unit_analysis": {
+    "fraction_scores_below_0.01": 0.975,
+    "keystroke_similarity_needed_to_avoid_anomaly_median": 0.5828852209145052,
+    "mouse_similarity_genuine_mean": 0.012305737285452726,
+    "mouse_similarity_impostor_mean": 0.009329469528090467,
+    "mouse_similarity_max": 0.5,
+    "rule": "/api/behavioral-check: overall = 0.6*keystroke + 0.4*mouse; anomaly if overall < 0.35"
+  },
+  "corpus": {
+    "user12": {
+      "session_2144641057": {
+        "enrol_windows": 265,
+        "monitoring_windows": 159,
+        "raw_rows": 29207
+      },
+      "session_5265929106": {
+        "enrol_windows": 292,
+        "monitoring_windows": 177,
+        "raw_rows": 31094
+      },
+      "session_5815391283": {
+        "enrol_windows": 446,
+        "monitoring_windows": 268,
+        "raw_rows": 46628
+      },
+      "session_7409188284": {
+        "enrol_windows": 215,
+        "monitoring_windows": 140,
+        "raw_rows": 31724
+      },
+      "session_8872593360": {
+        "enrol_windows": 284,
+        "monitoring_windows": 176,
+        "raw_rows": 32372
+      },
+      "session_9031593624": {
+        "enrol_windows": 368,
+        "monitoring_windows": 222,
+        "raw_rows": 38570
+      },
+      "session_9838420452": {
+        "enrol_windows": 271,
+        "monitoring_windows": 164,
+        "raw_rows": 28493
+      }
+    },
+    "user15": {
+      "session_0205904470": {
+        "enrol_windows": 153,
+        "monitoring_windows": 95,
+        "raw_rows": 16030
+      },
+      "session_1366248436": {
+        "enrol_windows": 271,
+        "monitoring_windows": 167,
+        "raw_rows": 28183
+      },
+      "session_5657866014": {
+        "enrol_windows": 156,
+        "monitoring_windows": 96,
+        "raw_rows": 15865
+      },
+      "session_6715291950": {
+        "enrol_windows": 404,
+        "monitoring_windows": 240,
+        "raw_rows": 41722
+      },
+      "session_8694009379": {
+        "enrol_windows": 211,
+        "monitoring_windows": 124,
+        "raw_rows": 21909
+      },
+      "session_8848361933": {
+        "enrol_windows": 157,
+        "monitoring_windows": 92,
+        "raw_rows": 16755
+      }
+    },
+    "user16": {
+      "session_0735651357": {
+        "enrol_windows": 462,
+        "monitoring_windows": 278,
+        "raw_rows": 50544
+      },
+      "session_1607878631": {
+        "enrol_windows": 324,
+        "monitoring_windows": 201,
+        "raw_rows": 35594
+      },
+      "session_1658051584": {
+        "enrol_windows": 325,
+        "monitoring_windows": 192,
+        "raw_rows": 35292
+      },
+      "session_3012944488": {
+        "enrol_windows": 371,
+        "monitoring_windows": 244,
+        "raw_rows": 43641
+      },
+      "session_5398005306": {
+        "enrol_windows": 306,
+        "monitoring_windows": 182,
+        "raw_rows": 34667
+      },
+      "session_6961018175": {
+        "enrol_windows": 247,
+        "monitoring_windows": 150,
+        "raw_rows": 26775
+      }
+    },
+    "user20": {
+      "session_0214655159": {
+        "enrol_windows": 107,
+        "monitoring_windows": 55,
+        "raw_rows": 35497
+      },
+      "session_0764157160": {
+        "enrol_windows": 167,
+        "monitoring_windows": 66,
+        "raw_rows": 54819
+      },
+      "session_2372891077": {
+        "enrol_windows": 122,
+        "monitoring_windows": 254,
+        "raw_rows": 59585
+      },
+      "session_3767642011": {
+        "enrol_windows": 94,
+        "monitoring_windows": 49,
+        "raw_rows": 31371
+      },
+      "session_7888368102": {
+        "enrol_windows": 86,
+        "monitoring_windows": 73,
+        "raw_rows": 31116
+      },
+      "session_9673196280": {
+        "enrol_windows": 363,
+        "monitoring_windows": 217,
+        "raw_rows": 38462
+      },
+      "session_9818121880": {
+        "enrol_windows": 90,
+        "monitoring_windows": 127,
+        "raw_rows": 38784
+      }
+    },
+    "user21": {
+      "session_0347800921": {
+        "enrol_windows": 140,
+        "monitoring_windows": 84,
+        "raw_rows": 15490
+      },
+      "session_0639882460": {
+        "enrol_windows": 154,
+        "monitoring_windows": 91,
+        "raw_rows": 16634
+      },
+      "session_5306911480": {
+        "enrol_windows": 189,
+        "monitoring_windows": 116,
+        "raw_rows": 20161
+      },
+      "session_6886360376": {
+        "enrol_windows": 144,
+        "monitoring_windows": 86,
+        "raw_rows": 15379
+      },
+      "session_7001496014": {
+        "enrol_windows": 157,
+        "monitoring_windows": 94,
+        "raw_rows": 16361
+      },
+      "session_7767882493": {
+        "enrol_windows": 138,
+        "monitoring_windows": 82,
+        "raw_rows": 14440
+      },
+      "session_8505229187": {
+        "enrol_windows": 184,
+        "monitoring_windows": 111,
+        "raw_rows": 19979
+      }
+    },
+    "user23": {
+      "session_0405064924": {
+        "enrol_windows": 191,
+        "monitoring_windows": 113,
+        "raw_rows": 20364
+      },
+      "session_1123244103": {
+        "enrol_windows": 177,
+        "monitoring_windows": 104,
+        "raw_rows": 20116
+      },
+      "session_2080551697": {
+        "enrol_windows": 156,
+        "monitoring_windows": 91,
+        "raw_rows": 16212
+      },
+      "session_3195683016": {
+        "enrol_windows": 156,
+        "monitoring_windows": 92,
+        "raw_rows": 16179
+      },
+      "session_7336984763": {
+        "enrol_windows": 175,
+        "monitoring_windows": 103,
+        "raw_rows": 17879
+      },
+      "session_9962419470": {
+        "enrol_windows": 254,
+        "monitoring_windows": 147,
+        "raw_rows": 27090
+      }
+    },
+    "user29": {
+      "session_0595774526": {
+        "enrol_windows": 129,
+        "monitoring_windows": 77,
+        "raw_rows": 13633
+      },
+      "session_2786719181": {
+        "enrol_windows": 90,
+        "monitoring_windows": 56,
+        "raw_rows": 12727
+      },
+      "session_3135434116": {
+        "enrol_windows": 135,
+        "monitoring_windows": 77,
+        "raw_rows": 14494
+      },
+      "session_3424156599": {
+        "enrol_windows": 220,
+        "monitoring_windows": 136,
+        "raw_rows": 30769
+      },
+      "session_4384625557": {
+        "enrol_windows": 119,
+        "monitoring_windows": 82,
+        "raw_rows": 17010
+      },
+      "session_5396497934": {
+        "enrol_windows": 122,
+        "monitoring_windows": 70,
+        "raw_rows": 12707
+      },
+      "session_8617964668": {
+        "enrol_windows": 152,
+        "monitoring_windows": 95,
+        "raw_rows": 21659
+      }
+    },
+    "user35": {
+      "session_1909471574": {
+        "enrol_windows": 204,
+        "monitoring_windows": 117,
+        "raw_rows": 22044
+      },
+      "session_3412209090": {
+        "enrol_windows": 194,
+        "monitoring_windows": 113,
+        "raw_rows": 20337
+      },
+      "session_5394017914": {
+        "enrol_windows": 150,
+        "monitoring_windows": 87,
+        "raw_rows": 15990
+      },
+      "session_6509784211": {
+        "enrol_windows": 180,
+        "monitoring_windows": 108,
+        "raw_rows": 18549
+      },
+      "session_6820312264": {
+        "enrol_windows": 169,
+        "monitoring_windows": 99,
+        "raw_rows": 17154
+      }
+    },
+    "user7": {
+      "session_0041905381": {
+        "enrol_windows": 245,
+        "monitoring_windows": 131,
+        "raw_rows": 81802
+      },
+      "session_1060325796": {
+        "enrol_windows": 132,
+        "monitoring_windows": 59,
+        "raw_rows": 42778
+      },
+      "session_3320405034": {
+        "enrol_windows": 199,
+        "monitoring_windows": 128,
+        "raw_rows": 68923
+      },
+      "session_3826583375": {
+        "enrol_windows": 174,
+        "monitoring_windows": 95,
+        "raw_rows": 58443
+      },
+      "session_6668463071": {
+        "enrol_windows": 161,
+        "monitoring_windows": 90,
+        "raw_rows": 53160
+      },
+      "session_8961330453": {
+        "enrol_windows": 144,
+        "monitoring_windows": 66,
+        "raw_rows": 47481
+      },
+      "session_9017095287": {
+        "enrol_windows": 203,
+        "monitoring_windows": 98,
+        "raw_rows": 66786
+      }
+    },
+    "user9": {
+      "session_0335985747": {
+        "enrol_windows": 87,
+        "monitoring_windows": 49,
+        "raw_rows": 53830
+      },
+      "session_3390119815": {
+        "enrol_windows": 91,
+        "monitoring_windows": 63,
+        "raw_rows": 57450
+      },
+      "session_3879637058": {
+        "enrol_windows": 117,
+        "monitoring_windows": 79,
+        "raw_rows": 71765
+      },
+      "session_4373781904": {
+        "enrol_windows": 92,
+        "monitoring_windows": 52,
+        "raw_rows": 56209
+      },
+      "session_5155383252": {
+        "enrol_windows": 96,
+        "monitoring_windows": 50,
+        "raw_rows": 59104
+      },
+      "session_7285432516": {
+        "enrol_windows": 95,
+        "monitoring_windows": 53,
+        "raw_rows": 56104
+      },
+      "session_8764610836": {
+        "enrol_windows": 89,
+        "monitoring_windows": 54,
+        "raw_rows": 55946
+      }
+    }
+  },
+  "experiment": "M_balabit_mouse_dynamics",
+  "latency": {
+    "app_as_deployed": {
+      "median_ms": 0.01527054701000452,
+      "n": 210,
+      "p95_ms": 0.01617062371224165
+    },
+    "features_plus_scaled_manhattan": {
+      "median_ms": 0.10925001697614789,
+      "n": 210,
+      "p95_ms": 0.11221630848012865
+    }
+  },
+  "n_test_windows_per_target": {
+    "user12": 200,
+    "user15": 200,
+    "user16": 200,
+    "user20": 200,
+    "user21": 200,
+    "user23": 200,
+    "user29": 200,
+    "user35": 200,
+    "user7": 200,
+    "user9": 200
+  },
+  "official_public_label_protocol": {
+    "methods": {
+      "app_as_deployed": {
+        "auc_global": 0.4400168213631312,
+        "eer_global": 0.5333333333333333,
+        "leakage_free": true
+      },
+      "one_class_svm": {
+        "auc_global": 0.8286263554714487,
+        "eer_global": 0.22962962962962963,
+        "leakage_free": true
+      },
+      "random_forest_seen_impostors": {
+        "auc_global": 0.929173049773212,
+        "eer_global": 0.14074074074074072,
+        "leakage_free": false
+      },
+      "scaled_manhattan": {
+        "auc_global": 0.7622480550298879,
+        "eer_global": 0.2962962962962963,
+        "leakage_free": true
+      }
+    },
+    "n_genuine": 411,
+    "n_impostor": 405,
+    "n_labelled_sessions": 816,
+    "n_no_events": 0,
+    "n_scored": 816,
+    "no_event_policy": "sessions with no capturable events are listed and excluded from scoring (count reported)"
+  },
+  "paired_test_rf_vs_scaled_manhattan": {
+    "p_value": 0.00390625,
+    "statistic": 1.0,
+    "test": "Wilcoxon signed-rank, per-user EER, primary seed (n=10 users; low power)"
+  },
+  "primary": {
+    "app_as_deployed": {
+      "auc": {
+        "max": 0.7657,
+        "mean": 0.516605,
+        "median": 0.47885,
+        "min": 0.3499,
+        "n": 10,
+        "std": 0.14194843048328032
+      },
+      "deployable": {
+        "confusion_total": {
+          "fn": 50,
+          "fp": 931,
+          "tn": 69,
+          "tp": 950
+        },
+        "far": {
+          "max": 0.99,
+          "mean": 0.9309999999999998,
+          "median": 0.945,
+          "min": 0.84,
+          "n": 10,
+          "std": 0.048407988321488155
+        },
+        "frr": {
+          "max": 0.19,
+          "mean": 0.05,
+          "median": 0.03,
+          "min": 0.0,
+          "n": 10,
+          "std": 0.06411794687223782
+        }
+      },
+      "distinct_score_values": 1961,
+      "eer": {
+        "max": 0.63,
+        "mean": 0.48100000000000004,
+        "median": 0.505,
+        "min": 0.28,
+        "n": 10,
+        "std": 0.10999494937900055
+      },
+      "eer_per_user": {
+        "user12": 0.53,
+        "user15": 0.28,
+        "user16": 0.38,
+        "user20": 0.48,
+        "user21": 0.55,
+        "user23": 0.63,
+        "user29": 0.48,
+        "user35": 0.5900000000000001,
+        "user7": 0.36,
+        "user9": 0.53
+      },
+      "pooled_global": {
+        "auc": 0.5198015,
+        "eer": 0.485,
+        "eer_threshold": 0.0006723940870512202,
+        "n_genuine": 1000,
+        "n_impostor": 1000,
+        "tar_at_far_0.001": 0.0,
+        "tar_at_far_0.01": 0.0,
+        "threshold_at_far_0.001": Infinity,
+        "threshold_at_far_0.01": Infinity
+      },
+      "score_range": [
+        9.109143835450695e-05,
+        0.5
+      ],
+      "supervision": "genuine-only (deployed code path, px/s template vs px/ms probe)"
+    },
+    "app_single_window": {
+      "auc": {
+        "max": 0.7657,
+        "mean": 0.516605,
+        "median": 0.47885,
+        "min": 0.3499,
+        "n": 10,
+        "std": 0.14194843048328032
+      },
+      "distinct_score_values": 1961,
+      "eer": {
+        "max": 0.63,
+        "mean": 0.48100000000000004,
+        "median": 0.505,
+        "min": 0.28,
+        "n": 10,
+        "std": 0.10999494937900055
+      },
+      "eer_per_user": {
+        "user12": 0.53,
+        "user15": 0.28,
+        "user16": 0.38,
+        "user20": 0.48,
+        "user21": 0.55,
+        "user23": 0.63,
+        "user29": 0.48,
+        "user35": 0.5900000000000001,
+        "user7": 0.36,
+        "user9": 0.53
+      },
+      "pooled_global": {
+        "auc": 0.5117135,
+        "eer": 0.471,
+        "eer_threshold": 0.0005160778956541101,
+        "n_genuine": 1000,
+        "n_impostor": 1000,
+        "tar_at_far_0.001": 0.0,
+        "tar_at_far_0.01": 0.0,
+        "threshold_at_far_0.001": Infinity,
+        "threshold_at_far_0.01": Infinity
+      },
+      "score_range": [
+        1.3901357134527004e-05,
+        0.5
+      ],
+      "supervision": "genuine-only (one registration window)"
+    },
+    "app_unit_consistent": {
+      "auc": {
+        "max": 0.63325,
+        "mean": 0.5135400000000001,
+        "median": 0.49865000000000004,
+        "min": 0.4373,
+        "n": 10,
+        "std": 0.06320811217276183
+      },
+      "distinct_score_values": 1890,
+      "eer": {
+        "max": 0.56,
+        "mean": 0.49399999999999994,
+        "median": 0.515,
+        "min": 0.4,
+        "n": 10,
+        "std": 0.05541760650832108
+      },
+      "eer_per_user": {
+        "user12": 0.49,
+        "user15": 0.51,
+        "user16": 0.56,
+        "user20": 0.55,
+        "user21": 0.44,
+        "user23": 0.4,
+        "user29": 0.53,
+        "user35": 0.52,
+        "user7": 0.42000000000000004,
+        "user9": 0.52
+      },
+      "pooled_global": {
+        "auc": 0.5168705,
+        "eer": 0.491,
+        "eer_threshold": 0.6725346376736505,
+        "n_genuine": 1000,
+        "n_impostor": 1000,
+        "tar_at_far_0.001": 0.0020000000000000018,
+        "tar_at_far_0.01": 0.013000000000000012,
+        "threshold_at_far_0.001": 0.9994170832973844,
+        "threshold_at_far_0.01": 0.9931519300169401
+      },
+      "score_range": [
+        0.0,
+        0.9999716994678717
+      ],
+      "supervision": "genuine-only (hypothetical unit fix; not the deployed code)"
+    },
+    "one_class_svm": {
+      "auc": {
+        "max": 0.8344,
+        "mean": 0.72277,
+        "median": 0.71115,
+        "min": 0.6031,
+        "n": 10,
+        "std": 0.09955418457637362
+      },
+      "deployable": {
+        "confusion_total": {
+          "fn": 81,
+          "fp": 720,
+          "tn": 280,
+          "tp": 919
+        },
+        "far": {
+          "max": 0.97,
+          "mean": 0.72,
+          "median": 0.765,
+          "min": 0.35,
+          "n": 10,
+          "std": 0.2
+        },
+        "frr": {
+          "max": 0.14,
+          "mean": 0.081,
+          "median": 0.08499999999999999,
+          "min": 0.02,
+          "n": 10,
+          "std": 0.03984692933938295
+        }
+      },
+      "distinct_score_values": 1988,
+      "eer": {
+        "max": 0.42000000000000004,
+        "mean": 0.33099999999999996,
+        "median": 0.365,
+        "min": 0.24,
+        "n": 10,
+        "std": 0.0759312554588396
+      },
+      "eer_per_user": {
+        "user12": 0.25,
+        "user15": 0.37,
+        "user16": 0.42000000000000004,
+        "user20": 0.4,
+        "user21": 0.25,
+        "user23": 0.24,
+        "user29": 0.38,
+        "user35": 0.4,
+        "user7": 0.36,
+        "user9": 0.24
+      },
+      "pooled_global": {
+        "auc": 0.700017,
+        "eer": 0.353,
+        "eer_threshold": 0.3340551317724785,
+        "n_genuine": 1000,
+        "n_impostor": 1000,
+        "tar_at_far_0.001": 0.008000000000000007,
+        "tar_at_far_0.01": 0.02200000000000002,
+        "threshold_at_far_0.001": 1.9992880187649096,
+        "threshold_at_far_0.01": 1.6025780311917446
+      },
+      "score_range": [
+        -5.988959485774287,
+        2.3607819289741787
+      ],
+      "supervision": "genuine-only (ML, one-class)"
+    },
+    "random_forest": {
+      "auc": {
+        "max": 0.96565,
+        "mean": 0.83741,
+        "median": 0.8834249999999999,
+        "min": 0.61725,
+        "n": 10,
+        "std": 0.11987013528537177
+      },
+      "deployable": {
+        "confusion_total": {
+          "fn": 157,
+          "fp": 352,
+          "tn": 648,
+          "tp": 843
+        },
+        "far": {
+          "max": 0.65,
+          "mean": 0.352,
+          "median": 0.305,
+          "min": 0.12,
+          "n": 10,
+          "std": 0.1724851040267278
+        },
+        "frr": {
+          "max": 0.47,
+          "mean": 0.15699999999999997,
+          "median": 0.125,
+          "min": 0.01,
+          "n": 10,
+          "std": 0.1400833085464979
+        }
+      },
+      "distinct_score_values": 484,
+      "eer": {
+        "max": 0.44999999999999996,
+        "mean": 0.233,
+        "median": 0.205,
+        "min": 0.06999999999999998,
+        "n": 10,
+        "std": 0.11719404611346279
+      },
+      "eer_per_user": {
+        "user12": 0.19,
+        "user15": 0.15,
+        "user16": 0.29,
+        "user20": 0.44999999999999996,
+        "user21": 0.14,
+        "user23": 0.21999999999999997,
+        "user29": 0.28,
+        "user35": 0.38,
+        "user7": 0.06999999999999998,
+        "user9": 0.16
+      },
+      "pooled_global": {
+        "auc": 0.8340095,
+        "eer": 0.239,
+        "eer_threshold": 0.606,
+        "n_genuine": 1000,
+        "n_impostor": 1000,
+        "tar_at_far_0.001": 0.018000000000000016,
+        "tar_at_far_0.01": 0.14600000000000002,
+        "threshold_at_far_0.001": 1.0,
+        "threshold_at_far_0.01": 0.952
+      },
+      "score_range": [
+        0.0,
+        1.0
+      ],
+      "supervision": "supervised two-class (target vs 3 disjoint background users)"
+    },
+    "random_forest_seen_impostors": {
+      "auc": {
+        "max": 0.9858,
+        "mean": 0.8788199999999999,
+        "median": 0.89315,
+        "min": 0.6816,
+        "n": 10,
+        "std": 0.09007588220803367
+      },
+      "distinct_score_values": 492,
+      "eer": {
+        "max": 0.41000000000000003,
+        "mean": 0.1975,
+        "median": 0.19499999999999995,
+        "min": 0.06000000000000005,
+        "n": 10,
+        "std": 0.10288207920829665
+      },
+      "eer_per_user": {
+        "user12": 0.125,
+        "user15": 0.15,
+        "user16": 0.23,
+        "user20": 0.41000000000000003,
+        "user21": 0.18999999999999995,
+        "user23": 0.19999999999999996,
+        "user29": 0.22,
+        "user35": 0.30000000000000004,
+        "user7": 0.06000000000000005,
+        "user9": 0.09
+      },
+      "pooled_global": {
+        "auc": 0.883518,
+        "eer": 0.1882,
+        "eer_threshold": 0.438,
+        "n_genuine": 1000,
+        "n_impostor": 1000,
+        "tar_at_far_0.001": 0.07499999999999996,
+        "tar_at_far_0.01": 0.31899999999999995,
+        "threshold_at_far_0.001": 0.946,
+        "threshold_at_far_0.01": 0.822
+      },
+      "score_range": [
+        0.0,
+        1.0
+      ],
+      "supervision": "supervised; impostor USERS seen in training (sensitivity only)"
+    },
+    "scaled_manhattan": {
+      "auc": {
+        "max": 0.7819,
+        "mean": 0.64676,
+        "median": 0.6125,
+        "min": 0.5311,
+        "n": 10,
+        "std": 0.10111461263778294
+      },
+      "deployable": {
+        "confusion_total": {
+          "fn": 85,
+          "fp": 860,
+          "tn": 140,
+          "tp": 915
+        },
+        "far": {
+          "max": 0.98,
+          "mean": 0.86,
+          "median": 0.895,
+          "min": 0.66,
+          "n": 10,
+          "std": 0.10728984626287386
+        },
+        "frr": {
+          "max": 0.18,
+          "mean": 0.085,
+          "median": 0.06,
+          "min": 0.03,
+          "n": 10,
+          "std": 0.05190803834132479
+        }
+      },
+      "distinct_score_values": 1999,
+      "eer": {
+        "max": 0.5,
+        "mean": 0.394,
+        "median": 0.43000000000000005,
+        "min": 0.28,
+        "n": 10,
+        "std": 0.08617811013631399
+      },
+      "eer_per_user": {
+        "user12": 0.30000000000000004,
+        "user15": 0.43,
+        "user16": 0.5,
+        "user20": 0.43000000000000005,
+        "user21": 0.30000000000000004,
+        "user23": 0.31,
+        "user29": 0.47,
+        "user35": 0.48,
+        "user7": 0.43999999999999995,
+        "user9": 0.28
+      },
+      "pooled_global": {
+        "auc": 0.622776,
+        "eer": 0.41400000000000003,
+        "eer_threshold": -20.904983151109114,
+        "n_genuine": 1000,
+        "n_impostor": 1000,
+        "tar_at_far_0.001": 0.017000000000000015,
+        "tar_at_far_0.01": 0.029000000000000026,
+        "threshold_at_far_0.001": -10.193230327624391,
+        "threshold_at_far_0.01": -11.114515625988137
+      },
+      "score_range": [
+        -2346.8779160583017,
+        -7.707598933537882
+      ],
+      "supervision": "genuine-only"
+    }
+  },
+  "primary_seed": 0,
+  "protocol_doc": "Experiment M: mouse dynamics on the Balabit Mouse Dynamics Challenge data.\n\nCapture simulation (what the deployed prototype would receive)\n--------------------------------------------------------------\nBalabit rows (client timestamp s, button, state, x, y) are mapped to browser\nevents: Move/Drag -> 'mousemove', Released(Left|Right) -> 'click',\nScroll(Up|Down) -> 'scroll'.  Then the two capture paths of the app are\nreplayed exactly:\n  * enrolment (src/pages/Register.tsx): mousemove kept only if >50 ms after the\n    previous recorded mouse event; clicks always; no scroll; raw coordinates.\n  * monitoring (src/components/GlobalBehavioralWrapper.tsx): mousemove kept only\n    if >200 ms after the previous recorded event; clicks and scrolls always;\n    coordinates rounded to 10 px; each check sends the last 100 events.\nA \"window\" is one block of 100 consecutive recorded events.\n\nApp algorithm (executed from the app's own source, not re-implemented)\n-----------------------------------------------------------------------\n  template = backend/utils/supabase_manager.py::_process_mouse_movements\n             (velocity in px/SECOND)\n  probe    = backend/app.py::extract_basic_behavioral_features\n             (velocity in px/MILLISECOND)\n  score    = backend/app.py::calculate_enhanced_similarity_safe -> mouse_similarity\nThis is the /api/behavioral-check path called by GlobalBehavioralWrapper.\n\nProtocol A (primary, leakage-free): ownership is known only for training_files,\nso verification trials are built from them.  For target u and seed s:\n  sessions of u sorted by id; first ceil(n/2) = enrolment, rest = genuine test;\n  the other 9 users are permuted with rng(s,u): 5 test-impostor users (their\n  test-half windows), 3 RF background users and 1 RF validation user (both from\n  their enrolment-half windows).  All methods are scored on identical windows.\nProtocol B (secondary): the official public test labels.  Impostor identities\nare drawn from the other 9 accounts, so any supervised model trained on other\naccounts has SEEN the impostors; only genuine-only methods are leakage-free here.",
+  "seed_sensitivity": {
+    "app_as_deployed": {
+      "across_seeds": {
+        "max": 0.5050000000000001,
+        "mean": 0.4927,
+        "median": 0.4945,
+        "min": 0.47700000000000004,
+        "n": 10,
+        "std": 0.0083139775211521
+      },
+      "mean_eer_by_seed": [
+        0.48100000000000004,
+        0.49800000000000005,
+        0.47700000000000004,
+        0.497,
+        0.491,
+        0.5050000000000001,
+        0.491,
+        0.49499999999999994,
+        0.49800000000000005,
+        0.49400000000000005
+      ]
+    },
+    "app_single_window": {
+      "across_seeds": {
+        "max": 0.5050000000000001,
+        "mean": 0.4927,
+        "median": 0.4945,
+        "min": 0.47700000000000004,
+        "n": 10,
+        "std": 0.0083139775211521
+      },
+      "mean_eer_by_seed": [
+        0.48100000000000004,
+        0.49800000000000005,
+        0.47700000000000004,
+        0.497,
+        0.491,
+        0.5050000000000001,
+        0.491,
+        0.49499999999999994,
+        0.49800000000000005,
+        0.49400000000000005
+      ]
+    },
+    "app_unit_consistent": {
+      "across_seeds": {
+        "max": 0.516,
+        "mean": 0.49770000000000003,
+        "median": 0.4975,
+        "min": 0.48600000000000004,
+        "n": 10,
+        "std": 0.00853814968245463
+      },
+      "mean_eer_by_seed": [
+        0.49399999999999994,
+        0.5050000000000001,
+        0.49899999999999994,
+        0.491,
+        0.48600000000000004,
+        0.49700000000000005,
+        0.516,
+        0.501,
+        0.49000000000000005,
+        0.49799999999999994
+      ]
+    },
+    "one_class_svm": {
+      "across_seeds": {
+        "max": 0.33399999999999996,
+        "mean": 0.32,
+        "median": 0.31899999999999995,
+        "min": 0.30100000000000005,
+        "n": 10,
+        "std": 0.009683892697555945
+      },
+      "mean_eer_by_seed": [
+        0.33099999999999996,
+        0.328,
+        0.33399999999999996,
+        0.32,
+        0.31799999999999995,
+        0.32299999999999995,
+        0.31799999999999995,
+        0.31400000000000006,
+        0.30100000000000005,
+        0.313
+      ]
+    },
+    "random_forest": {
+      "across_seeds": {
+        "max": 0.2523333333333334,
+        "mean": 0.2347,
+        "median": 0.233,
+        "min": 0.22049999999999997,
+        "n": 10,
+        "std": 0.010400261155315567
+      },
+      "mean_eer_by_seed": [
+        0.233,
+        0.233,
+        0.24,
+        0.2523333333333334,
+        0.22049999999999997,
+        0.223,
+        0.238,
+        0.24900000000000003,
+        0.23149999999999998,
+        0.22666666666666666
+      ]
+    },
+    "random_forest_seen_impostors": {
+      "across_seeds": {
+        "max": 0.198,
+        "mean": 0.18296666666666667,
+        "median": 0.1835,
+        "min": 0.16099999999999998,
+        "n": 10,
+        "std": 0.012579083167438462
+      },
+      "mean_eer_by_seed": [
+        0.1975,
+        0.198,
+        0.194,
+        0.17216666666666666,
+        0.174,
+        0.182,
+        0.185,
+        0.1735,
+        0.16099999999999998,
+        0.19250000000000003
+      ]
+    },
+    "scaled_manhattan": {
+      "across_seeds": {
+        "max": 0.396,
+        "mean": 0.3874,
+        "median": 0.388,
+        "min": 0.367,
+        "n": 10,
+        "std": 0.008448537019968472
+      },
+      "mean_eer_by_seed": [
+        0.394,
+        0.388,
+        0.39299999999999996,
+        0.39399999999999996,
+        0.382,
+        0.38599999999999995,
+        0.396,
+        0.38799999999999996,
+        0.367,
+        0.386
+      ]
+    }
+  },
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "users": [
+    "user12",
+    "user15",
+    "user16",
+    "user20",
+    "user21",
+    "user23",
+    "user29",
+    "user35",
+    "user7",
+    "user9"
+  ]
+}

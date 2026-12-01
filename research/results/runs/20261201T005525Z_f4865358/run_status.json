@@ -1,0 +1,51 @@
+{
+  "finished_utc": "2026-12-01T01:03:11Z",
+  "run_id": "20261201T005525Z_f4865358",
+  "stages": {
+    "backend_regression_tests": {
+      "seconds": 6.4,
+      "status": "ok"
+    },
+    "backend_untouched": {
+      "seconds": 0.0,
+      "status": "ok"
+    },
+    "dataset_integrity": {
+      "seconds": 1.2,
+      "status": "ok"
+    },
+    "dynamic_pad": {
+      "seconds": 52.3,
+      "status": "ok"
+    },
+    "face_lfw": {
+      "seconds": 31.2,
+      "status": "ok"
+    },
+    "figures": {
+      "seconds": 6.1,
+      "status": "ok"
+    },
+    "keystroke_cmu": {
+      "seconds": 234.6,
+      "status": "ok"
+    },
+    "manuscript_metrics": {
+      "seconds": 0.0,
+      "status": "ok"
+    },
+    "mouse_balabit": {
+      "seconds": 86.7,
+      "status": "ok"
+    },
+    "pad_nuaa": {
+      "seconds": 29.9,
+      "status": "ok"
+    },
+    "server_latency": {
+      "seconds": 17.0,
+      "status": "ok"
+    }
+  },
+  "started_utc": "2026-12-01T00:55:25Z"
+}

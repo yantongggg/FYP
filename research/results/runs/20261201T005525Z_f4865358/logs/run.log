@@ -1,0 +1,74 @@
+2026-12-01 08:55:25,492 INFO run: run 20261201T005525Z_f4865358 started
+2026-12-01 08:55:25,586 INFO run: === stage dataset_integrity
+2026-12-01 08:55:26,828 INFO run: === stage face_lfw
+2026-12-01 08:55:26,833 INFO run: encoding 7701 LFW images with 10 workers
+2026-12-01 08:55:32,959 INFO run:   1000/7701 encoded (6s)
+2026-12-01 08:55:35,573 INFO run:   2000/7701 encoded (9s)
+2026-12-01 08:55:38,141 INFO run:   3000/7701 encoded (11s)
+2026-12-01 08:55:40,903 INFO run:   4000/7701 encoded (14s)
+2026-12-01 08:55:43,557 INFO run:   5000/7701 encoded (17s)
+2026-12-01 08:55:46,200 INFO run:   6000/7701 encoded (19s)
+2026-12-01 08:55:48,914 INFO run:   7000/7701 encoded (22s)
+2026-12-01 08:55:51,204 INFO run: encoding finished in 24.4s
+2026-12-01 08:55:57,997 INFO run: latency measured on 300 images
+2026-12-01 08:55:58,001 INFO run: === stage keystroke_cmu
+2026-12-01 08:56:05,721 INFO run: seed 0: 51 subjects evaluated in 7.6s
+2026-12-01 08:56:12,371 INFO run: seed 1: 51 subjects evaluated in 6.4s
+2026-12-01 08:56:19,079 INFO run: seed 2: 51 subjects evaluated in 6.5s
+2026-12-01 08:56:25,941 INFO run: seed 3: 51 subjects evaluated in 6.6s
+2026-12-01 08:56:33,110 INFO run: seed 4: 51 subjects evaluated in 6.9s
+2026-12-01 08:56:40,059 INFO run: seed 5: 51 subjects evaluated in 6.7s
+2026-12-01 08:56:47,003 INFO run: seed 6: 51 subjects evaluated in 6.7s
+2026-12-01 08:56:53,970 INFO run: seed 7: 51 subjects evaluated in 6.7s
+2026-12-01 08:57:00,946 INFO run: seed 8: 51 subjects evaluated in 6.7s
+2026-12-01 08:57:07,928 INFO run: seed 9: 51 subjects evaluated in 6.7s
+2026-12-01 08:57:31,468 INFO run: ablation H done: SM 0.1503 RF 0.1171
+2026-12-01 08:57:54,352 INFO run: ablation DD done: SM 0.1486 RF 0.1680
+2026-12-01 08:58:16,861 INFO run: ablation UD done: SM 0.1561 RF 0.1549
+2026-12-01 08:58:40,374 INFO run: ablation H+DD done: SM 0.0883 RF 0.0966
+2026-12-01 08:59:03,570 INFO run: ablation H+UD done: SM 0.0930 RF 0.0945
+2026-12-01 08:59:26,810 INFO run: ablation DD+UD done: SM 0.1480 RF 0.1405
+2026-12-01 08:59:50,582 INFO run: ablation H+DD+UD done: SM 0.0942 RF 0.0965
+2026-12-01 08:59:52,649 INFO run: === stage pad_nuaa
+2026-12-01 08:59:54,670 INFO run: LBP features (12614, 892) computed in 2.0s
+2026-12-01 09:00:04,730 INFO run: subject-disjoint CV seed 0: APCER 0.2394 BPCER 0.0601
+2026-12-01 09:00:13,236 INFO run: subject-disjoint CV seed 1: APCER 0.1675 BPCER 0.0362
+2026-12-01 09:00:22,114 INFO run: subject-disjoint CV seed 2: APCER 0.0983 BPCER 0.2041
+2026-12-01 09:00:22,589 INFO run: === stage mouse_balabit
+2026-12-01 09:00:22,837 INFO run: balabit user12: 7 sessions, 1306 monitoring windows
+2026-12-01 09:00:22,960 INFO run: balabit user15: 6 sessions, 814 monitoring windows
+2026-12-01 09:00:23,159 INFO run: balabit user16: 6 sessions, 1247 monitoring windows
+2026-12-01 09:00:23,349 INFO run: balabit user20: 7 sessions, 841 monitoring windows
+2026-12-01 09:00:23,451 INFO run: balabit user21: 7 sessions, 664 monitoring windows
+2026-12-01 09:00:23,554 INFO run: balabit user23: 6 sessions, 650 monitoring windows
+2026-12-01 09:00:23,656 INFO run: balabit user29: 7 sessions, 593 monitoring windows
+2026-12-01 09:00:23,732 INFO run: balabit user35: 5 sessions, 524 monitoring windows
+2026-12-01 09:00:23,997 INFO run: balabit user7: 7 sessions, 667 monitoring windows
+2026-12-01 09:00:24,232 INFO run: balabit user9: 7 sessions, 400 monitoring windows
+2026-12-01 09:00:25,070 INFO run: balabit corpus built in 2.5s (7706 monitoring windows)
+2026-12-01 09:00:31,978 INFO run: mouse seed 0 done (9.4s)
+2026-12-01 09:00:38,968 INFO run: mouse seed 1 done (16.4s)
+2026-12-01 09:00:45,664 INFO run: mouse seed 2 done (23.1s)
+2026-12-01 09:00:52,507 INFO run: mouse seed 3 done (29.9s)
+2026-12-01 09:00:59,340 INFO run: mouse seed 4 done (36.8s)
+2026-12-01 09:01:06,154 INFO run: mouse seed 5 done (43.6s)
+2026-12-01 09:01:12,862 INFO run: mouse seed 6 done (50.3s)
+2026-12-01 09:01:19,728 INFO run: mouse seed 7 done (57.1s)
+2026-12-01 09:01:26,573 INFO run: mouse seed 8 done (64.0s)
+2026-12-01 09:01:33,474 INFO run: mouse seed 9 done (70.9s)
+2026-12-01 09:01:49,176 INFO run: official public-label protocol: 816 sessions scored
+2026-12-01 09:01:49,278 INFO run: === stage dynamic_pad
+2026-12-01 09:02:41,613 INFO run: === stage server_latency
+2026-12-01 09:02:58,596 INFO run: === stage backend_regression_tests
+2026-12-01 09:02:58,625 INFO run: backend test_blink_pulse.py: passed (11 tests)
+2026-12-01 09:02:58,651 INFO run: backend test_face_count_guard.py: passed (10 tests)
+2026-12-01 09:03:00,906 INFO run: backend test_flask_liveness_flow.py: passed (10 tests)
+2026-12-01 09:03:00,937 INFO run: backend test_liveness_challenge.py: passed (7 tests)
+2026-12-01 09:03:00,967 INFO run: backend test_liveness_gate_policy.py: passed (5 tests)
+2026-12-01 09:03:02,909 INFO run: backend test_login_mode_challenge.py: passed (3 tests)
+2026-12-01 09:03:02,939 INFO run: backend test_screen_replay_challenge.py: passed (17 tests)
+2026-12-01 09:03:04,863 INFO run: backend test_screen_replay_detector_wiring.py: passed (1 tests)
+2026-12-01 09:03:05,000 INFO run: === stage backend_untouched
+2026-12-01 09:03:05,022 INFO run: === stage figures
+2026-12-01 09:03:11,139 INFO run: === stage manuscript_metrics
+2026-12-01 09:03:11,152 INFO run: run 20261201T005525Z_f4865358 finished: {'dataset_integrity': 'ok', 'face_lfw': 'ok', 'keystroke_cmu': 'ok', 'pad_nuaa': 'ok', 'mouse_balabit': 'ok', 'dynamic_pad': 'ok', 'server_latency': 'ok', 'backend_regression_tests': 'ok', 'backend_untouched': 'ok', 'figures': 'ok', 'manuscript_metrics': 'ok'}

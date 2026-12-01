@@ -1,0 +1,213 @@
+{
+  "datasets": {
+    "balabit": {
+      "access_terms": "Published by Balabit for researchers as a public benchmark; cite Fulop et al. (2016). No explicit licence file in the repository.",
+      "acquired_from": {
+        "repo": "https://github.com/balabit/Mouse-Dynamics-Challenge.git"
+      },
+      "expected": {
+        "public_labels": 816,
+        "training_sessions": 65,
+        "users": 10
+      },
+      "git_commit": "d00d6f779254a2a917deeab4a5b7a9e8643bd91e",
+      "name": "Balabit Mouse Dynamics Challenge data set",
+      "official_page": "https://github.com/balabit/Mouse-Dynamics-Challenge",
+      "redistribution_in_evidence_zip": false,
+      "sha256": {
+        "tree": "2b4d0bb42a6988577a2a3cd9b15dc3b8c8be17a12b9984e63b924dc7d692f085"
+      },
+      "sha256_source": "SHA-256 over sorted (relative path, file SHA-256) of the data files at the pinned commit"
+    },
+    "cmu_keystroke": {
+      "access_terms": "Publicly downloadable for research; cite Killourhy & Maxion, DSN 2009.",
+      "acquired_from": {
+        "DSL-StrongPasswordData.csv": "https://www.cs.cmu.edu/~keystroke/DSL-StrongPasswordData.csv"
+      },
+      "expected": {
+        "reps_per_session": 50,
+        "rows": 20400,
+        "sessions": 8,
+        "subjects": 51,
+        "timing_features": 31
+      },
+      "name": "CMU Keystroke Dynamics Benchmark (DSL-StrongPasswordData)",
+      "official_page": "https://www.cs.cmu.edu/~keystroke/",
+      "redistribution_in_evidence_zip": false,
+      "sha256": {
+        "DSL-StrongPasswordData.csv": "b11d23538b1865fa6ecf4e8b78567caa312e9c1027604bb022fcc6ad7eaa7a33"
+      },
+      "sha256_source": "first-observed at acquisition (no publisher checksum available)"
+    },
+    "lfw": {
+      "access_terms": "Public research dataset; cite Huang et al. 2007 (UMass TR 07-49). Images are of public figures collected from news media.",
+      "acquired_from": {
+        "lfw.tgz": "https://ndownloader.figshare.com/files/5976018",
+        "pairs.txt": "https://ndownloader.figshare.com/files/5976006"
+      },
+      "expected": {
+        "folds": 10,
+        "identities": 5749,
+        "images": 13233,
+        "pairs": 6000,
+        "pairs_per_fold": 600
+      },
+      "mirror_note": "figshare mirror used by scikit-learn's fetch_lfw_pairs; integrity verified against the SHA-256 values pinned independently in scikit-learn 1.9.1 sklearn/datasets/_lfw.py",
+      "name": "Labeled Faces in the Wild, View 2 (original, non-aligned images)",
+      "official_page": "http://vis-www.cs.umass.edu/lfw/",
+      "official_page_status_at_acquisition": "DNS NXDOMAIN for vis-www.cs.umass.edu from the acquisition host on 2026-11-30/12-01",
+      "redistribution_in_evidence_zip": false,
+      "sha256": {
+        "lfw.tgz": "055f7d9c632d7370e6fb4afc7468d40f970c34a80d4c6f50ffec63f5a8d536c0",
+        "pairs.txt": "ea42330c62c92989f9d7c03237ed5d591365e89b3e649747777b70e692dc1592"
+      }
+    },
+    "nuaa": {
+      "access_terms": "Provided for research purposes to a researcher only, not for commercial use; the data and the download link must not be redistributed without permission. Cite Tan et al., ECCV 2010.",
+      "acquired_from": {
+        "NUAA_detectedface.zip": "withheld: the NUAA licence forbids redistributing the download link; obtain the database from the official NUAA download page cited in Tan et al., ECCV 2010",
+        "NUAA_normalized.zip": "withheld: the NUAA licence forbids redistributing the download link; obtain the database from the official NUAA download page cited in Tan et al., ECCV 2010",
+        "NUAA_raw.zip": "withheld: the NUAA licence forbids redistributing the download link; obtain the database from the official NUAA download page cited in Tan et al., ECCV 2010"
+      },
+      "expected": {
+        "client_test": 3362,
+        "client_train": 1743,
+        "imposter_test": 5761,
+        "imposter_train": 1748,
+        "total": 12614
+      },
+      "name": "NUAA Photograph Imposter Database",
+      "official_page": "withheld: the NUAA licence forbids redistributing the download link; obtain the database from the official NUAA download page cited in Tan et al., ECCV 2010",
+      "redistribution_in_evidence_zip": false,
+      "sha256": {
+        "NUAA_detectedface.zip": "a95d1130edebe31e002c19c0dfac1c2fc5cf52a82c11019928d414fdbffa5e83",
+        "NUAA_normalized.zip": "a422f8512da22e12bc480ea14db032a48825239094a3466db6d555ad3968e7e0",
+        "NUAA_raw.zip": "08aa6089618fdd355b9e574a07d30de5aa9580d9317a2367fbd96096a5911c74"
+      },
+      "sha256_source": "first-observed at acquisition (no publisher checksum available)"
+    }
+  },
+  "face": {
+    "calibration": "10-fold LFW View 2; for each test fold the threshold maximising accuracy on the other 9 folds only",
+    "detector": {
+      "face_index": 0,
+      "model": "hog",
+      "number_of_times_to_upsample": 1
+    },
+    "encoder": {
+      "num_jitters": 1
+    },
+    "failure_to_acquire_policy": "primary: a pair with any image lacking a detected face receives score -inf (rejected, counted in FRR/correct rejection, never dropped); sensitivity: detected-both subset reported separately with counts",
+    "fixed_thresholds": {
+      "app_fallback_similarity_0.35": 0.35,
+      "app_login_similarity_0.55": 0.55,
+      "face_recognition_default_tolerance_0.6": 0.4
+    },
+    "latency_images": 300,
+    "pipeline": "face_recognition 1.3.0 / dlib ResNet 128-D, identical calls to backend/ml_models/face_verification.py",
+    "primary_fixed_threshold": "app_login_similarity_0.55",
+    "score": "similarity = 1 - euclidean_distance (as in the application)"
+  },
+  "keystroke": {
+    "ablation_groups": [
+      "H",
+      "DD",
+      "UD",
+      "H+DD",
+      "H+UD",
+      "DD+UD",
+      "H+DD+UD"
+    ],
+    "app_threshold_derivation": "app overall = 0.6*keystroke + 0.4*mouse; with no mouse data the app returns mouse=0.5, so overall>=0.5 <=> keystroke>=0.5",
+    "app_threshold_keystroke_only": 0.5,
+    "background_impostor_subjects": 25,
+    "deployable_threshold_rule": "genuine-only methods: threshold = 5th percentile of validation-genuine scores (target FRR 5%) where validation = enrolment reps 151-200 scored by a template built from reps 1-150; RF: model trained on enrolment reps 1-150 + negatives of 20 background subjects, threshold = EER threshold on validation = enrolment reps 151-200 vs negatives of the other 5 background subjects (subject-disjoint from RF training and from test impostors)",
+    "enrol_reps": 200,
+    "impostor_reps_per_subject": 5,
+    "primary_seed": 0,
+    "random_forest": {
+      "class_weight": "balanced",
+      "max_features": "sqrt",
+      "min_samples_leaf": 1,
+      "n_estimators": 500,
+      "n_jobs": -1
+    },
+    "rf_negatives_per_background_subject": 8,
+    "rf_validation_background_subjects": 5,
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "test_genuine_reps": 200,
+    "test_impostor_subjects": 25,
+    "validation_genuine_tail": 50
+  },
+  "master_seed": 20261201,
+  "mouse": {
+    "background_users": 3,
+    "capture_simulation": {
+      "enrol_throttle_ms": 50,
+      "monitor_round_px": 10,
+      "monitor_throttle_ms": 200,
+      "window_events": 100
+    },
+    "dataset": "balabit",
+    "deployable_threshold_rule": "genuine-only: 5th percentile of scores of the last enrolment session's windows under a model fit on the other enrolment sessions; RF: EER threshold on (last enrolment session windows vs 1 held-out background user) with model fit on the other enrolment sessions + 3 background users",
+    "impostor_windows_per_user": 20,
+    "max_enrol_windows": 300,
+    "max_genuine_test_windows": 100,
+    "one_class_svm": {
+      "gamma": "scale",
+      "nu": 0.1,
+      "scaler": "standard"
+    },
+    "primary_seed": 0,
+    "random_forest": {
+      "class_weight": "balanced",
+      "max_features": "sqrt",
+      "min_samples_leaf": 1,
+      "n_estimators": 500
+    },
+    "rf_windows_per_background_user": 100,
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "test_impostor_users": 5,
+    "validation_background_users": 1
+  },
+  "pad": {
+    "classifier": "SVC(kernel=rbf, C=10, gamma=scale, probability=False) on standardised features; score = decision_function (bona fide positive)",
+    "dev_rule": "dev = 2 of the 9 official-train subjects chosen with master_seed; model fit on remaining train subjects; threshold = dev EER threshold; test never used for any choice",
+    "feature": "uniform LBP histograms, (P,R) in {(8,1),(8,2),(16,2)}, 3x3 spatial grid + global; concatenated and L1-normalised per block",
+    "image_set": "NormalizedFace (official 64x64 geometric normalisation)",
+    "latency_images": 300,
+    "official_split": "train = sessions 1-2 (subjects 1-9), test = session 3 (session-disjoint, subject-overlapping)",
+    "subject_disjoint_cv": {
+      "inner_dev_subjects": 2,
+      "n_folds": 5,
+      "seeds": [
+        0,
+        1,
+        2
+      ]
+    }
+  },
+  "protocol_version": "1.0.0"
+}

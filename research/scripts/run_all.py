@@ -34,10 +34,10 @@ BLOCKED = [
                    "participants responding to the server-issued randomised challenge. No public dataset provides "
                    "prompt-aligned recordings (linked_session/DATASET_SURVEY.md). The attack side WAS measured "
                    "(experiment D, dynamic_pad/)."),
-        "additional_blocker": ("Login-mode liveness on this branch raises ValueError('Invalid action counts') for every "
-                               "frame (measured in experiment D); collection through the login flow requires an "
-                               "application fix first."),
-        "unblock": "Fix the login-mode defect, then follow collection/COLLECTION_GUIDE.md.",
+        "resolved_prerequisite": ("The login-mode defect (ValueError 'Invalid action counts' on every login frame, "
+                                  "measured in the V2 evidence, commit c609419) was fixed in commit 82f9836; "
+                                  "login-mode attacks in this run go through the real challenge."),
+        "unblock": "Follow collection/COLLECTION_GUIDE.md.",
     },
     {
         "id": "linked_session_fusion_ablation",

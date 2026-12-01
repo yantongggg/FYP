@@ -4,14 +4,12 @@ This procedure produces the only data that can support the fusion ablation and t
 the dynamic PAD evaluation: BPCER, challenge completion rate, timeout rate and real-camera latency.
 Nothing may be collected before steps 1–3 are complete.
 
-## 0. Blocking defect to resolve first
+## 0. Prerequisite (resolved)
 
-On branch `fix/liveness-evaluation`, every login-mode liveness frame fails with
-`Invalid action counts`. Login mode requests one head movement, but `ScreenReplayChallenge`
-requires at least two. Experiment D measured this on 296 login-mode attempts. Collection through
-the login flow is impossible until this is fixed in the application. The fix is a decision for the
-application owner: either set login `required_head_movements = 2`, or relax the challenge's lower
-bound for login. Re-run the backend regression suite after the change.
+Login-mode liveness used to fail on every frame with `Invalid action counts`: login mode requested
+one head movement, but the challenge requires at least two. This was measured in the V2 evidence and
+fixed in commit `82f9836`, which also added a regression test. Run collection on a build that contains
+this commit, and re-run the backend regression suite before starting.
 
 ## 1. Ethics approval
 

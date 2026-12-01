@@ -1,0 +1,9 @@
+{
+  "authoritative_run": "20261201T005525Z_f4865358",
+  "application_commit": "82f9836cfb72b2acbc5ab146a0417bd8fe6a8110",
+  "preserved_previous_evidence": {
+    "20261130T181608Z_a17c6467": "V1 (commit 09b0f37): face, keystroke, NUAA - identical to V3",
+    "20261130T200314Z_be2155a7": "V2 (commit c609419): adds mouse, dynamic PAD, latency on the PRE-FIX application; documents the login-mode defect; all outputs unaffected by the fix are identical to V3"
+  },
+  "manuscript_should_cite": "20261201T005525Z_f4865358"
+}

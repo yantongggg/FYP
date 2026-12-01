@@ -1,0 +1,8 @@
+..................................................                       [100%]
+=============================== warnings summary ===============================
+tests/test_app_equivalence.py::test_app_threshold_matches_config
+  /Users/<user>/Research/FYP-Research/research/.venv/lib/python3.11/site-packages/face_recognition_models/__init__.py:7: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+    from pkg_resources import resource_filename
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+50 passed, 1 warning in 19.57s
